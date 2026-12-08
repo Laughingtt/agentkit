@@ -1,0 +1,29 @@
+/**
+ * mermaid 图内文字被裁掉一半的修复
+ *
+ * VitePress 给正文段落设了 `.vp-doc p { line-height: 28px }`，这条规则会渗入
+ * mermaid 用 foreignObject 渲染的节点标签里。mermaid 计算节点尺寸时按自己的
+ * 1.5 行高（14px 字号 → 21px）估算高度，实际渲染却变成 28px 行高，文字比节点
+ * 框高，第二行就被裁掉了。
+ *
+ * 这里只把 mermaid 标签内部恢复成 mermaid 自己的行高，不影响正文排版。
+ */
+.mermaid foreignObject p,
+.mermaid .nodeLabel p,
+.mermaid .edgeLabel p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/**
+ * 窄图水平居中
+ *
+ * mermaid 生成的 SVG 是 `width: 100%` + `max-width: <图的自然宽度>`，且默认
+ * display: block 但没有自动外边距：当图的自然宽度小于正文栏宽时，SVG 只占
+ * 左侧一条，右侧留白；当图比栏宽时 max-width 被撑满，看起来才是"居中"的。
+ * 给左右外边距设 auto，让窄图也在正文栏里居中（宽图不受影响）。
+ */
+.mermaid svg {
+  margin-left: auto;
+  margin-right: auto;
+}

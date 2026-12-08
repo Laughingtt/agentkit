@@ -93,6 +93,14 @@ export default withMermaid(
       toc: { level: [2, 3] },
     },
 
+    vite: {
+      optimizeDeps: {
+        // mermaid 的 core 构建以 `import fastdom from 'fastdom'` 引入这个 CJS 包；
+        // 不预构建时 Vite 会把 fastdom 原样当 ESM 发给浏览器，导致无 default 导出、整站白屏
+        include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
+      },
+    },
+
     themeConfig: {
       siteTitle: 'Agent 原理及实践',
       nav: [{ text: '目录', link: '/' }],
