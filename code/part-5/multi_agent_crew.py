@@ -1,6 +1,6 @@
-# runnable: no
-# depends: 无（只用标准库 dataclasses / json / concurrent.futures）
-# usage: python multi_agent_crew.py
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：dataclasses / json / concurrent.futures）
+# usage: python code/part-5/multi_agent_crew.py
 """自研极简 Crew：角色 + 任务 + 三种执行形态，不依赖任何编排框架。
 
 这个文件想说明的只有一件事——「角色式」多 Agent 的全部结构就是三样东西：
@@ -9,8 +9,8 @@
     任务（Task）    一次要做的事，以及它依赖谁的结果
     编排（Crew）    按什么顺序把任务跑完，失败了怎么办
 
-跑不了是因为 llm 只是一个可调用对象的占位：本书全程不执行代码，
-需要你自己把它接到真实模型上。接法见文件末尾的 demo_llm。
+末尾的 demo_llm 是一个确定性的本地玩具模型：它按提示词里的角色说明给出不同回答，
+读者可以直接把 demo_llm 换成任意真实模型客户端（仍然是一个 str -> str 的函数）。
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ class Crew:
         assert process in ("sequential", "parallel", "hierarchical")
         self.roles = {r.name: r for r in roles}
         self.tasks = {t.name: t for t in tasks}
-        self.order = list(tasks)                  # 保持声明顺序
+        self.order = [t.name for t in tasks]      # 保持声明顺序（存任务名，不是 Task 对象）
         self.process = process
         self.manager = manager
         for t in tasks:                           # 早期校验：依赖必须存在
@@ -162,8 +162,25 @@ class Crew:
 # ---------- 五、一个能替换的假模型 ----------
 
 def demo_llm(prompt: str) -> str:
-    """占位实现：真实项目里把这里换成调用模型客户端的函数。"""
-    return f"[占位输出] 这是一次模拟回答，输入长度 {len(prompt)} 字符。"
+    """确定性的本地玩具模型：按角色说明返回不同内容；真实项目换成模型客户端即可。"""
+    if "你是研究员" in prompt:
+        return ("要点：\n"
+                "1. 误差会沿多 Agent 流水线逐步累积（事实，来自实验记录）\n"
+                "2. 交叉校验能抑制误差放大（推测，待验证）\n"
+                "3. 最终汇总仍需要人工复核（建议）")
+    if "你是写手" in prompt:
+        got = "是" if "[来自 research]" in prompt else "否"
+        return ("短文：在多 Agent 串联中，单步误差会沿流水线放大；交叉校验可能抑制它，"
+                "但这一效果目前仍是推测。\n"
+                f"（写手确认收到上游 research 产物：{got}）")
+    if "你是审稿人" in prompt:
+        # 第一次故意抛错，演示"带着上一轮反馈重试"这条链路
+        if "上一次没能通过" not in prompt:
+            raise RuntimeError("评审格式不对：必须给出可执行意见")
+        return ("意见：\n"
+                "1. “误差会沿流水线放大”应补充实验记录编号。\n"
+                "2. “交叉校验可能抑制”应给出验证方式，不要停在推测。")
+    return f"[演示模型] 收到 {len(prompt)} 字符提示词"
 
 
 if __name__ == "__main__":
@@ -182,6 +199,15 @@ if __name__ == "__main__":
         Task("review", "挑出稿子里的漏洞", "意见列表", "审稿人",
              depends_on=["draft"], max_retries=2),
     ]
+
+    print("角色：", [r.name for r in roles])
+    print("任务与依赖：", [(t.name, t.role, t.depends_on) for t in tasks])
     crew = Crew(roles, tasks, process="sequential")
     result = crew.kickoff({"topic": "多 Agent 的误差放大"}, demo_llm)
-    print(json.dumps(result["outputs"], ensure_ascii=False, indent=2))
+
+    print("\n===== 执行日志（顺序、交接、重试反馈）=====")
+    for line in result["log"]:
+        print("  " + line)
+    print("\n===== 各任务产出（上游产物成为下游输入）=====")
+    for name, out in result["outputs"].items():
+        print(f"[{name}]\n{out}\n")

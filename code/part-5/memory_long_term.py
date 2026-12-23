@@ -1,8 +1,10 @@
-# runnable: no
-# depends: 无（纯标准库）
-# usage: python memory_long_term.py
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库）
+# usage: python code/part-5/memory_long_term.py
 #
-# Ch24 24.4 长时记忆：向量层 / 关系层 / 时序层的选型与读写。纯标准库，供逐行阅读。
+# Ch24 24.4 长时记忆：向量层 / 关系层 / 时序层的选型与读写。纯标准库。
+# 运行 demo() 可以看到：同一槽位更新时旧行只标失效不删除、时间线保留两段、
+# 行级权限按 owner 过滤、检索流水线返回非空且不会捞回过期版本。
 #
 # 这个文件刻意不 import 向量库或数据库驱动：真实系统里三层都是现成产品，
 # 这里用内存里的假实现把「接口长什么样」和「三层的读法差在哪」写清楚。
@@ -14,6 +16,7 @@ import math
 import time
 import uuid
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Protocol
 
 # 时序层的两列（正文 24.4 说的「轻的一条」）：事实不过期，只标失效时刻。
@@ -116,7 +119,10 @@ class RelationalLayer:
     """
 
     def __init__(self) -> None:
+        # _rows 记「这个槽位现在生效的那一行」；_history 记同一槽位的全部版本。
+        # 覆盖时旧行只关上 valid_to 并留在 _history 里，不删除（时序层的底线）。
         self._rows: dict[tuple[str, str, str], MemoryRecord] = {}
+        self._history: list[MemoryRecord] = []
 
     @staticmethod
     def key(r: MemoryRecord) -> tuple[str, str, str]:
@@ -147,6 +153,7 @@ class RelationalLayer:
             # 覆盖时先给旧行关上有效期，而不是删掉它。
             old.valid_to = record.valid_from
         self._rows[k] = record
+        self._history.append(record)   # 所有版本逐条追加，history() 才查得到旧值
         return record.record_id
 
     def by_subject(self, subject: str,
@@ -159,7 +166,7 @@ class RelationalLayer:
         """
         now = time.time()
         out = []
-        for r in self._rows.values():
+        for r in self._history:
             if r.subject != subject:
                 continue
             if owner is not None and r.owner != owner:
@@ -176,7 +183,7 @@ class RelationalLayer:
         向量检索答不了，关系层不带 include_expired 也答不了。
         """
         return sorted(
-            (r for r in self._rows.values() if r.subject == subject),
+            (r for r in self._history if r.subject == subject),
             key=lambda r: r.valid_from,
         )
 
@@ -193,10 +200,10 @@ class TemporalLayer(RelationalLayer):
     def timeline(self, subject: str) -> list[tuple[str, str, str]]:
         """返回 [(起点, 该时段的取值, 终点)]，人可直接读。"""
         return [
-            (time.strftime("%Y-%m", time.localtime(r.valid_from)),
+            (time.strftime("%Y-%m", time.gmtime(r.valid_from)),
              r.object,
              "至今" if r.valid_to == VALID_FOREVER
-             else time.strftime("%Y-%m", time.localtime(r.valid_to)))
+             else time.strftime("%Y-%m", time.gmtime(r.valid_to)))
             for r in self.history(subject)
         ]
 
@@ -231,17 +238,49 @@ class RetrievalPipeline:
 
 
 def demo() -> None:
-    """把「一月 5000、三月起 3000」这条事实走一遍全链路。"""
+    """把「一月 5000、三月起 3000」这条事实走一遍写入、更新、过期与召回。"""
     v, tmp = VectorLayer(), TemporalLayer()
-    tmp.upsert(MemoryRecord(text="报销上限 5000", subject="财务制度", predicate="上限",
-                            object="5000", owner="u42", embedding=(0.9, 0.1)))
-    tmp.upsert(MemoryRecord(text="报销上限 3000", subject="财务制度", predicate="上限",
-                            object="3000", owner="u42", embedding=(0.91, 0.09)))
-    print("现在生效的：", [r.text for r in tmp.by_subject("财务制度")])
-    print("u99 读到的：", tmp.by_subject("财务制度", owner="u99"))
-    print("时间线：", tmp.timeline("财务制度"))
+    t1 = datetime(2020, 1, 1, tzinfo=timezone.utc).timestamp()
+    t2 = datetime(2020, 3, 1, tzinfo=timezone.utc).timestamp()
+
+    old = MemoryRecord(text="财务制度：报销上限 5000 元", subject="财务制度",
+                       predicate="上限", object="5000", owner="u42",
+                       embedding=(0.9, 0.1), valid_from=t1)
+    new = MemoryRecord(text="财务制度：报销上限 3000 元", subject="财务制度",
+                       predicate="上限", object="3000", owner="u42",
+                       embedding=(0.91, 0.09), valid_from=t2)
+
+    print("===== 1. 写入与更新：旧行只关有效期，不删除 =====")
+    tmp.upsert(old)
+    v.upsert(old)
+    tmp.upsert(new)
+    v.upsert(new)
+    print("  旧记录在 t2+1 是否还有效：", old.is_valid(t2 + 1))
+    print("  新记录在 t2+1 是否还有效：", new.is_valid(t2 + 1))
+    print("  现在生效的：", [r.text for r in tmp.by_subject("财务制度")])
+    print("  含已过期历史：", [(r.object, r.is_valid()) for r in
+                               tmp.by_subject("财务制度", include_expired=True)])
+    print("  u99 读到的（行级权限过滤）：", tmp.by_subject("财务制度", owner="u99"))
+    print("  时间线：", tmp.timeline("财务制度"))
+
+    print("\n===== 2. 写入前去重：同一条事实换个说法先查旧 =====")
+    hit = v.find_existing((0.91, 0.09))
+    print("  find_existing((0.91, 0.09)) ->", hit.text if hit else None)
+
+    print("\n===== 3. 六道闸里的记忆侧检索流水线 =====")
     pipe = RetrievalPipeline(profile={"语言": "中文"}, vector=v, relational=tmp)
-    print("流水线召回：", [r.text for r in pipe.recall("报销多少", owner="u42")])
+    pipe.hot["当前行程"] = "当前行程：3 月 12-15 日，深圳"
+    hits = pipe.recall("报销上限是多少", embedding=(0.9, 0.1), owner="u42", top_k=5)
+    print("  u42 召回条数：", len(hits))
+    for r in hits:
+        print(f"    - {r.text}（有效={r.is_valid()}）")
+    print("  召回摘要：", "；".join(r.text for r in hits))
+
+    unauthorized = pipe.recall("报销上限是多少", embedding=(0.9, 0.1),
+                               owner="u99", top_k=5)
+    print("  u99 召回：", [r.text for r in unauthorized])
+    print("  u99 是否看到 u42 的财务制度：",
+          any("财务制度" in r.text for r in unauthorized))
 
 
 if __name__ == "__main__":

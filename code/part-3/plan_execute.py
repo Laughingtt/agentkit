@@ -1,8 +1,12 @@
-# illustrative only
-# Ch12 示意代码：Plan-and-Execute 三段式状态机
-# 纯标准库；三个角色都用假实现，目的是让"先规划、再执行、边执行边重规划"
-# 这条骨架一眼看得见——真实系统里，planner / executor 里跑的是大模型。
-# 跑一遍你会看到：B 家第一次取价返回空值 → 升级信号触发 → planner 改写了清单。
+# runnable: yes
+# depends: stdlib
+# usage: python code/part-3/plan_execute.py
+# 说明：Ch12 配套示例——Plan-and-Execute 三段式状态机（Planner / Executor / Replanner）。
+#       纯标准库；planner / executor 用假实现，让“先规划、再执行、边执行边重规划”
+#       这条骨架一眼看得见——真实系统里这些角色由 LLM 与工具承担。
+#       跑一遍会看到：B 家第一次取价失败 → 升级信号触发 → planner 改写清单。
+
+import copy
 
 PLAN = {
     "目标": "比较两家云厂商的按月价格，选出更便宜的一家",
@@ -35,7 +39,7 @@ def planner(state, observation):
 
 
 def executor(step):
-    """执行器：真实系统里这里调工具；示意版直接回一个假结果。
+    """执行器：真实系统里这里调工具；最小演示版直接回一个固定结果。
 
     B 家第一次取价返回空值，模拟数据源故障——这正是重规划器的触发场景。
     """
@@ -62,3 +66,21 @@ def run(initial_state, max_steps=10):
         step = planner(state, observation)
         max_steps -= 1
     return state
+
+
+def main() -> None:
+    state = copy.deepcopy(PLAN)
+    result = run(state)
+    print("目标:", result["目标"])
+    print("\n执行过程：")
+    for i, step in enumerate(result["已完成"], 1):
+        print(f"  步{i}: {step:<26} -> {result['结果'][step]}")
+    print(f"\n重规划次数: {result['重规划次数']}")
+    print("最终结论:", result["结果"].get("compare(A, B)", "未完成"))
+    assert result["重规划次数"] == 1, "B 家首次失败应触发且只触发一次重规划"
+    assert result["结果"].get("compare(A, B)") == "结论：选 B"
+    print("OK：取价失败触发重规划，planner 把步骤改成备用源并最终完成比较。")
+
+
+if __name__ == "__main__":
+    main()

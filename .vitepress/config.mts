@@ -65,7 +65,7 @@ function tokenize(text: string): string[] {
 export default withMermaid(
   defineConfig({
     title: 'Agent 原理及实践',
-    description: '一本从原理到实践的中文技术书籍，面向有编程基础但无 AI/ML 背景的初学者。',
+    description: '一本从原理到实践的中文技术书籍，面向没有 AI/ML 背景的初学者，表达按初中生也能读懂的标准来写。',
     lang: 'zh-CN',
     cleanUrls: true,
     lastUpdated: true,

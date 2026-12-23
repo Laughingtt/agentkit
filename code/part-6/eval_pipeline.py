@@ -1,13 +1,11 @@
-# runnable: no
+# runnable: yes
 # depends: 无（仅 Python 3.10+ 标准库）
-# usage: python eval_pipeline.py
+# usage: python code/part-6/eval_pipeline.py
 """最小评测流水线：数据集 → 候选答案 → 裁判打分 → 聚合 → 门禁。
 
 正文见 Part 6 Ch30。本文件不调用任何模型 API——裁判是一个确定性的假实现，
 用来把流水线跑通；换成真模型时只要替换 call_judge 这一个函数，其余不动。
-
-头部标 runnable: no 是因为本书写作流程禁止执行代码。文件只依赖标准库，
-拿到本地直接 `python eval_pipeline.py` 即可跑通。
+只依赖标准库，离线可运行、输出可复现。
 """
 
 from statistics import mean
@@ -130,10 +128,15 @@ def main() -> None:
     print(f"\n成对比较 s2 vs s3：{pairwise_score(noisy, crisp)}（tie = 换顺序结论就翻转）")
 
     # 门禁：通过率低于 pass_line 就阻断这次发布，这一步不需要人参与
+    passed_count = sum(row["passed"] for row in rows)
     if summary["pass_rate"] < RUBRIC["pass_line"]:
-        print(f"门禁：未通过（{summary['pass_rate']:.0%} < {RUBRIC['pass_line']:.0%}），阻断发布")
+        print(f"门禁：未通过（通过率 {summary['pass_rate']:.0%} < 门禁线 "
+              f"{RUBRIC['pass_line']:.0%}），阻断发布")
     else:
-        print("门禁：通过")
+        print(f"门禁：通过（{passed_count}/{summary['n']} 条过线，通过率 "
+              f"{summary['pass_rate']:.0%} ≥ 门禁线 {RUBRIC['pass_line']:.0%}）")
+    print("结论：假裁判故意复刻了冗长偏置——最长的 s5 拿到最高分，"
+          "短但漏要点的 s2 被判 FAIL；换真裁判时只需替换 call_judge。")
 
 
 if __name__ == "__main__":

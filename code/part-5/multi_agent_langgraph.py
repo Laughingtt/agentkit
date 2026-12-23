@@ -1,6 +1,6 @@
-# runnable: no
-# depends: 无（只用标准库 json / typing）
-# usage: python multi_agent_langgraph.py
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：json / typing / tempfile / pathlib）
+# usage: python code/part-5/multi_agent_langgraph.py
 """自研极简图式编排：把 Agent 当状态机节点，循环就是图上的一条回边。
 
 和 multi_agent_crew.py 的区别只有一句话：
@@ -14,6 +14,8 @@
 from __future__ import annotations
 
 import json
+import tempfile
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 State = Dict[str, Any]
@@ -80,7 +82,9 @@ NODES: Dict[str, Node] = {
 STATIC_EDGES = {
     "start": "plan",
     "plan": "code",
+    "code": "check",        # 补上 code 的出边，否则执行到 code 后无路可走
     "check": "finish",      # 默认走收尾；要回头得靠动态边推翻它
+    "finish": None,
 }
 
 MAX_ATTEMPTS = 3            # 循环硬上限：回环必须有刹车
@@ -103,13 +107,24 @@ def route(state: State) -> str:
 def run(initial: State, llm: Callable[[str], str],
         checkpoint: Optional[Callable[[str, State], None]] = None,
         max_steps: int = 12) -> State:
-    """图遍历：状态机就是一个 while 循环加一张转移表。"""
+    """图遍历：状态机就是一个 while 循环加一张转移表。
+
+    顺序修正为：先执行当前节点 → 落快照 → 再根据更新后的 state 算下一条边。
+    否则 check 节点拿到的是"检查前"的 test_report，动态边会永远判错。
+    """
     state = dict(initial)
     state["history"] = list(initial.get("history", []))
     node = "plan"
     steps = 0
 
     while steps < max_steps:                       # 第二道刹车：总步数上限
+        state = NODES[node](state, llm)
+        steps += 1
+        if checkpoint:                             # 每个节点后存一次快照
+            checkpoint(node, state)
+        if node == "finish":
+            break
+
         target = route(state) if node == "check" else STATIC_EDGES.get(node)
         if target is None:
             raise ValueError(f"节点 {node} 没有出边，图写死了")
@@ -118,10 +133,6 @@ def run(initial: State, llm: Callable[[str], str],
             state["attempts"] += 1                 # 唯一一处状态自增
             state["plan"] = state["plan"]          # 计划不变：改的是产出，不是目标
 
-        state = NODES[node](state, llm)
-        steps += 1
-        if checkpoint:                             # 每个节点后存一次快照
-            checkpoint(node, state)
         node = target
 
     state["status"] = "done" if state["status"] == "pending" else state["status"]
@@ -131,18 +142,33 @@ def run(initial: State, llm: Callable[[str], str],
 # ---------- 检查点：状态存一份，重启从最近一份接着跑 ----------
 
 class FileCheckpoint:
-    """把每次快照写成一个 JSON 文件，文件名带步数方便事后回看。"""
+    """把每次快照写成一个 JSON 文件，文件名带步数方便事后回看。
 
-    def __init__(self, prefix: str = "run"):
+    默认写进临时目录，跑完不留垃圾文件；也可以传 directory 指定落盘位置。
+    """
+
+    def __init__(self, prefix: str = "run", directory: Optional[Path] = None):
         self.prefix = prefix
         self.saved: List[str] = []
+        self._tmp = None
+        if directory is None:
+            self._tmp = tempfile.TemporaryDirectory(prefix="graph_ckpt_")
+            self.directory = Path(self._tmp.name)
+        else:
+            self.directory = Path(directory)
+            self.directory.mkdir(parents=True, exist_ok=True)
 
     def __call__(self, node: str, state: State) -> None:
-        path = f"{self.prefix}.{len(self.saved):02d}.{node}.json"
-        with open(path, "w", encoding="utf-8") as fh:
+        path = self.directory / f"{self.prefix}.{len(self.saved):02d}.{node}.json"
+        with path.open("w", encoding="utf-8") as fh:
             json.dump({k: v for k, v in state.items()}, fh,
                       ensure_ascii=False, indent=2)
-        self.saved.append(path)
+        self.saved.append(str(path))
+
+    def cleanup(self) -> None:
+        if self._tmp is not None:
+            self._tmp.cleanup()
+            self._tmp = None
 
 
 def resume_from(path: str) -> State:
@@ -151,17 +177,46 @@ def resume_from(path: str) -> State:
         return json.load(fh)
 
 
-# ---------- 占位模型：真实项目里把这里换成真的客户端 ----------
+# ---------- 玩具模型：真实项目里把这里换成真的客户端 ----------
 
 def demo_llm(prompt: str) -> str:
-    return f"[占位输出] 输入 {len(prompt)} 字符"
+    """确定性的本地模型：第 1 次产出有缺陷，看到 FAIL 意见后产出修正版。"""
+    if "请拆成" in prompt:
+        return "1. 写排序函数\n2. 写测试验证"
+    if "请产出" in prompt:
+        if "FAIL" in prompt:
+            return "修正版贪心排序代码：先按单位价值降序，再检查容量"
+        return "贪心排序代码 v1：按价值降序（漏了容量检查）"
+    if "只回答 PASS 或 FAIL" in prompt:
+        if "漏了容量检查" in prompt:
+            return "FAIL 没有检查背包容量"
+        if "修正版" in prompt:
+            return "PASS 容量检查已补上"
+        return "FAIL 无法识别产出"
+    return f"[演示模型] 输入 {len(prompt)} 字符"
 
 
 if __name__ == "__main__":
     ckpt = FileCheckpoint("graph_demo")
-    result = run({"task": "写一个贪心排序", **INITIAL}, demo_llm, ckpt)
-    print(json.dumps({"status": result["status"],
-                      "attempts": result["attempts"],
-                      "history": result["history"]},
-                     ensure_ascii=False, indent=2))
-    print("检查点文件：", ckpt.saved)
+    try:
+        # 注意字典展开顺序：先铺 INITIAL，再用任务名覆盖空的 task 字段
+        initial = {**INITIAL, "task": "写一个贪心排序"}
+        result = run(initial, demo_llm, ckpt)
+        print("===== 图式状态流转 =====")
+        print("状态：", result["status"], "｜ attempts：", result["attempts"])
+        print("计划：", result["plan"].replace("\n", " / "))
+        print("最终产出：", result["code"])
+        print("检查报告：", result["test_report"])
+        print("\n===== 节点历史（黑匣子）=====")
+        for i, (node, summary) in enumerate(result["history"], 1):
+            print(f"  {i}. {node:6} | {summary.replace(chr(10), ' / ')}")
+        print("\n===== 检查点与恢复 =====")
+        print("检查点文件：", [Path(p).name for p in ckpt.saved])
+        restored = resume_from(ckpt.saved[1])  # code 节点之后的快照
+        print("从检查点恢复（只恢复状态，不恢复调用栈）：")
+        print("  task =", restored["task"],
+              "｜ attempts =", restored["attempts"],
+              "｜ status =", restored["status"])
+        print("  已写节点 =", [h[0] for h in restored["history"]])
+    finally:
+        ckpt.cleanup()

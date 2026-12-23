@@ -1,6 +1,6 @@
-# illustrative only
-# depends: Python 3.10+ 标准库（json / subprocess / pathlib），不装任何第三方包
-# usage: `python3 mcp_client_min.py`
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：json / subprocess / pathlib）
+# usage: python code/part-4/mcp_client_min.py
 #        它会按 stdio 传输拉起同目录的 mcp_server_min.py，
 #        依次做：能力发现 → 列工具 → 调一次工具，并把三步打印出来。
 #

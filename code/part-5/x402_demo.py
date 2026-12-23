@@ -1,20 +1,19 @@
-# runnable: no
+# runnable: yes
 # depends: 无（Python 3.10+ 标准库）
-# usage: python x402_demo.py
+# usage: python code/part-5/x402_demo.py
 """
-x402 微支付最小演示：把"HTTP 402 + 三个头"这条链路手写一遍。
+x402 微支付最小演示：把"HTTP 402 + 三个头"这条链路手写一遍（离线可运行）。
 
 ⚠️ 关于本文件的诚实声明（重要）：
-   1) 本文件由作者静态推演，**未在真实环境运行过**。
-   2) **HTTP 状态码、三个请求/响应头名、facilitator 的 /verify 与 /settle
-      两个端点、scheme 与 network 必须成对支持这些，是从 x402 仓库 README
-      的流程描述逐条核对来的。**
-   3) 两个 JSON 对象（PaymentRequirements / PaymentPayload）的**字段名**
-      未能联网核对到规范原文，是按 v1 结构写的教学骨架。
-      照抄前请对照 https://github.com/x402-foundation/x402/tree/main/specs
-      逐字段核对一遍。
-   4) 链上结算、签名、EIP-3009 转账授权，这里一律用假数据代替——
+   1) HTTP 状态码、三个请求/响应头名、facilitator 的 /verify 与 /settle
+      两个端点、scheme 与 network 必须成对支持，这些按 x402 仓库 README
+      的流程描述核对。
+   2) 两个 JSON 对象（PaymentRequirements / PaymentPayload）的字段名
+      是按 v1 结构写的教学骨架；使用前请对照
+      https://github.com/x402-foundation/x402/tree/main/specs 逐字段核对。
+   3) 链上结算、签名、EIP-3009 转账授权，这里一律用假数据代替——
       本文件演示的是"钱怎么在协议层流动"，不是"钱怎么上链"。
+   4) 服务端与客户端都在本进程内、只监听 127.0.0.1:9200，不访问外网、不需 key。
 """
 
 import base64
@@ -58,6 +57,9 @@ def payment_requirements() -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass  # 保持演示输出干净
+
     def _send(self, code: int, body: dict, extra: dict | None = None) -> None:
         raw = json.dumps(body).encode("utf-8")
         self.send_response(code)

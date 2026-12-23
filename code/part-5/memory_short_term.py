@@ -1,8 +1,10 @@
-# runnable: no
-# depends: 无（纯标准库）
-# usage: python memory_short_term.py
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库）
+# usage: python code/part-5/memory_short_term.py
 #
-# Ch24 24.2 短时记忆：滑动窗口 + 观察遮罩。本书全程不执行代码，这份文件供逐行阅读。
+# Ch24 24.2 短时记忆：滑动窗口 + 观察遮罩。运行文件末尾的 demo() 可以看到：
+# 大块工具输出先被遮罩裁剪/归一，再进入窗口；窗口超预算时驱逐最旧的条目，
+# 但第一条任务原点永远保留。
 #
 # 短时记忆要解决的不是"记什么"，而是"窗口什么时候停"。它是一个对象，
 # 不是 Ch20 里那个孤零零的 N。窗口对象只记三样东西：条目、预算、驱逐策略。
@@ -164,18 +166,39 @@ class SlidingWindow:
 def demo() -> None:
     """把 24.2 那个预算 4 条的演法跑一遍。
 
-    重点看第 5 轮：超预算时被丢掉的正好是 Q1——任务原点，
-    这是滑窗最朴素也最危险的行为。正文给的补救是给第一条留保留位。
+    重点看第 5 轮：预算 4 条塞进第 5 条时，被驱逐的是第 2 条（最早的工具观察），
+    而第一条「任务原点」被保底保留下来——这就是 evict() 里 len(self.items) > 1 的作用。
+    同时能看到观察遮罩：超长输出被截断成头 3 行 + 省略提示 + 尾 2 行，
+    失败输出被归一成「[失败：权限不足] …」。
     """
     win = SlidingWindow(budget=4)
     win.append(Item(QUESTION, "这酒店要提前三天订"))
-    win.append(Item(OBSERVATION, "查询返回 3 条结果\n" + "候选 A\n" * 20, handle="h://q/1"))
+    big = "查询返回 3 条结果\n" + "\n".join(f"候选 {c}" for c in "ABCDEFGH") + "\n请选择"
+    win.append(Item(OBSERVATION, big, handle="h://q/1"))
+    first_obs = win.items[-1]
     win.append(Item(ANSWER, "最匹配是城南那家"))
     win.append(Item(QUESTION, "帮我订会议室"))
-    dropped = win.append(Item(OBSERVATION, "查询返回 0 条结果\nError: 权限不足", handle="h://q/2"))
-    print("被驱逐的：", [d.payload[:20] for d in dropped])
-    print("窗口内的：", [i.kind for i in win.items])
-    print(json.dumps(win.render(), ensure_ascii=False, indent=2)[:400])
+    dropped = win.append(
+        Item(OBSERVATION, "查询返回 0 条结果\nError: 权限不足", handle="h://q/2"))
+    second_obs = win.items[-1]
+
+    print("===== 1. 观察遮罩（入队前就完成）=====")
+    for label, it in (("大块成功输出", first_obs), ("失败输出", second_obs)):
+        print(f"  {label}（handle={it.handle}）：")
+        print("    " + it.payload.replace("\n", "\n    "))
+    print(f"  累计遮罩次数：{win.masked_count}")
+
+    print("\n===== 2. 驱逐（超预算时丢最旧的，但第一条永远不丢）=====")
+    print("  被驱逐：", [(d.kind, d.payload[:28]) for d in dropped])
+    print("  窗口内：", [(i.kind, i.payload[:28]) for i in win.items])
+    print(f"  当前占用：{win.used()} / 预算 {win.budget}")
+    print("  第一条任务原点仍在：", win.items[0].payload)
+
+    print("\n===== 3. 渲染成消息列表（交给 Ch20 的装配管线）=====")
+    for msg in win.render():
+        flat = msg["content"].replace("\n", " / ")
+        text = flat if len(flat) <= 48 else flat[:48] + "…"
+        print(f"  {msg['role']:9} | {text}")
 
 
 if __name__ == "__main__":

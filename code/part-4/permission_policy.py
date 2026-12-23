@@ -1,8 +1,9 @@
-# illustrative only
-# depends: 无（只用标准库 copy / re / fnmatch）
-# usage: 读文件即可，不需运行
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：copy / re / fnmatch）
+# usage: python code/part-4/permission_policy.py
 #
-# Ch21 21.2 的骨架：一份权限规则怎么被读成一次判定。
+# Ch21 21.2 的可运行版：一份权限规则怎么被读成一次判定。
+# 文件末尾的 demo() 会跑：三档判定、多规则优先级、路径穿越、展开前后各判一次。
 # 这份代码刻意不是一张查表函数——它要回答两件事：
 # 「一条规则要怎样才算对上」和「多条同时命中时听谁的」。
 
@@ -106,13 +107,13 @@ def decide_expanded(intent, expanded, rules, workdir):
     比之前再还原成相对工作区的形状——规则写的就是这个形状（见 21.2.1）。
     """
     before = decide(intent, rules)
-    after = decide(_归一落点(expanded, workdir), rules)
+    after = decide(_normalize_target(expanded, workdir), rules)
     if SEVERITY[before.result] > SEVERITY[after.result]:
         return Verdict(before.result, f"意图本身就该拦（{before.why}），展开后是 {after.result}")
     return after
 
 
-def _归一落点(action, workdir):
+def _normalize_target(action, workdir):
     """落点归一：读 / 写 先过 real_path，再还原成相对工作区的形状去比规则。
 
     real_path 那一遍防的是模型给的 "src/../../.ssh/id_rsa"；
@@ -125,13 +126,13 @@ def _归一落点(action, workdir):
     """
     if action.verb != "读" and action.verb != "写":
         return action
-    根 = "/" + "/".join(p for p in workdir.split("/") if p and p != ".")
-    界 = 根 if 根.endswith("/") else 根 + "/"
-    绝对 = real_path(action.target, workdir)
-    换过 = copy.copy(action)
+    root = "/" + "/".join(p for p in workdir.split("/") if p and p != ".")
+    prefix = root if root.endswith("/") else root + "/"
+    absolute = real_path(action.target, workdir)
+    normalized = copy.copy(action)
     # 工作区之外、相对形式不存在的，保持绝对原样交给兜底规则去判
-    换过.target = 绝对[len(界):] if 绝对.startswith(界) else 绝对
-    return 换过
+    normalized.target = absolute[len(prefix):] if absolute.startswith(prefix) else absolute
+    return normalized
 
 
 def real_path(path, workdir):
@@ -161,3 +162,77 @@ def real_path(path, workdir):
         else:
             stack.append(p)
     return "/" + "/".join(stack)
+
+
+# ---- 演示：规则怎么被读成一次判定 --------------------------------------
+
+def demo():
+    WORKDIR = "/work/proj"
+    rules = [
+        Rule("读", "src/**", ALLOW, kind="glob"),
+        Rule("读", "**/.env", DENY, kind="glob"),
+        Rule("读", "**", ALLOW, kind="glob"),
+        Rule("写", "src/**", ALLOW, kind="glob"),
+        Rule("写", ".git/**", DENY, kind="glob"),
+        Rule("写", "/**", DENY, kind="glob"),
+        Rule("写", "**", ASK, kind="glob"),
+        Rule("执行", "git status*", ALLOW, kind="glob"),
+        Rule("执行", "git commit*", ASK, kind="glob"),
+        Rule("执行", r"(^|\s)(rm|curl|wget)\b", DENY, kind="regex"),
+        Rule("执行", "rm*", DENY, kind="glob"),
+        Rule("执行", "*", ASK, kind="glob"),
+    ]
+
+    print(f"工作区根：{WORKDIR}")
+    print("规则清单：")
+    for r in rules:
+        print("  ", r, f"(kind={r.kind}, specificity={r.specificity})")
+
+    print("\n[1] 三档判定与多规则优先级（书写顺序不影响结果）")
+    cases = [
+        Action("读", "src/main.py"),
+        Action("读", "config/.env"),
+        Action("写", "src/main.py"),
+        Action("写", "README.md"),
+        Action("读", "notes/todo.txt"),
+        Action("执行", "git status -s"),
+        Action("执行", "git commit -m x"),
+        Action("执行", "rm -rf build"),
+        Action("执行", "curl http://example.com"),
+        Action("网络", "example.com"),
+    ]
+    for act in cases:
+        v = decide(act, rules)
+        print(f"  {act!r:32} -> {v.result:5} ｜ {v.why}")
+
+    v_forward = decide(Action("读", "config/.env"), rules)
+    v_reverse = decide(Action("读", "config/.env"), list(reversed(rules)))
+    print(f"  规则倒序后同一动作仍得到：{v_reverse.result}（前后一致={v_forward.result == v_reverse.result}）")
+
+    print("\n[2] 路径穿越：落点必须先过 real_path 归一")
+    raw_paths = ["src/../../.ssh/id_rsa", "src/../src/a.py", "/etc/passwd", "notes/./todo.txt"]
+    for raw in raw_paths:
+        resolved = real_path(raw, WORKDIR)
+        normalized = _normalize_target(Action("写", raw), WORKDIR).target
+        print(f"  原始={raw!r:26} real_path={resolved!r:28} 规则比对用={normalized!r}")
+
+    print("\n[3] 同一意图展开前后各判一次，取更严的那一档")
+    pairs = [
+        (Action("写", "src/app.py"), Action("写", "src/app.py")),
+        (Action("写", "src/app.py"), Action("写", "src/../../.git/config")),
+        (Action("写", "src/app.py"), Action("写", "/etc/passwd")),
+        (Action("执行", "git status"), Action("执行", "git status -s")),
+        (Action("执行", "git status"), Action("执行", "git status && rm -rf build")),
+    ]
+    for intent, expanded in pairs:
+        v = decide_expanded(intent, expanded, rules, WORKDIR)
+        print(f"  意图 {intent!r}\n    展开 {expanded!r}\n    -> {v.result} ｜ {v.why}")
+
+    print("\n[4] 越界的 .. 被夹在工作区根（不会真的爬到工作区外）")
+    print("  real_path('../../etc/passwd', '/work/proj') =",
+          real_path("../../etc/passwd", WORKDIR))
+    print("  注意：绝对路径 /etc/passwd 不混算工作区，会被 /etc/passwd 的拒绝规则拦下。")
+
+
+if __name__ == "__main__":
+    demo()

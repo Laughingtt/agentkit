@@ -1,9 +1,11 @@
-# illustrative only
-"""
-最小 A2A 服务端：放自述页、接单、停下来反问、交付成果。
-Python 3.9+ 标准库。运行：python3 a2a_server_min.py
-协议依据：A2A v1.0。教学示意，未做鉴权与重试，不要搬去生产。
-"""
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：json / uuid / datetime / http.server）
+# usage: python code/part-4/a2a_server_min.py
+#        单独运行会持续监听 127.0.0.1:9000 提供服务（Ctrl-C 退出）；
+#        想一键看完整流程：python code/part-4/a2a_client_min.py
+#
+# 最小 A2A 服务端：放自述页、接单、停下来反问、交付成果。
+# 协议依据：A2A v1.0。教学示意，未做鉴权与重试，不要搬去生产。
 
 import json
 import uuid
@@ -13,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 BASE, VERSION = "http://127.0.0.1:9000", "1.0"
 MEDIA = "application/a2a+json"
 
-# 任务表。真实系统该落库——进度要能被后来的人查回来，这正是第六项职责要的留痕。
+# 任务表。真实系统该存进数据库——进度要能被后来的人查回来，这正是第六项职责要的留痕。
 # 它不是协议字段：协议只规定状态怎么变，不规定你怎么记。
 TASKS = {}
 
@@ -69,15 +71,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def not_found(self):
-        # 这个 server 走 HTTP+JSON 绑定，规范 §11.6 要的错误体是
-        # google.rpc.Status 的 JSON 写法：外层一个 error，里面装 code /
-        # status / message / details 四样。下面省掉了 details 只留三样，
-        # 是删过的示意，不是完整实现。
-        # ⚠️ v0.3 时代这里用的是 application/problem+json（那种 {"title":...,
-        # "status":404} 的形状）——v1.0 已经改掉了，照旧教程抄会抄到过期格式。
-        # 若换成 JSON-RPC 绑定（§9.5），错误体要改成
-        # {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":...}}，
-        # 且 HTTP 状态码仍是 200。见 Part 5 Ch27 的 27.5.3。
+        # 这个 server 走 HTTP+JSON 绑定。v1.0 的错误体是外层一个 error，
+        # 里面装 code / status / message / details 四样；下面省掉了 details，
+        # 只留三样，是删过的示意，不是完整实现。
+        # ⚠️ v0.3 时代用的是 application/problem+json（{"title": ...} 那种形状），
+        # v1.0 已经改掉了，照旧教程抄会抄到过期格式。
         self.reply(404, {"error": {"code": 404, "status": "NOT_FOUND", "message": "Not Found"}})
 
     def do_GET(self):
@@ -115,5 +113,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("示例服务端：{}  自述页：{}/.well-known/agent-card.json".format(BASE, BASE))
+    print("示例服务端：{}  自述页：{}/.well-known/agent-card.json".format(BASE, BASE), flush=True)
     HTTPServer(("127.0.0.1", 9000), Handler).serve_forever()

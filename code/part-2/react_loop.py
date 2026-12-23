@@ -1,7 +1,10 @@
 # runnable: yes
-# 最小 ReAct 循环（Ch10 配套示例）
-# 依赖：Python >= 3.10，仅标准库；用规则模拟 LLM 的 Thought/Action 决策，不依赖外部 API
-# 目的：让读者看见 Thought -> Action -> Observation 三步循环的真实数据流
+# depends: stdlib
+# usage: python3 code/part-2/react_loop.py
+# 说明：Ch10 配套示例——最小 ReAct 循环：
+#       Thought（想）→ Action（调工具）→ Observation（看结果）反复交替，
+#       用规则模拟 LLM 的决策，不依赖外部 API。
+# 目的：让读者看见 Thought -> Action -> Observation 三步循环的真实数据流。
 
 # ---------- 两个模拟工具 ----------
 def search(query: str) -> str:
@@ -52,6 +55,14 @@ def react(question: str, max_steps: int = 5) -> str:
     return "达到最大步数，未得到答案。"
 
 
+def main() -> None:
+    question = "法国首都人口的两倍是多少？"
+    print(f"问题：{question}\n")
+    answer = react(question)
+    print("\n>>> Final Answer: " + answer)
+    assert answer == "420 万", f"预期答案为 420 万，实际为 {answer!r}"
+    print("OK：ReAct 循环靠 search 取事实、calc 算结果，最终得出 420 万。")
+
+
 if __name__ == "__main__":
-    answer = react("法国首都人口的两倍是多少？")
-    print("\n>>> " + answer)
+    main()

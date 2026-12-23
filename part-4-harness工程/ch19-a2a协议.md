@@ -1,5 +1,7 @@
 # Ch19 A2A：让 Agent 之间也能对上话
 
+> 全书位置：Part 4（Harness 工程） · 第 19/34 章 · 上一站：Ch18 MCP 协议 → 下一站：Ch20 上下文工程与记忆
+
 > 一句话简介：工具是一次调用，委派是一件事——A2A 讲的就是后者。
 
 上一章讲完 MCP，外壳第 4 项职责「**协议接入**」只做了一半。那一半叫"把工具接进来"，这一半叫"**把另一个 Agent 接进来**"。很多人读完两章还是糊的，症结不在术语难，而在**根本没意识到这是两种不同的接法**。
@@ -48,6 +50,13 @@ graph TD
 
 活儿分给了两个专才。问题来了：**报告 Agent 怎么把活儿派给检索 Agent？**
 
+先补四个马上要用的词（Ch18 已经认过 JSON 和 HTTP，这里只回扣一下）：
+
+- **JSON**：一种 `键: 值` 的文本单据，像填好的表格；大括号装一组，方括号装一排。
+- **HTTP POST**：电脑之间"把一份内容交给对方"的请求动作（`http_post` 就是程序替你做这件事）。
+- **422**：一个 HTTP 状态码，意思是"我看懂了你的请求，但里面的内容/字段不对，没法处理"。
+- **互操作**：不同厂家做的程序，只要都遵守同一套约定，就能互相配合——不要求内部用同一种语言或框架。
+
 ### 19.1.2 没有协议的日子
 
 按最直觉的办法干：在报告 Agent 里直接写调用。
@@ -94,6 +103,18 @@ A2A 就是为这句话而生的。它不发明 Agent，只规定**两个都不�
                                      "parts": [ {"text": "要限定年份范围吗？"} ] } } } }
 ```
 
+逐字段读一下这段 JSON（第一次看不用背字段名）：
+
+| 字段 | 白话 |
+|---|---|
+| `message` | 这一轮要说的话 |
+| `role` | 谁说的：`ROLE_USER` 是用户方，`ROLE_AGENT` 是 Agent 方 |
+| `parts` | 消息内容切成的小块；`[{"text": "..."}]` 就是一块文字 |
+| `task` | 一个任务对象（不是最终结果） |
+| `id` | 任务编号，以后接着聊都靠它找回同一件事 |
+| `status.state` | 任务当前状态；`TASK_STATE_INPUT_REQUIRED` 表示"等你补充信息" |
+| `status.message` | 任务附带给你的话（这里是一句反问） |
+
 读法：客户端发出**一句话**，服务端回给它的**不是结果，是一个任务**；它现在停在"等你回话"，还附了一句反问。**注意"任务"这两个字**——有编号、有状态、能暂停、稍后接着走。这是本章第一个要展开的新概念，后面还要再认识两个：**任务的状态**（19.4）和**任务的成果**（19.5），它们同样建立在这两个字上。
 
 顺带把话说全：一个协议只做四件事——**怎么找到对方**（一张固定地址的自述页，19.3）、**怎么派活**、**怎么知道进度**、**干完了拿什么**。至于"你怎么想"、"你调什么工具"、"你的模型多大"，**协议一概不问。不问，才有互操作。**
@@ -133,11 +154,13 @@ A2A 项目在 v1.0 发布公告里，把它和 MCP 的关系写成一句话：
 }
 ```
 
+先把字段对一遍：`name` / `description` / `version` 是名字、一句话介绍、版本号；`supportedInterfaces` 是"从哪儿接活"，里面每一项包含 `url`（服务地址）、`protocolBinding`（用哪种通信方式，这里是 HTTP+JSON）、`protocolVersion`（协议版本）；`capabilities` 是能力开关（`streaming` 能不能边干边推、`pushNotifications` 能不能主动推送）；`skills` 是技能清单，每项有 `id`、`name`、`description`。
+
 只有三处要紧：**`skills` 是这张卡的正文**，每条技能有一句 `description`——**这是写给模型读的**，模型靠它决定派不派，所以要写"能做什么"、别写"我很好用"；**`supportedInterfaces` 告诉你从哪儿接活**，v1.0 把原先分散在顶层的地址和首选传输方式合并成了这个有序数组，**第一个最推荐**；**`capabilities` 是它的诚实声明**，这里写着不支持推送通知，客户端就不该指望它半夜来敲门。
 
 ### 19.3.2 为什么非要放在固定地址上
 
-这一步很反直觉：**规定一个大家都能猜到的地址，比提供一个搜索功能有用得多。** 地址固定之后，客户端拿到的就只有一个域名：
+这一步很反直觉：**规定一个大家都能猜到的地址，比提供一个搜索功能有用得多。** 地址固定之后，客户端拿到的就只有一个域名（URL 就是网址；`GET` 是按地址取一份内容）：
 
 ```text
 GET https://{对方域名}/.well-known/agent-card.json
@@ -169,22 +192,24 @@ GET https://{对方域名}/.well-known/agent-card.json
 
 ### 19.4.2 八个状态，一张图看完
 
-v1.0 定义了八个状态。按"任务还能不能动"分三组：
+v1.0 定义了八个状态。按"任务还能不能动"分三组。**先记住一个对应关系**：表格和日常文档里为了好念，常把状态写成短横线小写的**短名**（如 `input-required`）；而代码和 JSON 里用的是大写下划线的**正式值**（如 `TASK_STATE_INPUT_REQUIRED`）。**它们是同一个状态**，不是两个。
 
-| 分组 | 状态 | 白话 |
-|---|---|---|
-| **在途** | `submitted` 已接单 | 我收到了，还没开工 |
-| | `working` 处理中 | 正在干 |
-| **中断** | `input-required` 等你补信息 | **停下来，要你回一句才能继续** |
-| | `auth-required` 等你授权 | 停下来，缺凭证 |
-| **终结** | `completed` 完成 | 干成了，成果在后面 |
-| | `failed` 失败 | 干了，干砸了 |
-| | `canceled` 已取消 | 还没干完就停了 |
-| | `rejected` 已拒绝 | 我不接这个活 |
+| 分组 | 短名（文档常用） | JSON 里的正式值 | 白话 |
+|---|---|---|---|
+| **在途** | `submitted` | `TASK_STATE_SUBMITTED` | 已接单：我收到了，还没开工 |
+| | `working` | `TASK_STATE_WORKING` | 处理中：正在干 |
+| **中断** | `input-required` | `TASK_STATE_INPUT_REQUIRED` | 等你补信息：**停下来，要你回一句才能继续** |
+| | `auth-required` | `TASK_STATE_AUTH_REQUIRED` | 等你授权：停下来，缺凭证 |
+| **终结** | `completed` | `TASK_STATE_COMPLETED` | 完成：干成了，成果在后面 |
+| | `failed` | `TASK_STATE_FAILED` | 失败：干了，干砸了 |
+| | `canceled` | `TASK_STATE_CANCELED` | 已取消：还没干完就停了 |
+| | `rejected` | `TASK_STATE_REJECTED` | 已拒绝：我不接这个活 |
 
 `rejected` 和 `failed` 不是一回事：**`failed` 是我试了但没成，`rejected` 是我压根不接。**
 
 规范里其实还有第九个取值 `TASK_STATE_UNSPECIFIED`，本章不算它在内——那是留空时的默认值占位，不是任务真的停在一个叫"不知道"的状态上。
+
+把状态和它们之间能走的路画出来，就是一张**状态机（state machine）图**：状态像游戏里的关卡，箭头像"这关能去哪一关"。下面这张图用短名画（代码里换成正式值即可）：
 
 ```mermaid
 stateDiagram-v2
@@ -257,12 +282,12 @@ sequenceDiagram
 |---|---|---|
 | 连的是 | **工具**——给一个 Agent 加工具 | **Agent**——让两个 Agent 协作 |
 | 产物 | 工具的调用与返回 | 一个**有生命周期的任务** |
-| 能否中途问人 | 不能（问人发生在本地壳里） | **能**，`input-required` |
+| 能否中途问人 | 能在**一轮工具调用内**请求补充（input-required/旧版 elicitation），但没有长生命周期任务 | **能**，`input-required`，任务可长时间暂停并带编号 |
 | 耗时 | 通常毫秒级 | 可能几秒到几小时 |
 | 对方是否不透明 | 工具的说明书是公开的 schema | **对方内部一律不透明**，这是设计目标 |
 | 典型场景 | 读文件、查数据库、跑测试 | 专精检索、法务审阅、跨部门协作 |
 
-按顺序问三个问题，答到"是"就停：**它需要自己做判断吗？** 只是执行一条明确指令 → 工具。**它中途可能需要反问我吗？** 会停、会要参数、会要授权 → Agent。**它是别人写的、我改不动吗？** → Agent，因为不透明正是它的卖点。
+按顺序问三个问题：**它只是执行一条明确指令、自己不做判断、也不会长时间挂着等你回话吗？** 是 → 工具（MCP）。**它需要自己规划、可能中途反问、可能跑很久吗？** 是 → Agent（A2A）。**它是别人写的、我改不动吗？** → 也优先当 Agent，因为不透明正是它的卖点。
 
 **两者不是二选一，几乎总是一起用。** 远端那个 Agent 的外壳内部，很可能正用 MCP 接着一堆工具——你把活儿派给它之后，它自己该调什么调什么：
 
@@ -274,36 +299,15 @@ sequenceDiagram
 
 ## 19.7 最小服务端与客户端
 
+完整可运行的两份文件在 `code/part-4/a2a_server_min.py` 与 `code/part-4/a2a_client_min.py`（纯标准库，已通过运行）。下面只节选最能说明协议的几段，不用逐行读；能对照着说出"服务端在交换什么"就够了（`BASE`、`VERSION` 是文件开头定义的服务地址和协议版本）。
+
 ### 19.7.1 一个能被人委派的 Agent（服务端）
 
+**第一段：自述页**——`GET /.well-known/agent-card.json` 拿到的就是它，字段和 19.3 那张卡一一对应：
+
 ```python
-# illustrative only
-"""
-最小 A2A 服务端：放自述页、接单、停下来反问、交付成果。
-Python 3.9+ 标准库。运行：python3 a2a_server_min.py
-协议依据：A2A v1.0。教学示意，未做鉴权与重试，不要搬去生产。
-"""
-
-import json
-import uuid
-from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler, HTTPServer
-
-BASE, VERSION = "http://127.0.0.1:9000", "1.0"
-MEDIA = "application/a2a+json"
-
-# 任务表。真实系统该落库——进度要能被后来的人查回来，这正是第六项职责要的留痕。
-# 它不是协议字段：协议只规定状态怎么变，不规定你怎么记。
-TASKS = {}
-
-
-def now():
-    """协议要求 ISO 8601、UTC、毫秒精度。"""
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-
-
+# 节选：完整文件见 code/part-4/a2a_server_min.py
 def agent_card():
-    """对外的自述页。发现地址被规范定死，拿到域名就能找到你。"""
     return {
         "name": "档案检索助手",
         "description": "只做一件事：把一份复杂档案查清楚并交回结论，不写报告。",
@@ -311,173 +315,67 @@ def agent_card():
         "supportedInterfaces": [
             {"url": BASE, "protocolBinding": "HTTP+JSON", "protocolVersion": VERSION}],
         "capabilities": {"streaming": False, "pushNotifications": False},
-        "skills": [{
-            "id": "archive_lookup", "name": "复杂档案检索",
-            "description": "给定档案主题与年份范围，检索并汇总成结构化结论。"}],
-    }
+        "skills": [{"id": "archive_lookup", "name": "复杂档案检索",
+                    "description": "给定档案主题与年份范围，检索并汇总成结构化结论。"}]}
+```
 
+**第二段：停在半路问人。** 任务接单后先记成 `WORKING`；需要补充信息时，把状态改成 `TASK_STATE_INPUT_REQUIRED`，并挂上那句反问：
 
-def start_task():
-    """接单：先返回"处理中"，干到一半才可能回头问人。"""
-    task = {"id": str(uuid.uuid4()),
-            "status": {"state": "TASK_STATE_WORKING", "timestamp": now()}}
-    TASKS[task["id"]] = task
-    return task
-
-
+```python
 def ask_back(task, question):
-    """停在"等你回话"上——这正是 A2A 与工具调用的分水岭。"""
     task["status"] = {"state": "TASK_STATE_INPUT_REQUIRED", "timestamp": now(),
                       "message": {"role": "ROLE_AGENT", "parts": [{"text": question}]}}
 
-
 def deliver(task, answer):
-    """交付。产出物用 artifact 装，和过程中的对话分开存放。"""
     task["status"] = {"state": "TASK_STATE_COMPLETED", "timestamp": now()}
     task["artifacts"] = [{"artifactId": str(uuid.uuid4()), "name": "检索结论",
                           "parts": [{"text": answer}]}]
-
-
-class Handler(BaseHTTPRequestHandler):
-    def reply(self, code, body):
-        raw = json.dumps(body, ensure_ascii=False).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", MEDIA)
-        self.send_header("Content-Length", str(len(raw)))
-        self.end_headers()
-        self.wfile.write(raw)
-
-    def not_found(self):
-        # 这个 server 走 HTTP+JSON 绑定，规范 §11.6 要的错误体是
-        # google.rpc.Status 的 JSON 写法：外层一个 error，里面装 code /
-        # status / message / details 四样。下面省掉了 details 只留三样，
-        # 是删过的示意，不是完整实现。
-        # ⚠️ v0.3 时代这里用的是 application/problem+json（那种 {"title":...,
-        # "status":404} 的形状）——v1.0 已经改掉了，照旧教程抄会抄到过期格式。
-        # 若换成 JSON-RPC 绑定（§9.5），错误体要改成
-        # {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":...}}，
-        # 且 HTTP 状态码仍是 200。见 Part 5 Ch27 的 27.5.3。
-        self.reply(404, {"error": {"code": 404, "status": "NOT_FOUND", "message": "Not Found"}})
-
-    def do_GET(self):
-        path = self.path.split("?")[0]
-        if path == "/.well-known/agent-card.json":
-            self.reply(200, agent_card())
-            return
-        if path.startswith("/tasks/"):
-            task = TASKS.get(path[len("/tasks/"):])
-            self.reply(200, {"task": task}) if task else self.not_found()
-            return
-        self.not_found()
-
-    def do_POST(self):
-        if self.path.split("?")[0] != "/message:send":
-            self.not_found()
-            return
-        # 真实实现还必须校验 A2A-Version 请求头
-        n = int(self.headers.get("Content-Length", "0"))
-        msg = json.loads(self.rfile.read(n) or b"{}").get("message", {})
-        text = "".join(p.get("text", "") for p in msg.get("parts", []))
-        task_id = msg.get("taskId")
-
-        # 整个 A2A 的会话逻辑，就是下面这一个字段
-        if task_id is None:
-            task = start_task()
-            ask_back(task, "这份档案要限定年份范围吗？给我一个起止年份。")
-        else:
-            task = TASKS.get(task_id)
-            if task is None:
-                self.not_found()
-                return
-            deliver(task, "已按「{}」检索完毕，命中 3 份相关文件。".format(text))
-        self.reply(200, {"task": task})
-
-
-if __name__ == "__main__":
-    print("示例服务端：{}  自述页：{}/.well-known/agent-card.json".format(BASE, BASE))
-    HTTPServer(("127.0.0.1", 9000), Handler).serve_forever()
 ```
 
-三处值得停下来看：**`do_GET` 的第一个分支就是 19.3 那张自述页**，无参数、无鉴权，拿到域名就能读；**`do_POST` 的分岔点只有一个——这次消息带没带 `taskId`**，带了就接着原来那件事说，没带就是新开一件事；**`TASKS` 这张表不在协议里**，它是第 6 项「会话与状态」要的留痕。
+**第三段：整个 A2A 的会话逻辑，就是这一个分岔**——这次消息有没有带 `taskId`：
+
+```python
+# 来自 do_POST("/message:send") 的核心分支
+if task_id is None:                       # 没带编号：新开一件事
+    task = start_task()
+    ask_back(task, "这份档案要限定年份范围吗？给我一个起止年份。")
+else:                                     # 带了编号：接着原来那件事说
+    task = TASKS.get(task_id)
+    deliver(task, "已按「{}」检索完毕，命中 3 份相关文件。".format(text))
+```
+
+`TASKS` 这张任务表不在协议里，它是第 6 项「会话与状态」要的留痕；完整文件还包含 `do_GET` 的路由和错误响应，注释里写着"真实实现还必须加"的部分（鉴权、校验请求头、把任务存进数据库等）就是这里刻意省略的。**不要把它搬去生产。**
 
 ### 19.7.2 委派的那一方（客户端）
 
+客户端逻辑同样只有两段要紧：**带着编号发消息**（`send`），以及**追着任务状态走的那个循环**：
+
 ```python
-# illustrative only
-"""
-最小 A2A 客户端：读自述页 → 派一个任务 → 顺着状态走到终态。
-Python 3.9+ 标准库。先启动 a2a_server_min.py，再 python3 a2a_client_min.py
-协议依据：A2A v1.0。教学示意，未做鉴权与证书校验。
-"""
-
-import json
-import urllib.request
-
-BASE, VERSION = "http://127.0.0.1:9000", "1.0"
-MEDIA = "application/a2a+json"
-
-# 本章的核心：任务要么停在"还要你补一句"，要么已经落地了。
-INTERRUPTED = {"TASK_STATE_INPUT_REQUIRED", "TASK_STATE_AUTH_REQUIRED"}
-TERMINAL = {"TASK_STATE_COMPLETED", "TASK_STATE_FAILED",
-            "TASK_STATE_CANCELED", "TASK_STATE_REJECTED"}
-
-
-def request(method, path, body=None):
-    """一次协议请求。真实实现还要加超时、重试与鉴权头。"""
-    data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body else None
-    req = urllib.request.Request(BASE + path, data=data, method=method)
-    req.add_header("Content-Type", MEDIA)
-    # A2A-Version 从 v1.0 起必填：对方升级之后，两端才知道在讲哪一版
-    req.add_header("A2A-Version", VERSION)
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def discover():
-    """第 1 步：先读自述页，看它会什么，别急着派。"""
-    card = request("GET", "/.well-known/agent-card.json")
-    print("找到 Agent：{}（{}）".format(card["name"], card["version"]))
-    for skill in card["skills"]:
-        print("  技能：{} — {}".format(skill["name"], skill["description"]))
-
-
+# 节选：完整文件见 code/part-4/a2a_client_min.py
 def send(text, task_id=None):
-    """带 task_id 就是"接着那件事说"，不带就是"新开一件事"。"""
     msg = {"role": "ROLE_USER", "parts": [{"text": text}]}
     if task_id:
-        msg["taskId"] = task_id
+        msg["taskId"] = task_id              # 带上编号 = 接着原来那件事说
     return request("POST", "/message:send", {"message": msg})["task"]
 
-
-def main():
-    discover()
-    print("\n派活：查一份 2023 年的项目验收档案")
-    task = send("帮我查一份 2023 年的项目验收档案")
-    task_id = task["id"]
-
-    # 整个客户端的主循环就是这个 while：追着任务状态走，
-    # 遇到"停下来问人"就补一句再送回去，遇到终态就收工。
-    while True:
-        state = task["status"]["state"]
-        print("  状态：{}".format(state))
-        if state in TERMINAL:
-            break
-        if state in INTERRUPTED:
-            print("  它反问：{}".format(task["status"]["message"]["parts"][0]["text"]))
-            task = send("限定 2023 年 1 月到 6 月", task_id)
-            continue
-        # 协议给了三种等结果的办法，这里用最简单的轮询。
-        task = request("GET", "/tasks/{}".format(task_id))["task"]
-
-    for art in task.get("artifacts", []):
-        print("交付物[{}]：{}".format(art["name"], art["parts"][0]["text"]))
-
-
-if __name__ == "__main__":
-    main()
+# 主循环（在 run_flow() 里）：遇到终态收工、遇到反问就答、还在干活就轮询
+while True:
+    state = task["status"]["state"]
+    print("  状态：{}".format(state))
+    if state in TERMINAL:                    # completed/failed/canceled/rejected
+        break
+    if state in INTERRUPTED:                 # input-required / auth-required
+        print("  它反问：{}".format(task["status"]["message"]["parts"][0]["text"]))
+        task = send("限定 2023 年 1 月到 6 月", task_id)
+        continue
+    task = request("GET", "/tasks/{}".format(task_id))["task"]   # 轮询
 ```
 
-**整个客户端的主循环就是那个 `while`，一共三种分支**：到终态就收工；对方在问你就答了再送回去；还在干活就等一会儿再看。**A2A 的客户端逻辑，本质上就是一个状态机。** 两个文件一起跑会看到：
+**这个循环就是一个状态机**（19.4.2 讲过定义）：到终态就收工；对方在问你就补一句再送回去；还在处理就隔一会儿查一次。两个文件一起跑会看到：
+
+```bash
+python3 code/part-4/a2a_client_min.py
+```
 
 ```text
 找到 Agent：档案检索助手（1.0.0）
@@ -489,9 +387,9 @@ if __name__ == "__main__":
 交付物[检索结论]：已按「限定 2023 年 1 月到 6 月」检索完毕，命中 3 份相关文件。
 ```
 
-**这一屏里 `input-required` 那一行是全章最值钱的一行。** 19.1 那四类故障里的第二类在这一屏里被彻底解决了，解决它的是对方状态上的两个词加一段 JSON。
+**只需看懂这几行：** 前两行是读自述页（19.3）；中间 `状态：TASK_STATE_INPUT_REQUIRED` 那一行是全章最值钱的一行——对方停下来问人，任务还挂着、稍后能接着走；下一行它带着补充答案重新发了一次，拿到 `COMPLETED`；最后一行是 `artifact` 成果。19.1 那四类故障里的第二类（对方反问导致超时）就是被这一来一回解决的。
 
-上面这两个文件是**能读懂就够用**的最小版：全部用标准库手写，路由、存储、错误处理都压在最简的一层上，注释里凡是写着「真实实现还必须……」的地方，都是这里刻意省掉的。**Part 5 Ch27 会把它们补成扛得住的版本**——用装饰器把一组端点一次注册掉，而不是像这里每加一个端点就得改一次 `do_GET`；任务表从进程里的字典换成能落库、能被后来的人查回来的存储，再补上鉴权、超时、重试和并发。**本章只想让你看清 A2A 到底在交换什么。**
+完整文件里 `INTERRUPTED` / `TERMINAL` / `request()` / `discover()` / `ensure_server()` 都有定义；Part 5 Ch27 会把它们补成扛得住的版本（路由注册、落库、鉴权、超时、重试、并发）。**本章只想让你看清 A2A 到底在交换什么。**
 
 ## 19.8 A2A 在外壳里的位置
 
@@ -518,6 +416,14 @@ if __name__ == "__main__":
 
 **本章到此只做一件事：讲清楚第 4 项职责的另一半。**
 
+
+> **配套可运行 demo：** `python3 code/part-4/a2a_client_min.py`——会自动拉起同目录的 `a2a_server_min.py`，完整走一遍“读自述页 → 派活 → 对方反问 → 补一句 → 收成果”。
+
+### 读完只要记住 3 件事
+
+1. **工具是一次调用，委派是一件事。** 当一个外部能力会自己做判断、要跑很久、甚至中途回头问人，它就该按 Agent 来对接（A2A），而不是当一个函数调用（MCP）。
+2. **A2A 只规定四件事**：怎么找到对方（固定地址的 Agent Card 自述页）、怎么派活、怎么知道进度、干完拿什么（Message 装过程，Artifact 装成果）。
+3. **任务有八个状态，`input-required` 最关键**：它让任务能停下来问人、隔任意长时间再把答案补回去——这是工具调用没有的第三种状态。
 
 ## 本章小结
 
@@ -546,7 +452,7 @@ if __name__ == "__main__":
 ### 推荐博客 / 教程
 
 - [Agent Discovery 专题](https://github.com/a2aproject/A2A/blob/v1.0.1/docs/topics/agent-discovery.md)——三种发现方式与自述页的缓存、安全注意事项。
-- [a2a-python SDK](https://github.com/a2aproject/a2a-python)——官方 Python SDK。本章示例为了不引入手册依赖，只用标准库手写。
+- [a2a-python SDK](https://github.com/a2aproject/a2a-python)——官方 Python SDK（封装好协议细节的开发包）。本章示例为了不引入手册依赖，只用标准库手写。
 
 ### 视频 / 课程
 

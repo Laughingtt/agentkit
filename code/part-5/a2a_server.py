@@ -1,20 +1,18 @@
-# runnable: no
-# depends: 无（Python 3.10+ 标准库）
-# usage: python a2a_server.py
-"""
-最小 A2A 服务端：一份自述页 + 两个 JSON-RPC 方法（SendMessage / GetTask）。
-
-协议依据：A2A v1.0。
-自述页路径 /.well-known/agent-card.json、任务状态值取自 v1.0 规范。
-
-⚠️ 与 Part 4 那个 a2a_server_min.py 的两处有意差别：
-   1) 未命中时返回标准 JSON-RPC 2.0 error object（规范 §9.5 的要求），
-      而不是 problem+json —— 后者不是 A2A 的规范性错误格式。
-   2) 方法走 JSON-RPC 的 SendMessage / GetTask，路径仍是 POST /message:send
-      与 GET /tasks/{id}。
-
-⚠️ 本文件由作者静态推演，未在真实环境运行过。
-"""
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：json / uuid / datetime / http.server）
+# usage: python code/part-5/a2a_server.py
+#        单独运行会持续监听 127.0.0.1:9100 提供服务（Ctrl-C 退出）；
+#        一键跑完整流程：python code/part-5/a2a_client.py
+#
+# 最小 A2A 服务端：一份自述页 + 两个 JSON-RPC 方法（SendMessage / GetTask）。
+# 协议依据：A2A v1.0。
+# 自述页路径 /.well-known/agent-card.json、任务状态值取自 v1.0 规范。
+#
+# ⚠️ 与 Part 4 那个 a2a_server_min.py 的两处有意差别：
+#    1) 未命中时返回标准 JSON-RPC 2.0 error object（规范 §9.5 的要求），
+#       而不是 problem+json —— 后者不是 A2A 的规范性错误格式。
+#    2) 方法走 JSON-RPC 的 SendMessage / GetTask，路径仍是 POST /message:send
+#       与 GET /tasks/{id}。
 
 import json
 import uuid
@@ -39,12 +37,12 @@ def now() -> str:
 def agent_card() -> dict:
     """自述页。地址被规范定死，拿到域名就能找到你。"""
     return {
-        "protocolVersion": PROTOCOL_VERSION,
         "name": "行程整理助手",
         "description": "把一堆零散行程排成一份可执行的时间表，只排表不出门。",
         "version": "1.0.0",
-        "url": BASE,
-        "preferredTransport": "HTTP+JSON",
+        "supportedInterfaces": [
+            {"url": BASE, "protocolBinding": "HTTP+JSON", "protocolVersion": PROTOCOL_VERSION}
+        ],
         "capabilities": {"streaming": False, "pushNotifications": False},
         "skills": [
             {

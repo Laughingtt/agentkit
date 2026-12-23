@@ -1,8 +1,9 @@
-# illustrative only
-# depends: Python 3.10+ 标准库（json / sys），不装任何第三方包
-# usage: 通常由 mcp_client_min.py 以子进程方式拉起（走 stdio 传输）；
-#        想手工看一眼：把一段 JSON-RPC 请求写进文件，
-#        然后 `python3 mcp_server_min.py < in.jsonl`，逐行读它的回答。
+# runnable: yes
+# depends: 无（Python 3.10+ 标准库：json / sys）
+# usage: python code/part-4/mcp_server_min.py
+#        推荐由客户端拉起并跑通全流程：python code/part-4/mcp_client_min.py
+#        手工喂 JSON-RPC 行：python code/part-4/mcp_server_min.py < in.jsonl
+#        直接运行本文件时，会打印一条内置 tools/list 请求的响应后退出。
 #
 # Ch18 18.8 的最小 MCP server。它只干三件事，其余一律不实现：
 #   1. server/discover —— 把自己支持哪个协议版本、有哪些能力报出去
@@ -80,7 +81,8 @@ def call_search_notes(params):
     args = params.get("arguments", {})
     keyword = args.get("keyword", "")
     limit = args.get("limit", 5)
-    hits = [t for t in NOTES if keyword in t]
+    # 标题和正文都搜：正文命中的笔记同样是用户想找的（例如搜"协议"命中周会纪要）
+    hits = [t for t in NOTES if keyword in t or keyword in NOTES[t]]
     if not hits:
         return _text_result("没有命中任何笔记。")
     body = "\n".join(f"- {t}：{NOTES[t][:20]}…" for t in hits[:limit])
@@ -159,8 +161,17 @@ def handle(req):
 
 
 def main():
+    # 终端直接运行（没有客户端喂请求）时，给一个能看懂的自检输出
+    if sys.stdin.isatty():
+        demo = {"jsonrpc": "2.0", "id": "demo-1", "method": "tools/list", "params": {}}
+        print("[直接运行] 这是 stdio server；正常用法是由 mcp_client_min.py 拉起。")
+        print("下面是一次内置 tools/list 的分派结果：")
+        print(json.dumps(handle(demo), ensure_ascii=False, indent=2))
+        return
+
     # 请求里的 _meta 带协议版本；服务端据此判断来者是不是 2026 版。
     # 这里只做最基本的核对：版本不认识就报 -32022。
+    processed = 0
     for line in sys.stdin:
         line = line.strip()
         if not line:
@@ -175,6 +186,7 @@ def main():
             sys.stdout.flush()
             continue
 
+        processed += 1
         meta = req.get("params", {}).get("_meta", {})
         version = meta.get("io.modelcontextprotocol/protocolVersion")
         if version and version != PROTOCOL_VERSION:
@@ -188,6 +200,13 @@ def main():
 
         sys.stdout.write(json.dumps(handle(req), ensure_ascii=False) + "\n")
         sys.stdout.flush()
+
+    # 非交互场景下 stdin 直接是空的（例如自动化脚本直接运行本文件）：
+    # 也给一个自检输出，免得看起来"什么都没发生"。
+    if processed == 0:
+        demo = {"jsonrpc": "2.0", "id": "demo-1", "method": "tools/list", "params": {}}
+        print("[直接运行] 未收到 stdin 请求；下面是一次内置 tools/list 的响应：")
+        print(json.dumps(handle(demo), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
