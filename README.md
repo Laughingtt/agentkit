@@ -1,12 +1,12 @@
 # Agent原理及实践
 
-一本从原理到实践的中文技术书籍，面向有初步电脑/编程基础、没有 AI/ML 背景的初学者——**表达按“初中生也能读懂”的标准来写**。
+一本从原理到实践的中文技术书籍，面向有初步电脑/编程基础、没有 AI/ML 背景的初学者——**表达按“初中生也能读懂”的标准来写**。全书共 **7 个 Part、42 章**（Ch1–Ch42）：Part 1–6 把 Agent 从原理讲到工业落地，新增的 Part 7「实战与进阶」带你部署、调试、评测，并动手组装一个 mini coding agent。
 
 > **零基础先读：** [读前须知](part-0-读前须知/README.md)——用 10 分钟先把终端、文件、进程、端口、API、JSON、HTTP 这些电脑词讲白，再开始正文。
 
-## 全书知识树：34 章全景图
+## 全书知识树：42 章全景图
 
-把整本书想成一棵从零长起来的树：**先认识“模型”这个零件 → 看人们怎么把它变成 Agent → 拆开 Agent 的内部 → 给 Agent 套上工程外壳 → 亲手写功能 → 上线运行**。图中每个方框是一章，第二行是这一章用白话回答的问题；沿着箭头从上往下读，就是推荐顺序。
+把整本书想成一棵从零长起来的树：**先认识“模型”这个零件 → 看人们怎么把它变成 Agent → 拆开 Agent 的内部 → 给 Agent 套上工程外壳 → 亲手写功能 → 上线运行 → 实战、调试与进阶**。图中每个方框是一章，第二行是这一章用白话回答的问题；沿着箭头从上往下读，就是推荐顺序。
 
 ```mermaid
 graph TD
@@ -68,18 +68,31 @@ graph TD
         C29 --> C30 --> C31 --> C32 --> C33 --> C34
     end
 
+    subgraph P7["Part 7 实战与进阶：把它做成、跑稳、调好"]
+        C35["Ch35 部署与运行可靠性<br/>怎么让 Agent 跨崩溃、跨部署继续跑"]
+        C36["Ch36 mini coding agent 综合项目<br/>从零组装一个能改代码的 Agent"]
+        C37["Ch37 调试 Agent<br/>怎么从 trace 走到最小复现"]
+        C38["Ch38 指令、提示词与结构化输出设计<br/>怎么把要求写清楚、让输出可校验"]
+        C39["Ch39 Agent 级评测与基准<br/>怎么评一次任务而不只是一条回答"]
+        C40["Ch40 Coding Agent 设计与主流产品对照<br/>主流产品各自做了什么、放弃什么"]
+        C41["Ch41 浏览器与 Computer-use Agent<br/>怎么让 Agent 看界面、点按钮"]
+        C42["Ch42 Agent 后训练与微调选读<br/>什么时候才该微调而不是改提示词"]
+        C35 --> C36 --> C37 --> C38 --> C39 --> C40 --> C41 --> C42
+    end
+
     C5 --> C6
     C10 --> C11
     C16 --> C17
     C22 --> C23
     C28 --> C29
+    C34 --> C35
 ```
 
 **读图方法：**
 
-- **纵轴是深度**：越往下越接近“把 Agent 真正做出来并上线”；Part 1–3 是基础与原理，Part 4–5 是工程与实现，Part 6 是运营。
+- **纵轴是深度**：越往下越接近“把 Agent 真正做出来并上线”；Part 1–3 是基础与原理，Part 4–5 是工程与实现，Part 6 是运营，Part 7 是实战与进阶。
 - **每个 Part 里按章号顺序往下走**：前几章先建立直觉，最后的小结章把这一 Part 收拢。
-- **每章标题下都有“全书位置”一行**：例如 `Part 4（Harness 工程）· 第 18/34 章 · 上一站：Ch17 → 下一站：Ch19`。读到哪一章，抬头就能知道自己在树上的哪个位置。
+- **每章标题下都有“全书位置”一行**：例如 `Part 4（Harness 工程）· 第 18/42 章 · 上一站：Ch17 → 下一站：Ch19`。读到哪一章，抬头就能知道自己在树上的哪个位置。
 - **不需要背完整棵树**：先知道自己现在在 Part 1 的 Ch1 就够了；每进入下一个 Part，回头看一眼这张图，知道它接在谁后面。
 
 | 你的位置 | 章 | 这一 Part 只回答一个问题 | 读完你能做到 |
@@ -90,6 +103,11 @@ graph TD
 | **Part 4 Harness 工程** | Ch17–22 | 模型之外为什么还要套一层“外壳” | 理解工具、权限、隔离、上下文、协议、钩子、会话各管什么 |
 | **Part 5 Agent 功能实现** | Ch23–28 | 这些功能怎么写出来 | 跑通工具调用、RAG、记忆、规划、多 Agent、代码执行、协议集成 |
 | **Part 6 工业落地** | Ch29–34 | 怎么让 Agent 上线后看得见、评得出、守得住、花得起 | 会做可观测、评测、红队、成本控制和合规检查 |
+| **Part 7 实战与进阶** | Ch35–42 | 怎么把它真正做成、跑稳、调好、评准 | 会做部署与恢复、mini coding agent、调试、指令设计、Agent 级评测、产品对照与 computer-use |
+
+![全书学习地图：从读前须知到 Part 7](assets/images/14-reading-map.svg)
+
+*图：全书学习地图——读完读前须知后，按 Part 1→Part 7 逐步从“模型是什么”走到“能上线、能调试、能评估”。*
 
 ### 先认识四个后面会反复出现的词
 
@@ -110,6 +128,7 @@ graph TD
 - **不需要先买模型 API。** 每章的配套 demo 默认只依赖 Python 标准库（少数用到 NumPy / PyTorch），不联网、不需要 API key，在仓库根目录复制命令就能跑。
 - **遇到卡住的地方，先翻图。** 每章开头有一张“全图导览”，关键流程都有 mermaid 图或 ASCII 图；也可以先跑对应 demo，看输出再回读文字。
 - **每章都能用一句话转述。** 读完后试着回答每章“本章小结”的第一条；答不上来就回到对应小节和 demo 再看一遍。
+- **读完主线想动手，就去 Part 7。** Part 1–6 建立原理与工程判断；Part 7 从 Ch35 的部署与运行可靠性走到 Ch36 的 mini coding agent 综合项目，再到调试、评测、产品对照与选读进阶。第一次读可以先完成 Part 1–6，再按需要挑 Part 7 的章节。
 
 ## 可运行 demo 一览
 
@@ -125,6 +144,13 @@ python3 code/part-N/文件名.py
 python3 tools/run_demos.py
 ```
 
+Part 7 另有两处配套代码：
+
+- `code/part-7/`：各章可独立运行的小 demo，例如 `reliability_demo.py`（Ch35 失败重试、幂等、checkpoint 恢复）、`debug_lab_demo.py`（Ch37 故意出错的迷你 Agent）、`structured_output_demo.py`（Ch38 结构化输出）、`agent_eval_demo.py`（Ch39 Agent 级评测）、`computer_use_demo.py`（Ch41 网页状态机模拟）。
+- `code/mini-coding-agent/`：Ch36 的综合项目，一个能读仓库、改文件、跑命令、恢复会话、记录 trace 的 mini coding agent；默认离线 mock 模型可直接跑，配置 API key 后可接真实兼容接口。
+
+环境安装、虚拟环境（venv）、常见报错与离线说明统一见 [`code/README.md`](code/README.md)。
+
 ## 阅读路线
 
 | Part | 主题 | 状态 |
@@ -136,15 +162,25 @@ python3 tools/run_demos.py
 | 4 | Harness 工程 | ✅ 已完稿 |
 | 5 | Agent 功能实现 | ✅ 已完稿 |
 | 6 | 工业落地 | ✅ 已完稿 |
+| 7 | 实战与进阶 | ✅ 已完稿（Ch35–Ch42） |
 
-34 章全部写完，正文合计约 31.0 万字（中文正文口径，`wc -m` ÷ 2；原始字符数约 61.9 万），另有 `part-0-读前须知` 的零基础预备内容；每个章节/模块的可运行示例代码在 `code/part-N/`。
+全书共 7 个 Part、42 章（Ch1–Ch42）。Part 1–6（Ch1–Ch34）共 34 章已完稿，Part 7（Ch35–Ch42）是新增的实战与进阶路线，章节、demo 与综合项目均已完成；全书 42 章正文合计约 37.3 万字（中文正文口径，`wc -m` ÷ 2；原始字符数约 74.6 万）。另有 `part-0-读前须知` 的零基础预备内容；每个章节/模块的可运行示例代码在 `code/part-N/`，Part 7 的配套代码在 `code/part-7/` 与 `code/mini-coding-agent/`。
+
+## 配套附录
+
+- [术语表](appendix-glossary.md)：核心术语的白话、类比、小例子和首见章节。
+- [速查卡](appendix-cheatsheets.md)：Part 1–Part 7 一页速查。
+- [自测与练习](appendix-exercises.md)：Ch1–Ch42 每章 3 个自测问题与参考答案要点。
 
 ## 仓库结构
 
 - `CLAUDE.md`：写作规范与项目宪法
-- `part-0-读前须知/`：零基础读前预备知识（终端、文件、JSON、HTTP/API、demo 怎么跑）
-- `part-N-.../`：第 N 个 Part 的章节文件
+- `part-0-读前须知/`：零基础读前预备知识（终端、文件、JSON、HTTP/API、Python/venv、demo 怎么跑）
+- `part-N-.../`：第 N 个 Part 的章节文件（Part 1–6 主线）
+- `part-7-实战与进阶/`：Part 7 章节（Ch35–Ch42：部署与运行可靠性、mini coding agent、调试、评测等）
 - `code/part-N/`：第 N 个 Part 的示例代码
+- `code/part-7/`：Part 7 各章独立 demo
+- `code/mini-coding-agent/`：Ch36 配套的 mini coding agent 综合项目（默认离线可跑，可选接真实模型）
 - `docs/superpowers/specs/`：设计 spec
 - `docs/superpowers/plans/`：实现 plan
 
@@ -164,10 +200,12 @@ npm run preview # 本地预览构建产物，访问 http://localhost:4173/
 
 - ✅ Part 1–6 spec 与 plan
 - ✅ Part 1–6 章节写作（Ch1–Ch34 全部完稿）
-- ✅ **每个章节/模块都有可直接运行的 demo**（`code/part-1` 至 `code/part-6`，`python3 tools/run_demos.py` 一键验证）
+- ✅ 新增 Part 7 实战与进阶（Ch35–Ch42）及其配套 `code/part-7/`、`code/mini-coding-agent/`
+- ✅ Part 1–6 每个章节/模块都有可直接运行的 demo（`code/part-1` 至 `code/part-6`，`python3 tools/run_demos.py` 一键验证）
+- ✅ Part 7 的 `code/part-7/` 与 `code/mini-coding-agent/` 已完成
 - ✅ 正文中 harness / coding agent 的实现表述已对照 Pi 1.10.0 开源实现核对
 - ✅ 正文中的示例路径、行数与运行说明已与 `code/` 同步
-- ✅ 全书外链核查
+- ✅ Part 1–6 全书外链核查
 - 🚧 出版排版与最终校样
 
 ## 各章速查
@@ -180,3 +218,4 @@ npm run preview # 本地预览构建产物，访问 http://localhost:4173/
 | Ch17-22 | Harness 工程 | 零件装到生产环境，外面为什么要包一层壳？ |
 | Ch23-28 | Agent 功能实现 | 怎么亲手把工具、检索、记忆、协作、协议写出来？ |
 | Ch29-34 | 工业落地 | 怎么在生产环境里把它管住、看清、算得过来账？ |
+| Ch35-42 | 实战与进阶 | 怎么把它部署稳、做成 mini coding agent、调好、评准？ |

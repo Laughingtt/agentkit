@@ -2,7 +2,7 @@
 
 > 这本书默认你**只会开关电脑、会用浏览器**，不要求你学过 AI、机器学习、算法或编程。遇到看不懂的词，先翻回这一页。
 
-先看完整的**全书知识树**（34 章分别在讲什么、你现在在哪一格）：见根目录 [`README.md`](../README.md) 或 [Ch1 §1.0](../part-1-大模型基础/ch01-ai-ml-dl-概览.md)。
+先看完整的**全书知识树**（42 章分别在讲什么、你现在在哪一格）：见根目录 [`README.md`](../README.md) 或 [Ch1 §1.0](../part-1-大模型基础/ch01-ai-ml-dl-概览.md)。
 
 ## 1. 先把六个电脑词说白
 
@@ -99,6 +99,7 @@ python3 code/part-1/ai_ml_dl_demo.py
 - 默认**不需要 API key、不需要联网**；少数 demo 需要 NumPy 或 PyTorch（各目录的 README 会写明）。
 - 看不懂代码时，**先看输出，再回头对照文字**；每章会告诉你“只需看懂哪几行”。
 - 想一次看全部 demo 是否都能跑，用 `python3 tools/run_demos.py`。
+- Part 7 的配套代码在 `code/part-7/`，Ch36 的综合项目在 `code/mini-coding-agent/`；它们同样默认离线可跑。装不好 Python、遇到报错，先看本文第 9 节。
 
 ## 6. 后面会反复出现的四个词
 
@@ -119,3 +120,84 @@ python3 code/part-1/ai_ml_dl_demo.py
 - 正文用 **“先演一遍没有它会怎样 → 白话 → 类比 → 小例子 → 图 → 代码”** 的顺序讲概念；公式放在直觉之后。
 - 章节开头有 **“本章导览”** 图；章节末尾有 **“本章小结”**，先看它能否用一句话复述。
 - 标注 **“选读 / 进阶”** 的小节，第一次阅读可以先跳过，不影响理解后面的主线。
+
+## 8. 七个 Part 怎么读
+
+全书共 **7 个 Part、42 章**（Ch1–Ch42）。读前须知不算章，它只是“开机前的说明书”。
+
+| Part | 章 | 一句话回答 | 什么时候读 |
+|---|---|---|---|
+| Part 1 大模型基础 | Ch1–5 | 模型是什么、怎么训练、怎么对齐 | 第一遍通读，是全场地基 |
+| Part 2 演进 | Ch6–10 | LLM 家族、Agent 历史、MCP/A2A 从哪来 | 顺着读，建立 2026 年世界地图 |
+| Part 3 Agent 原理 | Ch11–16 | Agent 内部有哪些零件、三种范式怎么选 | 必读；决定你做 Agent 的骨架 |
+| Part 4 Harness 工程 | Ch17–22 | 模型外的外壳七大职责、协议、权限、上下文 | 必读；从“会聊天”到“管得住” |
+| Part 5 Agent 功能实现 | Ch23–28 | 亲手写工具调用、RAG、记忆、规划、协作、协议 | 边读边跑 `code/part-5/` |
+| Part 6 工业落地 | Ch29–34 | 可观测、评测、安全、成本、合规、案例 | 准备上线时精读 |
+| Part 7 实战与进阶 | Ch35–42 | 部署可靠性、mini coding agent、调试、指令设计、Agent 级评测、产品对照、computer-use、后训练选读 | 主线读完后再读；想动手可直接从 Ch35/Ch36 进 |
+
+**三条常见读法：**
+
+- **零基础系统读**：Part 1 → Part 2 → Part 3 → Part 4 → Part 5 → Part 6 → Part 7。每章先看导览与 demo 输出，再读正文和“读完只要记住 3 件事”。
+- **有编程基础、想先动手**：Part 3 → Part 4 → Part 5 → Part 7（尤其 Ch36 mini coding agent）；卡住再回查 Part 1–2。
+- **只想补上线能力**：Part 6 → Part 7 Ch35（部署与可靠性）、Ch37（调试）、Ch39（Agent 级评测）。
+
+> Part 7 的正文与配套代码（`code/part-7/`、`code/mini-coding-agent/`）已完成，可按对应章节命令运行。
+
+## 9. 环境与常见问题：Python / venv / pip
+
+书里的 demo 主要用 Python，**默认只用标准库**；只有少数早期 demo（如神经网络、注意力）需要 NumPy 或 PyTorch。先在终端确认 Python 可用：
+
+```bash
+python3 --version       # macOS / Linux
+py -3 --version         # Windows 若 python3 不可用，可试这个
+```
+
+建议用 **Python 3.10 或更高版本**（`code/part-4/` 的部分 demo 用到 3.10+ 特性）。没有的话去 python.org 安装，安装时 Windows 记得勾选“Add Python to PATH”。
+
+### 9.1 用 venv 建一个独立环境（可选但推荐）
+
+**venv（虚拟环境）** 是给这个项目单独准备的一个小房间：往里装的包不会和别的项目打架。在仓库根目录执行：
+
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+
+# Windows PowerShell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+
+# Windows cmd
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+激活后命令提示符前通常会出现 `(.venv)`。退出用 `deactivate`；下次打开终端再进入仓库，重新执行一次激活命令即可。
+
+### 9.2 装依赖（只有少数 demo 需要）
+
+如果直接跑标准库 demo，不需要装任何东西。遇到 `ModuleNotFoundError` 再按报错装对应的包：
+
+```bash
+python3 -m pip install numpy       # 少数 Part 1 / Part 2 demo
+python3 -m pip install torch       # 只有个别训练/注意力 demo，体积较大
+```
+
+不想装 PyTorch 时，可以先跳过那几个 demo，不影响后面章节的主线。**不需要联网、不需要 API key** 也能跑完默认 demo；Part 7 的 mini coding agent 默认使用离线模拟模型，接真实模型只是可选分支（密钥只放环境变量，不要写进文件或提交到仓库）。
+
+### 9.3 常见报错对照
+
+| 现象 | 常见原因 | 怎么办 |
+|---|---|---|
+| `python3: command not found` / `'python3' 不是内部或外部命令` | 没装 Python，或没加入 PATH | 重装并勾选 Add to PATH；Windows 试 `py -3` |
+| `No such file or directory: 'code/part-1/...'` | 没在**仓库根目录**运行 | 先 `cd` 到仓库根目录，再复制命令 |
+| `ModuleNotFoundError: No module named 'numpy'`（或 `torch`） | 缺可选依赖 | 确认已激活 venv，再 `python3 -m pip install numpy`（或 `torch`） |
+| `error: externally-managed-environment` | 系统 Python 禁止直接装包 | 用上面的 `venv`，在虚拟环境里装 |
+| `Address already in use` / 端口被占用 | 上次的示例服务还在跑 | 关掉旧终端或结束旧进程；示例默认只用本机端口 |
+| 脚本卡住不退出 | 运行了常驻 server 示例 | 那是服务端在等连接；按 `Ctrl+C` 停止，或改跑对应的 client 脚本 |
+| PowerShell 报“禁止运行脚本” | 执行策略限制激活脚本 | 改用 cmd 的 `.venv\Scripts\activate.bat`，或按系统提示调整执行策略 |
+| 误点了“在 IDE 里运行”但路径不同 | 工作目录不是仓库根目录 | 在 IDE 里把 working directory 设成仓库根目录 |
+
+> 还跑不通？先把**完整报错信息**复制下来，对照报错里提到的文件名去 `code/part-N/README.md` 查运行命令与依赖；也可以先用 `python3 tools/run_demos.py` 跑一次，看是哪一个 demo 出错。

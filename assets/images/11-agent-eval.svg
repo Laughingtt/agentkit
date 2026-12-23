@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：图解 Agent 级评测流程（任务环境→执行→评分→回归回流）与七项核心指标：任务成功率、轨迹/步数、工具错误、成本、延迟、恢复率、pass@k。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t11 d11">
+  <title id="t11">Agent 评测：不只看答对没，还看怎么做的</title>
+  <desc id="d11">Agent 评测在固定的任务环境里执行，记录轨迹并评分，失败题回流到评测集形成回归。指标包括任务成功率、轨迹与步数、工具错误、成本、延迟、恢复率和 pass@k。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .num { font-size: 15px; font-weight: 800; fill: #FFFFFF; }
+      .step-title { font-size: 22px; font-weight: 800; fill: #17324D; }
+      .step-sub { font-size: 15px; font-weight: 500; fill: #4E6377; }
+      .return { font-size: 16px; font-weight: 800; fill: #2E7D5B; }
+      .sec-title { font-size: 24px; font-weight: 800; fill: #17324D; }
+      .sec-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .metric-title { font-size: 21px; font-weight: 800; fill: #17324D; }
+      .metric-sub { font-size: 16px; font-weight: 500; fill: #4E6377; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8FA0B1"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D5B"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="1230" cy="20" r="190" fill="#EFE7D8" opacity="0.45"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 11</text>
+  <text x="60" y="98" class="h1">Agent 评测：不只看答对没，还看怎么做的</text>
+  <text x="60" y="132" class="sub">在固定环境里跑任务、记过程、按指标打分，再把失败题变成新的考题</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 流程箭头 -->
+  <path d="M 324 242 H 354" fill="none" stroke="#8FA0B1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+  <path d="M 624 242 H 654" fill="none" stroke="#8FA0B1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+  <path d="M 924 242 H 954" fill="none" stroke="#8FA0B1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+
+  <!-- 流程 1 任务环境 -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="172" width="260" height="146" rx="20" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <circle cx="88" cy="202" r="15" fill="#4E86BD"/>
+  <text x="88" y="207" text-anchor="middle" class="num">1</text>
+  <text x="114" y="210" class="step-title">任务环境</text>
+  <text x="82" y="250" class="step-sub">固定任务 + 工具桩</text>
+  <text x="82" y="278" class="step-sub">隔离沙箱，能重放</text>
+  <rect x="82" y="292" width="216" height="8" rx="4" fill="#EAF2FA"/>
+  <!-- 流程 2 执行 -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="172" width="260" height="146" rx="20" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <circle cx="388" cy="202" r="15" fill="#D9772B"/>
+  <text x="388" y="207" text-anchor="middle" class="num">2</text>
+  <text x="414" y="210" class="step-title">执行</text>
+  <text x="382" y="250" class="step-sub">Agent 自己跑任务</text>
+  <text x="382" y="278" class="step-sub">记下轨迹、步数、成本</text>
+  <rect x="382" y="292" width="216" height="8" rx="4" fill="#FCEEDF"/>
+  <!-- 流程 3 评分 -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="172" width="260" height="146" rx="20" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <circle cx="688" cy="202" r="15" fill="#6B5B95"/>
+  <text x="688" y="207" text-anchor="middle" class="num">3</text>
+  <text x="714" y="210" class="step-title">评分</text>
+  <text x="682" y="250" class="step-sub">看结果，也看过程</text>
+  <text x="682" y="278" class="step-sub">测试 / 规则 / LLM 判分</text>
+  <rect x="682" y="292" width="216" height="8" rx="4" fill="#F2EEF8"/>
+  <!-- 流程 4 回归 -->
+  <g filter="url(#shadow)">
+    <rect x="960" y="172" width="260" height="146" rx="20" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <circle cx="988" cy="202" r="15" fill="#2E7D5B"/>
+  <text x="988" y="207" text-anchor="middle" class="num">4</text>
+  <text x="1014" y="210" class="step-title">回归</text>
+  <text x="982" y="250" class="step-sub">失败题加进评测集</text>
+  <text x="982" y="278" class="step-sub">改完再跑一遍，防回退</text>
+  <rect x="982" y="292" width="216" height="8" rx="4" fill="#E6F3EC"/>
+
+  <!-- 回归回流箭头 -->
+  <path d="M 1090 318 V 346 Q 1090 358 1078 358 H 202 Q 190 358 190 346 V 322" fill="none" stroke="#2E7D5B" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  <rect x="422" y="340" width="436" height="36" rx="18" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+  <text x="640" y="364" text-anchor="middle" class="return">失败题回流，变成下一轮的评测任务</text>
+
+  <!-- 指标区标题 -->
+  <text x="60" y="412" class="sec-title">要看哪些指标？</text>
+  <text x="1220" y="412" text-anchor="end" class="sec-sub">结果 + 过程 + 代价，一起看</text>
+
+  <!-- 第一排指标 -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="430" width="281" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="60" y="430" width="9" height="100" rx="4.5" fill="#2E7D5B"/>
+  <text x="86" y="468" class="metric-title">任务成功率</text>
+  <text x="86" y="498" class="metric-sub">做对的任务 ÷ 全部任务</text>
+
+  <g filter="url(#shadow)">
+    <rect x="353" y="430" width="281" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="353" y="430" width="9" height="100" rx="4.5" fill="#4E86BD"/>
+  <text x="379" y="468" class="metric-title">轨迹 / 步数</text>
+  <text x="379" y="498" class="metric-sub">走了多少步，有没有绕路</text>
+
+  <g filter="url(#shadow)">
+    <rect x="646" y="430" width="281" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="646" y="430" width="9" height="100" rx="4.5" fill="#C24A3F"/>
+  <text x="672" y="468" class="metric-title">工具错误</text>
+  <text x="672" y="498" class="metric-sub">调错工具、参数错、调用失败</text>
+
+  <g filter="url(#shadow)">
+    <rect x="939" y="430" width="281" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="939" y="430" width="9" height="100" rx="4.5" fill="#C39A2B"/>
+  <text x="965" y="468" class="metric-title">成本</text>
+  <text x="965" y="498" class="metric-sub">花掉多少 token 和钱</text>
+
+  <!-- 第二排指标 -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="546" width="376" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="60" y="546" width="9" height="100" rx="4.5" fill="#6B5B95"/>
+  <text x="86" y="584" class="metric-title">延迟</text>
+  <text x="86" y="614" class="metric-sub">从开始到完成，一共要等多久</text>
+
+  <g filter="url(#shadow)">
+    <rect x="452" y="546" width="376" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="452" y="546" width="9" height="100" rx="4.5" fill="#1F4E79"/>
+  <text x="478" y="584" class="metric-title">恢复率</text>
+  <text x="478" y="614" class="metric-sub">出错以后，能自己救回来的比例</text>
+
+  <g filter="url(#shadow)">
+    <rect x="844" y="546" width="376" height="100" rx="16" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  </g>
+  <rect x="844" y="546" width="9" height="100" rx="4.5" fill="#D9772B"/>
+  <text x="870" y="584" class="metric-title">pass@k（试 k 次）</text>
+  <text x="870" y="614" class="metric-sub">给 k 次机会，至少成功一次的比例</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">11 / 14</text>
+</svg>

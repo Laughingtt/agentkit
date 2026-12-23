@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-coding-agent"
+version = "0.1.0"
+description = "一个给零基础读者学习用的、离线可运行的 mini coding agent"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mini-coding-agent = "mini_coding_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mini_coding_agent*"]

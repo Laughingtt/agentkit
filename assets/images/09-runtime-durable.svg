@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：区分 Harness（在循环里，负责一轮轮想与做）与 Runtime（管循环之外：checkpoint、任务状态、队列、重试/幂等、HITL 暂停恢复），说明任务如何跨崩溃和部署切换继续跑。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t09 d09">
+  <title id="t09">Harness 会干活，Runtime 让活不丢</title>
+  <desc id="d09">左侧 Harness 在循环里一轮轮思考、行动、观察，进程停止循环就断。右侧 Runtime 负责循环之外：用 checkpoint 存档、保存任务状态、排队、失败重试且幂等、HITL 暂停后恢复，让任务跨崩溃和部署切换继续跑。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .pill { font-size: 18px; font-weight: 800; fill: #FFFFFF; }
+      .panel-sub-title { font-size: 21px; font-weight: 800; fill: #17324D; }
+      .panel-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .node { font-size: 25px; font-weight: 800; fill: #17324D; }
+      .center-note { font-size: 15px; font-weight: 700; fill: #B7631F; }
+      .warn-title { font-size: 18px; font-weight: 800; fill: #B7631F; }
+      .warn-sub { font-size: 15px; font-weight: 500; fill: #6B523E; }
+      .strip-title { font-size: 18px; font-weight: 800; fill: #17324D; }
+      .strip-sub { font-size: 14px; font-weight: 500; fill: #5F7286; }
+      .box-title { font-size: 17px; font-weight: 800; fill: #17324D; }
+      .box-title-mono { font-family: "SFMono-Regular",Consolas,"Liberation Mono",monospace; font-size: 16px; font-weight: 700; fill: #17324D; }
+      .box-sub { font-size: 14px; font-weight: 500; fill: #5F7286; }
+      .section-label { font-size: 16px; font-weight: 700; fill: #6B7E91; }
+      .bottom-note { font-size: 20px; font-weight: 800; fill: #17324D; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C24A3F"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D5B"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="640" cy="710" r="240" fill="#EFE7D8" opacity="0.35"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 09</text>
+  <text x="60" y="98" class="h1">Harness 会干活，Runtime 让活不丢</text>
+  <text x="60" y="132" class="sub">Harness 在循环里面；Runtime 管崩溃、重启和部署切换后的恢复</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 左：Harness -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="170" width="410" height="420" rx="28" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+  </g>
+  <rect x="80" y="190" width="126" height="34" rx="17" fill="#D9772B"/>
+  <text x="143" y="214" text-anchor="middle" class="pill">Harness</text>
+  <text x="220" y="215" class="panel-sub-title">循环里面</text>
+  <text x="80" y="252" class="panel-sub">进程活着时，一轮一轮地跑</text>
+
+  <!-- 循环箭头 -->
+  <path d="M 300 316 C 345 328, 360 356, 356 380" fill="none" stroke="#D9772B" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M 332 440 C 310 478, 204 478, 180 444" fill="none" stroke="#D9772B" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M 130 388 C 122 352, 160 326, 206 311" fill="none" stroke="#D9772B" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- 想 -->
+  <rect x="210" y="264" width="96" height="56" rx="16" fill="#FFFFFF" stroke="#F0C9A5" stroke-width="2"/>
+  <text x="258" y="300" text-anchor="middle" class="node">想</text>
+  <!-- 做 -->
+  <rect x="304" y="386" width="96" height="56" rx="16" fill="#FFFFFF" stroke="#F0C9A5" stroke-width="2"/>
+  <text x="352" y="422" text-anchor="middle" class="node">做</text>
+  <!-- 看 -->
+  <rect x="114" y="386" width="96" height="56" rx="16" fill="#FFFFFF" stroke="#F0C9A5" stroke-width="2"/>
+  <text x="162" y="422" text-anchor="middle" class="node">看</text>
+  <text x="258" y="414" text-anchor="middle" class="center-note">一轮</text>
+  <text x="258" y="436" text-anchor="middle" class="center-note">接一轮</text>
+
+  <!-- 左卡提醒 -->
+  <rect x="78" y="492" width="358" height="74" rx="14" fill="#FCEEDF" stroke="#EEC3A0" stroke-width="1.5"/>
+  <path d="M 102 508 L 113 530 H 91 Z" fill="#D9772B"/>
+  <text x="102" y="525" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">!</text>
+  <text x="128" y="524" class="warn-title">进程一停，循环就断</text>
+  <text x="102" y="550" class="warn-sub">崩溃或换部署后，任务可能得从头再来</text>
+
+  <!-- 右：Runtime -->
+  <g filter="url(#shadow)">
+    <rect x="488" y="170" width="740" height="420" rx="28" fill="#F9FBFD" stroke="#B7D0E8" stroke-width="2"/>
+  </g>
+  <rect x="514" y="190" width="116" height="34" rx="17" fill="#1F4E79"/>
+  <text x="572" y="214" text-anchor="middle" class="pill">Runtime</text>
+  <text x="644" y="215" class="panel-sub-title">循环之外</text>
+  <text x="514" y="252" class="panel-sub">把任务存下来：崩溃、重启、换机器后接着跑</text>
+
+  <!-- 恢复条 -->
+  <rect x="514" y="276" width="166" height="64" rx="14" fill="#FFFFFF" stroke="#D7E0E9" stroke-width="1.5"/>
+  <text x="530" y="304" class="strip-title">正在运行</text>
+  <text x="530" y="326" class="strip-sub">循环在跑</text>
+  <path d="M 686 308 H 704" fill="none" stroke="#C24A3F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+  <rect x="709" y="276" width="184" height="64" rx="14" fill="#FBEDEB" stroke="#E6BCB6" stroke-width="1.5"/>
+  <text x="725" y="304" class="strip-title" fill="#9E3A31">崩溃 / 换部署</text>
+  <text x="725" y="326" class="strip-sub" fill="#7A4A43">进程突然没了</text>
+  <path d="M 899 308 H 917" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  <rect x="922" y="276" width="280" height="64" rx="14" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+  <text x="940" y="304" class="strip-title" fill="#245F45">从 checkpoint 恢复</text>
+  <text x="940" y="326" class="strip-sub" fill="#3F5B4D">接着上次的进度继续</text>
+
+  <text x="514" y="380" class="section-label">Runtime 负责的五件事</text>
+
+  <!-- 第一排三张 -->
+  <rect x="514" y="394" width="220" height="72" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  <rect x="514" y="394" width="8" height="72" rx="4" fill="#2E7D5B"/>
+  <text x="538" y="422" class="box-title-mono">checkpoint</text>
+  <text x="538" y="446" class="box-sub">定时保存进度快照</text>
+
+  <rect x="748" y="394" width="220" height="72" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  <rect x="748" y="394" width="8" height="72" rx="4" fill="#4E86BD"/>
+  <text x="772" y="424" class="box-title">任务状态</text>
+  <text x="772" y="448" class="box-sub">待办、进度、结果</text>
+
+  <rect x="982" y="394" width="220" height="72" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  <rect x="982" y="394" width="8" height="72" rx="4" fill="#6B5B95"/>
+  <text x="1006" y="424" class="box-title">队列</text>
+  <text x="1006" y="448" class="box-sub">任务排队，逐个领取</text>
+
+  <!-- 第二排两张 -->
+  <rect x="514" y="480" width="337" height="82" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  <rect x="514" y="480" width="8" height="82" rx="4" fill="#D9772B"/>
+  <text x="538" y="510" class="box-title">重试 / 幂等</text>
+  <text x="538" y="534" class="box-sub">失败自动再来一次；同一个动作不重复做</text>
+
+  <rect x="865" y="480" width="337" height="82" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+  <rect x="865" y="480" width="8" height="82" rx="4" fill="#4E86BD"/>
+  <text x="889" y="510" class="box-title">HITL 暂停 / 恢复</text>
+  <text x="889" y="534" class="box-sub">等人批准或接管；处理完从断点继续</text>
+
+  <text x="640" y="642" text-anchor="middle" class="bottom-note">Harness 让 Agent 会干活；Runtime 让干到一半的活不丢</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">09 / 14</text>
+</svg>

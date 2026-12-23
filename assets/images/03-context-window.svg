@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：图解“上下文窗口”是一块容量有限的书架/盒子，里面装着系统提示、任务说明、当前状态、工具清单、检索结果、对话历史六类内容；快满时需要摘要、取舍和压缩。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t03 d03">
+  <title id="t03">上下文窗口：一块有限的“书架”</title>
+  <desc id="d03">上下文窗口像有限的书架，装着系统提示、任务说明、当前状态、工具清单、检索结果、对话历史六块内容。快满时要摘要旧对话、丢掉无关资料、保留任务与最近对话等关键信息。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .win-title { font-size: 24px; font-weight: 800; fill: #FFFFFF; }
+      .win-note { font-size: 16px; font-weight: 500; fill: #D6E4F0; }
+      .block-title { font-size: 22px; font-weight: 800; fill: #17324D; }
+      .block-sub { font-size: 16px; font-weight: 500; fill: #4E6377; }
+      .full-note { font-size: 17px; font-weight: 700; fill: #B7631F; }
+      .panel-title { font-size: 24px; font-weight: 800; fill: #17324D; }
+      .panel-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .step-title { font-size: 20px; font-weight: 800; fill: #17324D; }
+      .step-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .result-text { font-size: 18px; font-weight: 800; fill: #2E7D5B; }
+      .bottom-note { font-size: 17px; font-weight: 600; fill: #5F7286; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <clipPath id="winclip">
+      <rect x="56" y="176" width="730" height="456" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="1210" cy="700" r="220" fill="#EFE7D8" opacity="0.45"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 03</text>
+  <text x="60" y="98" class="h1">上下文窗口：一块有限的“书架”</text>
+  <text x="60" y="132" class="sub">模型每次只能看见窗口里的文字；装不下时，就要压缩和取舍</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 左：上下文窗口 -->
+  <g filter="url(#shadow)">
+    <g clip-path="url(#winclip)">
+      <rect x="56" y="176" width="730" height="456" fill="#FFFDF8"/>
+      <rect x="56" y="176" width="730" height="62" fill="#17324D"/>
+      <rect x="56" y="224" width="730" height="14" fill="#17324D"/>
+    </g>
+    <rect x="56" y="176" width="730" height="456" rx="24" fill="none" stroke="#17324D" stroke-width="3"/>
+    <text x="82" y="215" class="win-title">上下文窗口</text>
+    <text x="760" y="214" text-anchor="end" class="win-note">模型一次能读到的全部内容</text>
+
+    <!-- 第一排 -->
+    <!-- 系统提示 -->
+    <rect x="78" y="252" width="218" height="146" rx="16" fill="#E8F1FA" stroke="#B7D0E8" stroke-width="2"/>
+    <rect x="78" y="252" width="12" height="146" rx="6" fill="#4E86BD"/>
+    <text x="104" y="300" class="block-title">系统提示</text>
+    <text x="104" y="334" class="block-sub">你是谁、守什么规则</text>
+    <path d="M104 366 H248 M104 380 H216" stroke="#B7D0E8" stroke-width="4" stroke-linecap="round"/>
+    <!-- 任务说明 -->
+    <rect x="310" y="252" width="218" height="146" rx="16" fill="#FCEEDF" stroke="#EEC3A0" stroke-width="2"/>
+    <rect x="310" y="252" width="12" height="146" rx="6" fill="#D9772B"/>
+    <text x="336" y="300" class="block-title">任务说明</text>
+    <text x="336" y="334" class="block-sub">这次要完成什么</text>
+    <path d="M336 366 H480 M336 380 H448" stroke="#EEC3A0" stroke-width="4" stroke-linecap="round"/>
+    <!-- 当前状态 -->
+    <rect x="542" y="252" width="218" height="146" rx="16" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="2"/>
+    <rect x="542" y="252" width="12" height="146" rx="6" fill="#2E7D5B"/>
+    <text x="568" y="300" class="block-title">当前状态</text>
+    <text x="568" y="334" class="block-sub">做到哪一步、还差什么</text>
+    <path d="M568 366 H712 M568 380 H680" stroke="#B4D8C4" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- 第二排 -->
+    <!-- 工具清单 -->
+    <rect x="78" y="418" width="218" height="146" rx="16" fill="#EEEAF6" stroke="#CFC3E5" stroke-width="2"/>
+    <rect x="78" y="418" width="12" height="146" rx="6" fill="#6B5B95"/>
+    <text x="104" y="466" class="block-title">工具清单</text>
+    <text x="104" y="500" class="block-sub">能调用哪些工具</text>
+    <path d="M104 532 H248 M104 546 H216" stroke="#CFC3E5" stroke-width="4" stroke-linecap="round"/>
+    <!-- 检索结果 -->
+    <rect x="310" y="418" width="218" height="146" rx="16" fill="#FBF2D8" stroke="#E4CF94" stroke-width="2"/>
+    <rect x="310" y="418" width="12" height="146" rx="6" fill="#C39A2B"/>
+    <text x="336" y="466" class="block-title">检索结果</text>
+    <text x="336" y="500" class="block-sub">查到的相关资料</text>
+    <path d="M336 532 H480 M336 546 H448" stroke="#E4CF94" stroke-width="4" stroke-linecap="round"/>
+    <!-- 对话历史 -->
+    <rect x="542" y="418" width="218" height="146" rx="16" fill="#ECF0F4" stroke="#C6D0DA" stroke-width="2"/>
+    <rect x="542" y="418" width="12" height="146" rx="6" fill="#6C7F93"/>
+    <text x="568" y="466" class="block-title">对话历史</text>
+    <text x="568" y="500" class="block-sub">之前说过的话</text>
+    <path d="M568 532 H712 M568 546 H680" stroke="#C6D0DA" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- 快满提示 -->
+    <rect x="78" y="582" width="686" height="34" rx="17" fill="#FFF4E8" stroke="#EEC3A0" stroke-width="1.5"/>
+    <path d="M102 590 L112 608 H92 Z" fill="#D9772B"/>
+    <text x="101" y="605" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">!</text>
+    <text x="128" y="605" class="full-note">快装满了 → 不压缩就会把关键信息挤出去</text>
+  </g>
+
+  <!-- 右：满了怎么办 -->
+  <g filter="url(#shadow)">
+    <rect x="820" y="176" width="404" height="456" rx="24" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+    <text x="846" y="218" class="panel-title">塞满了怎么办？</text>
+    <text x="846" y="246" class="panel-sub">三步压缩，让窗口继续能用</text>
+
+    <!-- 步骤 1 -->
+    <rect x="844" y="270" width="356" height="78" rx="16" fill="#FCEEDF" stroke="#F0C9A5" stroke-width="1.5"/>
+    <circle cx="874" cy="309" r="17" fill="#D9772B"/>
+    <text x="874" y="315" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="902" y="303" class="step-title">摘要旧对话</text>
+    <text x="902" y="330" class="step-sub">把很多轮压成一小段</text>
+
+    <path d="M1022 352 L1022 364" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1015 360 L1022 367 L1029 360" fill="none" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 步骤 2 -->
+    <rect x="844" y="370" width="356" height="78" rx="16" fill="#FCEEDF" stroke="#F0C9A5" stroke-width="1.5"/>
+    <circle cx="874" cy="409" r="17" fill="#D9772B"/>
+    <text x="874" y="415" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2</text>
+    <text x="902" y="403" class="step-title">丢掉无关资料</text>
+    <text x="902" y="430" class="step-sub">检索结果只留相关片段</text>
+
+    <path d="M1022 452 L1022 464" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1015 460 L1022 467 L1029 460" fill="none" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 步骤 3 -->
+    <rect x="844" y="470" width="356" height="78" rx="16" fill="#FCEEDF" stroke="#F0C9A5" stroke-width="1.5"/>
+    <circle cx="874" cy="509" r="17" fill="#D9772B"/>
+    <text x="874" y="515" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">3</text>
+    <text x="902" y="503" class="step-title">保住关键信息</text>
+    <text x="902" y="530" class="step-sub">任务、状态、最近几轮优先</text>
+
+    <path d="M1022 552 L1022 560" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1015 557 L1022 564 L1029 557" fill="none" stroke="#B9A990" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 结果 -->
+    <rect x="844" y="568" width="356" height="44" rx="14" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+    <circle cx="870" cy="590" r="11" fill="#2E7D5B"/>
+    <path d="M865 590 L869 594 L876 586" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="890" y="596" class="result-text">压缩后：更短，但还能接着干</text>
+  </g>
+
+  <text x="640" y="662" text-anchor="middle" class="bottom-note">窗口里没放进去的内容，对模型来说就像不存在</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">03 / 14</text>
+</svg>

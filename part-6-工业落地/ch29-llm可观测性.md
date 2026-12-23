@@ -1,6 +1,6 @@
 # Ch29 LLM-native 可观测性：让「这次请求为什么慢、为什么贵」有答案
 
-> 全书位置：Part 6（工业落地） · 第 29/34 章 · 上一站：Ch28 Part 5 小结与衔接 Part 6 → 下一站：Ch30 Evaluation：让 Agent 的好坏可被衡量
+> 全书位置：Part 6（工业落地） · 第 29/42 章 · 上一站：Ch28 Part 5 小结与衔接 Part 6 → 下一站：Ch30 Evaluation：让 Agent 的好坏可被衡量
 
 > 把 Agent 的一次请求拆成看得见、点得动的记录。
 >

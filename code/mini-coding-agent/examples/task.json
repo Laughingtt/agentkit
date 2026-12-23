@@ -1,0 +1,17 @@
+{
+  "id": "fix-add",
+  "title": "修复加法函数",
+  "task": "修复 calculator.py 中的 add 函数：它现在错误地返回 a - b，应改为返回 a + b，然后运行测试确认。",
+  "workspace": "workspace",
+  "expected": {
+    "file": "calculator.py",
+    "must_contain": [
+      "return a + b"
+    ],
+    "must_not_contain": [
+      "return a - b"
+    ],
+    "test_command": "python3 test_calculator.py",
+    "test_timeout": 10
+  }
+}

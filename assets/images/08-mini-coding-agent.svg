@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：mini coding agent 的整体架构：CLI、主循环、模型适配层（deepseek-flash）、工具层（read/write/edit/bash/grep/find）、权限、沙箱工作区，以及会话 JSONL、上下文压缩、hooks、trace、eval 等横切能力。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t08 d08">
+  <title id="t08">mini coding agent：从命令行到改代码</title>
+  <desc id="d08">mini coding agent 由 CLI 接收输入，主循环反复感知、规划、行动、观察；模型适配层对接 deepseek-flash，工具层提供 read、write、edit、bash、grep、find；工具调用经过权限检查，在沙箱工作区中执行。会话 JSONL、上下文压缩、hooks、trace、eval 贯穿每一轮。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .card-title { font-size: 24px; font-weight: 800; fill: #17324D; }
+      .card-sub { font-size: 15px; font-weight: 500; fill: #5F7286; }
+      .loop-step { font-size: 16px; font-weight: 600; fill: #3F5468; }
+      .loop-note { font-size: 15px; font-weight: 600; fill: #B7631F; }
+      .model-pill { font-family: "SFMono-Regular",Consolas,"Liberation Mono",monospace; font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .note-title { font-size: 20px; font-weight: 800; fill: #B7631F; }
+      .note-line { font-size: 15px; font-weight: 500; fill: #6B523E; }
+      .tool-pill { font-family: "SFMono-Regular",Consolas,"Liberation Mono",monospace; font-size: 17px; font-weight: 700; fill: #17324D; }
+      .arrow-label { font-size: 14px; font-weight: 700; fill: #6B7E91; }
+      .perm-title { font-size: 21px; font-weight: 800; fill: #17324D; }
+      .perm-sub { font-size: 15px; font-weight: 500; fill: #6B523E; }
+      .cross-title { font-size: 17px; font-weight: 800; fill: #17324D; }
+      .cross-sub { font-size: 14px; font-weight: 500; fill: #5F7286; }
+      .cross-head { font-size: 15px; font-weight: 700; fill: #6B7E91; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4E86BD"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="1220" cy="30" r="200" fill="#EFE7D8" opacity="0.45"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 08</text>
+  <text x="60" y="98" class="h1">mini coding agent：从命令行到改代码</text>
+  <text x="60" y="132" class="sub">最小完整架构：能读仓库、改文件、跑命令、记会话</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 连线 -->
+  <path d="M 206 348 H 232" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path d="M 534 238 H 580" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path d="M 580 272 H 534" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+  <path d="M 534 374 H 580" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="559" y="360" text-anchor="middle" class="arrow-label">调用</text>
+  <path d="M 580 404 H 534" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+  <text x="559" y="432" text-anchor="middle" class="arrow-label">结果</text>
+  <path d="M 700 444 V 460" fill="none" stroke="#D9772B" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <path d="M 824 510 H 844" fill="none" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+
+  <!-- CLI -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="292" width="152" height="112" rx="18" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
+    <path d="M 74 318 L 84 326 L 74 334 M 90 334 H 102" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="130" y="340" text-anchor="middle" class="card-title">CLI</text>
+    <text x="130" y="370" text-anchor="middle" class="card-sub">输入 / 输出</text>
+  </g>
+
+  <!-- 主循环 -->
+  <g filter="url(#shadow)">
+    <rect x="238" y="200" width="292" height="290" rx="24" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+    <text x="264" y="242" class="card-title">主循环</text>
+    <text x="506" y="240" text-anchor="end" class="card-sub">读 → 改 → 跑 → 验</text>
+    <rect x="258" y="284" width="252" height="34" rx="10" fill="#FFFFFF" stroke="#F0D3B8" stroke-width="1.5"/>
+    <text x="272" y="307" class="loop-step">① 感知：读输入和结果</text>
+    <rect x="258" y="324" width="252" height="34" rx="10" fill="#FFFFFF" stroke="#F0D3B8" stroke-width="1.5"/>
+    <text x="272" y="347" class="loop-step">② 规划：定下一步做什么</text>
+    <rect x="258" y="364" width="252" height="34" rx="10" fill="#FFFFFF" stroke="#F0D3B8" stroke-width="1.5"/>
+    <text x="272" y="387" class="loop-step">③ 行动：调工具或改文件</text>
+    <rect x="258" y="404" width="252" height="34" rx="10" fill="#FFFFFF" stroke="#F0D3B8" stroke-width="1.5"/>
+    <text x="272" y="427" class="loop-step">④ 观察：看工具返回什么</text>
+    <text x="264" y="468" class="loop-note">↻ 一轮接一轮，直到任务完成</text>
+  </g>
+
+  <!-- 模型适配层 -->
+  <g filter="url(#shadow)">
+    <rect x="588" y="196" width="290" height="104" rx="18" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="2"/>
+    <text x="610" y="228" class="card-title">模型适配层</text>
+    <rect x="610" y="242" width="212" height="32" rx="16" fill="#17324D"/>
+    <text x="716" y="264" text-anchor="middle" class="model-pill">deepseek-flash</text>
+    <text x="610" y="294" class="card-sub">把请求说成模型能懂的话</text>
+  </g>
+
+  <!-- 模型只出意图 -->
+  <g filter="url(#shadow)">
+    <rect x="902" y="196" width="312" height="104" rx="18" fill="#FCEEDF" stroke="#EEC3A0" stroke-width="2"/>
+    <text x="924" y="232" class="note-title">模型只出“意图”</text>
+    <text x="924" y="260" class="note-line">不改文件，也不直接执行命令</text>
+    <text x="924" y="284" class="note-line">真正的动作都交给工具层</text>
+  </g>
+
+  <!-- 工具层 -->
+  <g filter="url(#shadow)">
+    <rect x="588" y="318" width="626" height="122" rx="20" fill="#F3FAF6" stroke="#B4D8C4" stroke-width="2"/>
+    <text x="612" y="350" class="card-title">工具层</text>
+    <text x="1190" y="348" text-anchor="end" class="card-sub">六个基础工具，够改一个小项目</text>
+    <rect x="610" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="655" y="397" text-anchor="middle" class="tool-pill">read</text>
+    <rect x="708" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="753" y="397" text-anchor="middle" class="tool-pill">write</text>
+    <rect x="806" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="851" y="397" text-anchor="middle" class="tool-pill">edit</text>
+    <rect x="904" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="949" y="397" text-anchor="middle" class="tool-pill">bash</text>
+    <rect x="1002" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="1047" y="397" text-anchor="middle" class="tool-pill">grep</text>
+    <rect x="1100" y="366" width="90" height="48" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+    <text x="1145" y="397" text-anchor="middle" class="tool-pill">find</text>
+  </g>
+
+  <!-- 权限 -->
+  <g filter="url(#shadow)">
+    <rect x="588" y="464" width="232" height="92" rx="18" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+    <text x="610" y="497" class="perm-title">权限</text>
+    <text x="610" y="522" class="perm-sub">先检查：允许吗？</text>
+    <text x="610" y="544" class="perm-sub">白名单 · 审批 · 路径边界</text>
+  </g>
+
+  <!-- 沙箱工作区 -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="464" width="364" height="92" rx="18" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="2"/>
+    <text x="874" y="497" class="perm-title">沙箱工作区</text>
+    <text x="874" y="522" class="perm-sub">隔离的文件夹 / 容器，命令在这里跑</text>
+    <text x="874" y="544" class="perm-sub">改动只发生在这块地方</text>
+  </g>
+
+  <!-- 横切能力 -->
+  <text x="60" y="578" class="cross-head">横切能力（每一轮循环都会用到）</text>
+  <g filter="url(#shadow)">
+    <rect x="60" y="588" width="220" height="66" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+    <text x="76" y="616" class="cross-title">会话 JSONL</text>
+    <text x="76" y="638" class="cross-sub">每轮都记下来</text>
+    <rect x="295" y="588" width="220" height="66" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+    <text x="311" y="616" class="cross-title">上下文压缩</text>
+    <text x="311" y="638" class="cross-sub">快满时做摘要</text>
+    <rect x="530" y="588" width="220" height="66" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+    <text x="546" y="616" class="cross-title">hooks</text>
+    <text x="546" y="638" class="cross-sub">关键时刻插动作</text>
+    <rect x="765" y="588" width="220" height="66" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+    <text x="781" y="616" class="cross-title">trace</text>
+    <text x="781" y="638" class="cross-sub">完整调用轨迹</text>
+    <rect x="1000" y="588" width="220" height="66" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+    <text x="1016" y="616" class="cross-title">eval</text>
+    <text x="1016" y="638" class="cross-sub">跑测试、打分</text>
+  </g>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">08 / 14</text>
+</svg>

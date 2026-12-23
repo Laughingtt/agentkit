@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：用时间轴与文件柜比喻讲解短时/中时/长时三层记忆，以及工作、情节、语义、程序性四类记忆内容；工作记忆留在当前窗口，其余三类长期收进柜子。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t04 d04">
+  <title id="t04">记忆分三层，长期柜里分四类</title>
+  <desc id="d04">记忆按时间分为短时的工作记忆、中时的会话记忆、长时的长期记忆。记忆内容又分为工作记忆、情节记忆、语义记忆、程序性记忆四类；其中工作记忆留在当前上下文，情节、语义、程序性记忆收进长期柜子。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .pill { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .period { font-size: 15px; font-weight: 600; fill: #6B7E91; }
+      .layer-title { font-size: 25px; font-weight: 800; fill: #17324D; }
+      .layer-sub { font-size: 16px; font-weight: 500; fill: #4E6377; }
+      .layer-meta { font-size: 15px; font-weight: 600; fill: #7A8A9B; }
+      .sec-title { font-size: 24px; font-weight: 800; fill: #17324D; }
+      .sec-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .type-title { font-size: 22px; font-weight: 800; fill: #17324D; }
+      .type-sub { font-size: 15px; font-weight: 500; fill: #4E6377; }
+      .type-ex { font-size: 14px; font-weight: 500; fill: #7A8A9B; }
+      .drawer-title { font-size: 20px; font-weight: 800; fill: #17324D; }
+      .drawer-sub { font-size: 15px; font-weight: 500; fill: #5F7286; }
+      .bottom-note { font-size: 17px; font-weight: 600; fill: #5F7286; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA8B7"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="1230" cy="40" r="200" fill="#EFE7D8" opacity="0.45"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 04</text>
+  <text x="60" y="98" class="h1">记忆分三层，长期柜里分四类</text>
+  <text x="60" y="132" class="sub">短时放桌面，中时放文件夹，长时存进柜子；用的时候再搬回上下文</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 三层记忆 -->
+  <g filter="url(#shadow)">
+    <!-- 短时 -->
+    <rect x="60" y="174" width="360" height="164" rx="20" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+    <rect x="60" y="174" width="12" height="164" rx="6" fill="#D9772B"/>
+    <rect x="86" y="192" width="104" height="28" rx="14" fill="#D9772B"/>
+    <text x="138" y="211" text-anchor="middle" class="pill">短时记忆</text>
+    <text x="398" y="212" text-anchor="end" class="period">现在这一轮</text>
+    <text x="86" y="262" class="layer-title">工作记忆</text>
+    <text x="86" y="292" class="layer-sub">当前任务、刚读到的内容</text>
+    <text x="86" y="320" class="layer-meta">比喻：桌上的便签</text>
+    <!-- 中时 -->
+    <rect x="460" y="174" width="360" height="164" rx="20" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
+    <rect x="460" y="174" width="12" height="164" rx="6" fill="#4E86BD"/>
+    <rect x="486" y="192" width="104" height="28" rx="14" fill="#4E86BD"/>
+    <text x="538" y="211" text-anchor="middle" class="pill">中时记忆</text>
+    <text x="798" y="212" text-anchor="end" class="period">这次任务 / 会话</text>
+    <text x="486" y="262" class="layer-title">会话记忆</text>
+    <text x="486" y="292" class="layer-sub">阶段小结、任务状态与待办</text>
+    <text x="486" y="320" class="layer-meta">比喻：文件夹里的摘要</text>
+    <!-- 长时 -->
+    <rect x="860" y="174" width="360" height="164" rx="20" fill="#FAF8FD" stroke="#CFC3E5" stroke-width="2"/>
+    <rect x="860" y="174" width="12" height="164" rx="6" fill="#6B5B95"/>
+    <rect x="886" y="192" width="104" height="28" rx="14" fill="#6B5B95"/>
+    <text x="938" y="211" text-anchor="middle" class="pill">长时记忆</text>
+    <text x="1198" y="212" text-anchor="end" class="period">以后每次会话</text>
+    <text x="886" y="262" class="layer-title">长期记忆</text>
+    <text x="886" y="292" class="layer-sub">偏好、经验、知识与做法</text>
+    <text x="886" y="320" class="layer-meta">比喻：存进长期柜子</text>
+  </g>
+
+  <!-- 层间箭头 -->
+  <path d="M 425 256 L 455 256" stroke="#9AA8B7" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+  <path d="M 825 256 L 855 256" stroke="#9AA8B7" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+
+  <!-- 四类内容 -->
+  <text x="60" y="390" class="sec-title">记忆里装什么？四类内容</text>
+  <text x="740" y="390" text-anchor="end" class="sec-sub">时间越往后，保存得越久</text>
+
+  <g filter="url(#shadow)">
+    <!-- 工作记忆 -->
+    <rect x="60" y="406" width="340" height="106" rx="16" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+    <rect x="60" y="406" width="10" height="106" rx="5" fill="#D9772B"/>
+    <text x="86" y="442" class="type-title">工作记忆</text>
+    <text x="380" y="440" text-anchor="end" class="type-ex">留在桌面</text>
+    <text x="86" y="470" class="type-sub">此时此刻在办的事、刚看到的信息</text>
+    <text x="86" y="494" class="type-ex">例：这道题写到了第二步</text>
+    <!-- 情节记忆 -->
+    <rect x="420" y="406" width="340" height="106" rx="16" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
+    <rect x="420" y="406" width="10" height="106" rx="5" fill="#4E86BD"/>
+    <text x="446" y="442" class="type-title">情节记忆</text>
+    <text x="740" y="440" text-anchor="end" class="type-ex">收进柜子</text>
+    <text x="446" y="470" class="type-sub">经历过的事：做了啥、结果如何</text>
+    <text x="446" y="494" class="type-ex">例：上次用 A 方案失败了</text>
+    <!-- 语义记忆 -->
+    <rect x="60" y="526" width="340" height="106" rx="16" fill="#F3FAF6" stroke="#B4D8C4" stroke-width="2"/>
+    <rect x="60" y="526" width="10" height="106" rx="5" fill="#2E7D5B"/>
+    <text x="86" y="562" class="type-title">语义记忆</text>
+    <text x="380" y="560" text-anchor="end" class="type-ex">收进柜子</text>
+    <text x="86" y="590" class="type-sub">知道的事实：概念、规则、资料</text>
+    <text x="86" y="614" class="type-ex">例：Python 里的 list 会变长</text>
+    <!-- 程序性记忆 -->
+    <rect x="420" y="526" width="340" height="106" rx="16" fill="#FAF8FD" stroke="#CFC3E5" stroke-width="2"/>
+    <rect x="420" y="526" width="10" height="106" rx="5" fill="#6B5B95"/>
+    <text x="446" y="562" class="type-title">程序性记忆</text>
+    <text x="740" y="560" text-anchor="end" class="type-ex">收进柜子</text>
+    <text x="446" y="590" class="type-sub">会做的步骤：怎么查、怎么写、怎么修</text>
+    <text x="446" y="614" class="type-ex">例：先跑测试，再改代码</text>
+  </g>
+
+  <!-- 长期柜子 -->
+  <text x="800" y="390" class="sec-title">长期柜子</text>
+  <text x="1220" y="390" text-anchor="end" class="sec-sub">跨会话保存 · 按需取用</text>
+  <g filter="url(#shadow)">
+    <rect x="800" y="406" width="420" height="226" rx="18" fill="#F4EFE5" stroke="#B9A990" stroke-width="2.5"/>
+    <!-- 抽屉 1：情节 -->
+    <rect x="818" y="420" width="384" height="58" rx="12" fill="#FFFFFF" stroke="#D8CFBE" stroke-width="2"/>
+    <rect x="818" y="420" width="8" height="58" rx="4" fill="#4E86BD"/>
+    <text x="842" y="446" class="drawer-title">情节记忆</text>
+    <text x="842" y="468" class="drawer-sub">发生过什么：经历、决定、结果</text>
+    <rect x="1150" y="445" width="32" height="8" rx="4" fill="#B9A990"/>
+    <!-- 抽屉 2：语义 -->
+    <rect x="818" y="490" width="384" height="58" rx="12" fill="#FFFFFF" stroke="#D8CFBE" stroke-width="2"/>
+    <rect x="818" y="490" width="8" height="58" rx="4" fill="#2E7D5B"/>
+    <text x="842" y="516" class="drawer-title">语义记忆</text>
+    <text x="842" y="538" class="drawer-sub">知道什么：事实、概念、规则</text>
+    <rect x="1150" y="515" width="32" height="8" rx="4" fill="#B9A990"/>
+    <!-- 抽屉 3：程序 -->
+    <rect x="818" y="560" width="384" height="58" rx="12" fill="#FFFFFF" stroke="#D8CFBE" stroke-width="2"/>
+    <rect x="818" y="560" width="8" height="58" rx="4" fill="#6B5B95"/>
+    <text x="842" y="586" class="drawer-title">程序性记忆</text>
+    <text x="842" y="608" class="drawer-sub">会做什么：步骤、方法、技巧</text>
+    <rect x="1150" y="585" width="32" height="8" rx="4" fill="#B9A990"/>
+  </g>
+  <text x="800" y="654" class="type-ex">工作记忆不进柜子：它留在本轮上下文里，用完就换</text>
+
+  <!-- 底部说明 -->
+  <text x="60" y="662" class="bottom-note">读的时候，把相关的长期记忆取出来，放回当前上下文</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">04 / 14</text>
+</svg>

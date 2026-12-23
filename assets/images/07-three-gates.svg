@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：用三道闸门比喻 Agent 安全机制：权限（规则）回答“允不允许”，沙箱（环境）回答“在哪儿跑”，钩子（时刻）回答“到点做什么”。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t07 d07">
+  <title id="t07">三道闸门：权限、沙箱、钩子</title>
+  <desc id="d07">第一道闸门是权限，按规则决定允不允许；第二道闸门是沙箱，提供隔离环境决定在哪儿跑；第三道闸门是钩子，在工具前后、会话开始结束等时刻插入动作。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .badge-num { font-size: 15px; font-weight: 800; fill: #FFFFFF; }
+      .tag { font-size: 15px; font-weight: 700; fill: #6B7E91; }
+      .gate-title { font-size: 30px; font-weight: 800; fill: #17324D; }
+      .gate-q { font-size: 21px; font-weight: 800; }
+      .bullet { font-size: 18px; font-weight: 500; fill: #3F5468; }
+      .example { font-size: 16px; font-weight: 700; }
+      .bottom-note { font-size: 18px; font-weight: 700; fill: #17324D; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#315A80"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="1240" cy="680" r="220" fill="#EFE7D8" opacity="0.4"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 07</text>
+  <text x="60" y="98" class="h1">三道闸门：权限、沙箱、钩子</text>
+  <text x="60" y="132" class="sub">三道门回答三个不同的问题：允不允许？在哪儿跑？到点做什么？</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 闸门间箭头 -->
+  <path d="M 406 386 H 460" fill="none" stroke="#315A80" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M 816 386 H 870" fill="none" stroke="#315A80" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- 第 1 道：权限 -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="168" width="340" height="428" rx="24" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <rect x="84" y="182" width="104" height="28" rx="14" fill="#D9772B"/>
+  <text x="136" y="202" text-anchor="middle" class="badge-num">第 1 道</text>
+  <text x="376" y="202" text-anchor="end" class="tag">管“规则”</text>
+  <path d="M 170 328 V 282 A 60 60 0 0 1 290 282 V 328 Z" fill="#FCEEDF" stroke="#D9772B" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 193 328 V 286 A 37 37 0 0 1 267 286 V 328 Z" fill="#FFFDF8" stroke="#D9772B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 230 266 L 245 272 V 290 Q 245 304 230 311 Q 215 304 215 290 V 272 Z" fill="#D9772B"/>
+  <path d="M 222 289 L 228 295 L 238 283" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="230" y="370" text-anchor="middle" class="gate-title">权限</text>
+  <text x="230" y="402" text-anchor="middle" class="gate-q" fill="#B7631F">允不允许？</text>
+  <line x1="92" y1="420" x2="368" y2="420" stroke="#EDE4D6" stroke-width="1.5"/>
+  <circle cx="100" cy="448" r="4" fill="#D9772B"/>
+  <text x="116" y="454" class="bullet">哪些工具能用（白名单）</text>
+  <circle cx="100" cy="478" r="4" fill="#D9772B"/>
+  <text x="116" y="484" class="bullet">哪些路径能读写</text>
+  <circle cx="100" cy="508" r="4" fill="#D9772B"/>
+  <text x="116" y="514" class="bullet">高风险动作要审批</text>
+  <rect x="92" y="542" width="276" height="38" rx="12" fill="#FCEEDF"/>
+  <text x="230" y="567" text-anchor="middle" class="example" fill="#B7631F">例：删文件前先问人</text>
+
+  <!-- 第 2 道：沙箱 -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="168" width="340" height="428" rx="24" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <rect x="494" y="182" width="104" height="28" rx="14" fill="#4E86BD"/>
+  <text x="546" y="202" text-anchor="middle" class="badge-num">第 2 道</text>
+  <text x="786" y="202" text-anchor="end" class="tag">管“环境”</text>
+  <path d="M 580 328 V 282 A 60 60 0 0 1 700 282 V 328 Z" fill="#EAF2FA" stroke="#4E86BD" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 603 328 V 286 A 37 37 0 0 1 677 286 V 328 Z" fill="#FFFDF8" stroke="#4E86BD" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 640 268 L 658 278 L 640 288 L 622 278 Z" fill="#4E86BD"/>
+  <path d="M 622 278 V 300 L 640 311 V 288 M 658 278 V 300 L 640 311" fill="none" stroke="#4E86BD" stroke-width="3" stroke-linejoin="round"/>
+  <text x="640" y="370" text-anchor="middle" class="gate-title">沙箱</text>
+  <text x="640" y="402" text-anchor="middle" class="gate-q" fill="#1F4E79">在哪儿跑？</text>
+  <line x1="502" y1="420" x2="778" y2="420" stroke="#EDE4D6" stroke-width="1.5"/>
+  <circle cx="510" cy="448" r="4" fill="#4E86BD"/>
+  <text x="526" y="454" class="bullet">独立工作区 / 容器</text>
+  <circle cx="510" cy="478" r="4" fill="#4E86BD"/>
+  <text x="526" y="484" class="bullet">网络、凭据有边界</text>
+  <circle cx="510" cy="508" r="4" fill="#4E86BD"/>
+  <text x="526" y="514" class="bullet">CPU / 时间 / 磁盘设上限</text>
+  <rect x="502" y="542" width="276" height="38" rx="12" fill="#EAF2FA"/>
+  <text x="640" y="567" text-anchor="middle" class="example" fill="#1F4E79">例：只能改工作区里的文件</text>
+
+  <!-- 第 3 道：钩子 -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="168" width="340" height="428" rx="24" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+  </g>
+  <rect x="904" y="182" width="104" height="28" rx="14" fill="#6B5B95"/>
+  <text x="956" y="202" text-anchor="middle" class="badge-num">第 3 道</text>
+  <text x="1196" y="202" text-anchor="end" class="tag">管“时刻”</text>
+  <path d="M 990 328 V 282 A 60 60 0 0 1 1110 282 V 328 Z" fill="#F2EEF8" stroke="#6B5B95" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 1013 328 V 286 A 37 37 0 0 1 1087 286 V 328 Z" fill="#FFFDF8" stroke="#6B5B95" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="1050" cy="292" r="23" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+  <path d="M 1050 292 V 278 M 1050 292 L 1061 298" fill="none" stroke="#6B5B95" stroke-width="3" stroke-linecap="round"/>
+  <text x="1050" y="370" text-anchor="middle" class="gate-title">钩子 Hooks</text>
+  <text x="1050" y="402" text-anchor="middle" class="gate-q" fill="#5B4A85">到点做什么？</text>
+  <line x1="912" y1="420" x2="1188" y2="420" stroke="#EDE4D6" stroke-width="1.5"/>
+  <circle cx="920" cy="448" r="4" fill="#6B5B95"/>
+  <text x="936" y="454" class="bullet">工具调用前 / 后</text>
+  <circle cx="920" cy="478" r="4" fill="#6B5B95"/>
+  <text x="936" y="484" class="bullet">会话开始 / 结束时</text>
+  <circle cx="920" cy="508" r="4" fill="#6B5B95"/>
+  <text x="936" y="514" class="bullet">记录、检查、拦截</text>
+  <rect x="912" y="542" width="276" height="38" rx="12" fill="#F2EEF8"/>
+  <text x="1050" y="567" text-anchor="middle" class="example" fill="#5B4A85">例：每次改文件前先备份</text>
+
+  <text x="640" y="650" text-anchor="middle" class="bottom-note">权限管规则，沙箱管环境，钩子管时刻；三道闸门一起，才守得住</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">07 / 14</text>
+</svg>

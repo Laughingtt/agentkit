@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：图解多 Agent 协作：编排者与三个子 Agent 之间的分工与交接、共享状态、冲突裁决和失败隔离。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t12 d12">
+  <title id="t12">多 Agent 协作：分工、交接、共享状态</title>
+  <desc id="d12">编排者把任务拆开并派给子 Agent，子 Agent 各自在独立上下文里干活，做完把结果和上下文交接回来。大家通过共享状态同步任务清单、进度和文件；改到同一处时由编排者裁决，一个子任务失败也不拖垮全部。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .orch-title { font-size: 25px; font-weight: 800; fill: #17324D; }
+      .orch-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .arrow-label { font-size: 15px; font-weight: 700; fill: #B7631F; }
+      .pill-small { font-size: 15px; font-weight: 800; fill: #FFFFFF; }
+      .tag { font-size: 14px; font-weight: 600; fill: #6B7E91; }
+      .agent-title { font-size: 22px; font-weight: 800; fill: #17324D; }
+      .agent-sub { font-size: 15px; font-weight: 500; fill: #4E6377; }
+      .state-text { font-size: 16px; font-weight: 700; fill: #1F4E79; }
+      .concept-title { font-size: 21px; font-weight: 800; fill: #17324D; }
+      .concept-line { font-size: 15px; font-weight: 500; fill: #4E6377; }
+      .bottom-note { font-size: 17px; font-weight: 700; fill: #17324D; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-both" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="640" cy="700" r="250" fill="#EFE7D8" opacity="0.35"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 12</text>
+  <text x="60" y="98" class="h1">多 Agent 协作：分工、交接、共享状态</text>
+  <text x="60" y="132" class="sub">编排者拆活、派活；子 Agent 各自干活，还要处理冲突和失败</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 连线：编排者与子 Agent -->
+  <path d="M 496 264 C 430 300, 310 292, 254 334" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <path d="M 640 266 V 332" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <path d="M 784 264 C 850 300, 970 292, 1026 334" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <text x="662" y="306" class="arrow-label">派活 ⇄ 交接</text>
+
+  <!-- 编排者 -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="170" width="460" height="94" rx="24" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
+    <circle cx="450" cy="204" r="19" fill="#FCEEDF"/>
+    <path d="M450 192 L462 197 V207 C462 216, 450 222, 450 222 C450 222, 438 216, 438 207 V197 Z" fill="none" stroke="#D9772B" stroke-width="2.3" stroke-linejoin="round"/>
+    <text x="480" y="214" class="orch-title">编排者（主 Agent）</text>
+    <text x="434" y="246" class="orch-sub">拆任务 · 派活 · 汇总结果 · 裁决冲突</text>
+  </g>
+
+  <!-- 子 Agent A -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="338" width="300" height="122" rx="20" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
+    <rect x="124" y="356" width="112" height="28" rx="14" fill="#4E86BD"/>
+    <text x="180" y="376" text-anchor="middle" class="pill-small">子 Agent A</text>
+    <text x="380" y="376" text-anchor="end" class="tag">独立上下文</text>
+    <text x="124" y="416" class="agent-title">查资料 / 读代码</text>
+    <text x="124" y="444" class="agent-sub">交回：摘要、出处、文件位置</text>
+  </g>
+  <!-- 子 Agent B -->
+  <g filter="url(#shadow)">
+    <rect x="490" y="338" width="300" height="122" rx="20" fill="#FAF8FD" stroke="#CFC3E5" stroke-width="2"/>
+    <rect x="514" y="356" width="112" height="28" rx="14" fill="#6B5B95"/>
+    <text x="570" y="376" text-anchor="middle" class="pill-small">子 Agent B</text>
+    <text x="770" y="376" text-anchor="end" class="tag">独立工具</text>
+    <text x="514" y="416" class="agent-title">改文件 / 写代码</text>
+    <text x="514" y="444" class="agent-sub">交回：改动、测试结果</text>
+  </g>
+  <!-- 子 Agent C -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="338" width="300" height="122" rx="20" fill="#F3FAF6" stroke="#B4D8C4" stroke-width="2"/>
+    <rect x="904" y="356" width="112" height="28" rx="14" fill="#2E7D5B"/>
+    <text x="960" y="376" text-anchor="middle" class="pill-small">子 Agent C</text>
+    <text x="1160" y="376" text-anchor="end" class="tag">独立沙箱</text>
+    <text x="904" y="416" class="agent-title">跑测试 / 做检查</text>
+    <text x="904" y="444" class="agent-sub">交回：通过没、错在哪</text>
+  </g>
+
+  <!-- 连接到共享状态 -->
+  <g stroke="#9BB6D0" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round">
+    <line x1="250" y1="460" x2="250" y2="488"/>
+    <line x1="640" y1="460" x2="640" y2="488"/>
+    <line x1="1030" y1="460" x2="1030" y2="488"/>
+  </g>
+
+  <!-- 共享状态 -->
+  <rect x="100" y="490" width="1080" height="36" rx="18" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+  <circle cx="128" cy="508" r="7" fill="#4E86BD"/>
+  <text x="640" y="514" text-anchor="middle" class="state-text">共享状态（大家一起读写同一份）：任务清单 · 进度 · 公共文件 · 消息</text>
+
+  <!-- 底部三个概念 -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="548" width="376" height="92" rx="18" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+    <rect x="60" y="548" width="9" height="92" rx="4.5" fill="#4E86BD"/>
+    <text x="86" y="582" class="concept-title">交接</text>
+    <text x="86" y="606" class="concept-line">不只交结果，也交上下文和文件位置</text>
+    <text x="86" y="628" class="concept-line">接手的人不用从头再问一遍</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="452" y="548" width="376" height="92" rx="18" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+    <rect x="452" y="548" width="9" height="92" rx="4.5" fill="#C24A3F"/>
+    <text x="478" y="582" class="concept-title">冲突</text>
+    <text x="478" y="606" class="concept-line">两个子 Agent 改到同一处？</text>
+    <text x="478" y="628" class="concept-line">编排者裁决，或者排队一个一个改</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="844" y="548" width="376" height="92" rx="18" fill="#FFFDF8" stroke="#E1D9CA" stroke-width="2"/>
+    <rect x="844" y="548" width="9" height="92" rx="4.5" fill="#2E7D5B"/>
+    <text x="870" y="582" class="concept-title">失败隔离</text>
+    <text x="870" y="606" class="concept-line">一个子任务挂了，不拖垮全部</text>
+    <text x="870" y="628" class="concept-line">只重试这一块，其他结果照常汇总</text>
+  </g>
+
+  <text x="640" y="670" text-anchor="middle" class="bottom-note">分工让子任务并行；共享状态、交接和裁决，让它们不互相踩脚</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">12 / 14</text>
+</svg>

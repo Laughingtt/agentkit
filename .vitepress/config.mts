@@ -86,7 +86,7 @@ export default withMermaid(
       return file
     },
     // code/ 目录不在源内，指向它的链接无法在站点中解析，构建时跳过死链检查
-    ignoreDeadLinks: [/^\/code\//, /code\/part-\d/],
+    ignoreDeadLinks: [/^\/code\//, /code\/part-\d/, /code\/README/, /code\/mini-coding-agent\//],
 
     markdown: {
       theme: { light: 'github-light', dark: 'github-dark' },

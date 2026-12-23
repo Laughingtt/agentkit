@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：图解 Harness 的七项核心职责——工具与权限、执行隔离、上下文与记忆、协议接入、生命周期事件、会话与状态、投递接口——像外壳一样包在模型外面。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t02 d02">
+  <title id="t02">Harness：包在模型外面的七项职责</title>
+  <desc id="d02">中央是模型，只负责理解和生成下一步；外壳 Harness 围绕模型承担七项职责：工具与权限、上下文与记忆、执行隔离、协议接入、生命周期事件、会话与状态、投递接口。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+      .h1 { font-size: 38px; font-weight: 800; fill: #17324D; }
+      .sub { font-size: 20px; font-weight: 500; fill: #5F7286; }
+      .brand { font-size: 16px; font-weight: 600; fill: #93A0B0; }
+      .card-title { font-size: 23px; font-weight: 800; fill: #17324D; }
+      .card-sub { font-size: 16px; font-weight: 500; fill: #5F7286; }
+      .num { font-size: 16px; font-weight: 800; fill: #FFFFFF; }
+      .model-title { font-size: 34px; font-weight: 800; fill: #FFFFFF; }
+      .model-sub { font-size: 18px; font-weight: 600; fill: #DCE8F3; }
+      .model-sub2 { font-size: 15px; font-weight: 500; fill: #B9CCDD; }
+      .shell-label { font-size: 17px; font-weight: 700; fill: #FFFFFF; }
+      .note { font-size: 17px; font-weight: 600; fill: #5F7286; }
+      .footer { font-size: 15px; font-weight: 500; fill: #8A97A8; }
+    </style>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324D" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F7F3EA"/>
+  <circle cx="50" cy="670" r="200" fill="#EFE7D8" opacity="0.45"/>
+
+  <!-- 标题区 -->
+  <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
+  <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 02</text>
+  <text x="60" y="98" class="h1">Harness：包在模型外面的七项职责</text>
+  <text x="60" y="132" class="sub">模型只负责“想”；外壳负责让它安全、稳定、可恢复地“做”</text>
+  <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
+
+  <!-- 外壳容器 -->
+  <rect x="44" y="162" width="1192" height="510" rx="44" fill="#FFFBF4" stroke="#CFC6B6" stroke-width="2.5"/>
+  <rect x="56" y="174" width="1168" height="486" rx="34" fill="none" stroke="#E7DFD0" stroke-width="1.5" stroke-dasharray="2 8"/>
+
+  <!-- 中心到四周的辐条 -->
+  <g stroke="#C8D4E0" stroke-width="2.5" stroke-dasharray="5 8" stroke-linecap="round">
+    <line x1="640" y1="402" x2="245" y2="279"/>
+    <line x1="640" y1="402" x2="640" y2="265"/>
+    <line x1="640" y1="402" x2="1035" y2="279"/>
+    <line x1="640" y1="402" x2="215" y2="424"/>
+    <line x1="640" y1="402" x2="1068" y2="404"/>
+    <line x1="640" y1="402" x2="1035" y2="559"/>
+    <line x1="640" y1="402" x2="640" y2="573"/>
+  </g>
+
+  <!-- 外壳标签 -->
+  <rect x="74" y="178" width="176" height="32" rx="16" fill="#1F4E79"/>
+  <text x="162" y="200" text-anchor="middle" class="shell-label">外壳 Harness</text>
+  <text x="1202" y="200" text-anchor="end" class="card-sub">模型之外的工程能力，都归外壳管</text>
+
+  <!-- 七项职责卡片 -->
+  <!-- 1 工具与权限 -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="230" width="300" height="98" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="128" cy="263" r="17" fill="#D9772B"/>
+    <text x="128" y="269" text-anchor="middle" class="num">1</text>
+    <text x="158" y="270" class="card-title">工具与权限</text>
+    <text x="126" y="304" class="card-sub">白名单 · 审批 · 边界</text>
+  </g>
+  <!-- 2 上下文与记忆 -->
+  <g filter="url(#shadow)">
+    <rect x="490" y="216" width="300" height="98" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="523" cy="249" r="17" fill="#D9772B"/>
+    <text x="523" y="255" text-anchor="middle" class="num">2</text>
+    <text x="553" y="256" class="card-title">上下文与记忆</text>
+    <text x="521" y="290" class="card-sub">装什么 · 压缩 · 记住</text>
+  </g>
+  <!-- 3 执行隔离 -->
+  <g filter="url(#shadow)">
+    <rect x="885" y="230" width="300" height="98" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="918" cy="263" r="17" fill="#D9772B"/>
+    <text x="918" y="269" text-anchor="middle" class="num">3</text>
+    <text x="948" y="270" class="card-title">执行隔离</text>
+    <text x="916" y="304" class="card-sub">独立工作区 · 沙箱</text>
+  </g>
+  <!-- 4 协议接入（右中） -->
+  <g filter="url(#shadow)">
+    <rect x="955" y="356" width="230" height="96" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="985" cy="390" r="17" fill="#D9772B"/>
+    <text x="985" y="396" text-anchor="middle" class="num">4</text>
+    <text x="1013" y="397" class="card-title">协议接入</text>
+    <text x="983" y="430" class="card-sub">MCP · A2A · API</text>
+  </g>
+  <!-- 5 生命周期事件（右下） -->
+  <g filter="url(#shadow)">
+    <rect x="885" y="510" width="300" height="98" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="918" cy="543" r="17" fill="#D9772B"/>
+    <text x="918" y="549" text-anchor="middle" class="num">5</text>
+    <text x="948" y="550" class="card-title">生命周期事件</text>
+    <text x="916" y="584" class="card-sub">开始 · 工具前后 · 结束</text>
+  </g>
+  <!-- 6 会话与状态（下中） -->
+  <g filter="url(#shadow)">
+    <rect x="490" y="524" width="300" height="98" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="523" cy="557" r="17" fill="#D9772B"/>
+    <text x="523" y="563" text-anchor="middle" class="num">6</text>
+    <text x="553" y="564" class="card-title">会话与状态</text>
+    <text x="521" y="598" class="card-sub">会话树 · 检查点 · 恢复</text>
+  </g>
+  <!-- 7 投递接口（左中） -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="376" width="240" height="96" rx="18" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="2"/>
+    <circle cx="125" cy="410" r="17" fill="#D9772B"/>
+    <text x="125" y="416" text-anchor="middle" class="num">7</text>
+    <text x="153" y="417" class="card-title">投递接口</text>
+    <text x="123" y="450" class="card-sub">CLI · API · Web · 消息</text>
+  </g>
+
+  <!-- 中心模型 -->
+  <g filter="url(#shadow)">
+    <rect x="455" y="340" width="370" height="130" rx="28" fill="#17324D"/>
+    <circle cx="505" cy="398" r="24" fill="#2C4E6F"/>
+    <path d="M495 398 C498 387, 512 387, 515 398 C512 409, 498 409, 495 398 Z" fill="none" stroke="#F4C797" stroke-width="2.5"/>
+    <circle cx="505" cy="398" r="4" fill="#F4C797"/>
+    <text x="658" y="390" text-anchor="middle" class="model-title">模型</text>
+    <text x="658" y="422" text-anchor="middle" class="model-sub">理解 + 生成下一步</text>
+    <text x="658" y="448" text-anchor="middle" class="model-sub2">只说想说什么、想调哪个工具</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <text x="640" y="652" text-anchor="middle" class="note">模型是“大脑”；Harness 是让它安全干活的“身体 + 规则 + 记忆”</text>
+
+  <!-- 页脚 -->
+  <line x1="60" y1="690" x2="1220" y2="690" stroke="#DDD5C5" stroke-width="1.5"/>
+  <text x="60" y="711" class="footer">Agent 原理及实践 · 可视化图解</text>
+  <text x="1220" y="711" text-anchor="end" class="footer">02 / 14</text>
+</svg>

@@ -9,7 +9,7 @@
 
 **开源事实参照：** 讲述 harness / coding agent 的工程实现时，以 **Pi（earendil-works/pi）1.10.0** 的开源实现与官方文档为对照基准（`https://github.com/earendil-works/pi`）。书里可以作为通用原理去讲，但不要把某个产品**没有做**的内置能力说成"所有产品都这样"；遇到与 Pi 实现不一致的表述，以 Pi 的实际实现为准并说明它的取舍（例如：Pi 默认不做逐工具审批，靠项目信任 + 操作系统/容器隔离 + 扩展；默认跳过 sub-agents 和 plan mode；会话是 JSONL 树；MCP 工具默认经 codemode 沙箱按需暴露）。
 
-全书拆为 6 个 Part：
+全书拆为 7 个 Part（共 42 章，Ch1–Ch42；`part-0-读前须知` 不算章）：
 
 | Part | 主题 |
 |---|---|
@@ -19,12 +19,15 @@
 | 4 | Harness 工程 |
 | 5 | Agent 功能实现 |
 | 6 | 工业落地 |
+| 7 | 实战与进阶（Ch35–Ch42） |
+
+Part 7 是 2026-12 新增的实战路线，不重复 Part 1–6 的原理，而是把前面的零件组装成可运行、可部署、可调试、可评测的系统：部署与运行可靠性（含 checkpoint/恢复、HITL）、**mini coding agent 综合项目**（`code/mini-coding-agent/`，默认离线 mock 模型 + 可选真实 API）、调试 Agent、指令/提示词与结构化输出设计、Agent 级评测与基准、Coding Agent 设计与主流产品对照、浏览器与 Computer-use Agent、Agent 后训练与微调选读。配套独立 demo 放 `code/part-7/`。
 
 每个 Part 独立走 `brainstorm → spec → plan → 写作` 流程。
 
 ### 各 Part 必须覆盖的子主题（参考 2026 主流 Agent 产品）
 
-**基准产品**：Claude Code（Anthropic）、Pi Coding Agent（earendil-works）、OpenAI Codex CLI——三个主流 coding agent CLI。Parts 4-6 应以其设计选择为参照。
+**基准产品**：Claude Code（Anthropic）、Pi Coding Agent（earendil-works）、OpenAI Codex CLI——三个主流 coding agent CLI；产品对照还可参考 OpenCode、Goose 等。Parts 4-7 应以其设计选择为参照。
 
 **协议栈（2026 已标准化）**：
 - **MCP**（Model Context Protocol）—— 工具访问事实标准；2025.12 进入 Linux Foundation AAIF
@@ -39,11 +42,12 @@
 | 3 Agent 原理 | 认知架构（perception/memory/planning/action）；范式（ReAct/Reflexion/Plan-and-Execute/AutoGPT）；混合系统（rules + retriever + 小模型 + 中心 LLM） |
 | 4 Harness 工程 | **MCP 客户端/服务端**、Streamable HTTP、A2A、上下文工程、记忆、hooks、permissions、sandbox；参照 Claude Code / Pi / Codex 的 harness 设计 |
 | 5 Agent 功能实现 | tool calling、RAG、记忆、规划、多 Agent 协作、code execution；**MCP server 实现**、A2A 集成、x402 集成；**复现 Claude Code / Pi / Codex 的核心特性** |
-| 6 工业落地 | 部署、**LLM-native 可观测性（Langfuse/Helicone/Arize Phoenix/OpenLLMetry）**、evaluation（LLM-as-judge、生产环境评测）、security/红队、**模型路由器（Martian/Not Diamond）**、cost control、speculative decoding、EU AI Act 合规、AIUC-1、真实案例 |
+| 6 工业落地 | **LLM-native 可观测性（Langfuse/Helicone/Arize Phoenix/OpenLLMetry）**、evaluation（LLM-as-judge、生产环境评测）、security/红队、**模型路由器（Martian/Not Diamond）**、cost control、speculative decoding、EU AI Act 合规、AIUC-1、真实案例 |
+| 7 实战与进阶 | **部署与运行可靠性**（harness vs runtime、持久化执行/checkpoint、长任务队列、重试与幂等、执行环境与文件系统后端、记忆作用域、**人在环路 HITL**、可观测性与发布回滚、Deep Agents 能力对照）；**mini coding agent 综合项目**（`code/mini-coding-agent/`：CLI/主循环/模型适配/工具/权限/沙箱/会话树/压缩/hooks/trace/评测）；调试 Agent（trace→最小复现）；指令与结构化输出设计；**Agent 级评测与基准**（SWE-bench/GAIA/WebArena/OSWorld/τ-bench 等，只讲测什么与局限）；Coding Agent 设计与主流产品对照；浏览器/Computer-use Agent；Agent 后训练与微调选读 |
 
 ### 写作原则：以主流产品为素材，提炼通用要素
 
-**Agent 相关 Part（3-6）的写作方法**：
+**Agent 相关 Part（3-7）的写作方法**：
 
 1. **素材来源**：以 2026 主流产品（Claude Code、Pi、Codex CLI、Antigravity、Goose、Aider、OpenHands、Sourcegraph Amp 等）为观察对象
 2. **提取模式**：从这些产品中识别**反复出现的设计决策**——不是某个产品独有的特性
@@ -52,7 +56,7 @@
    - 不写"Claude Code 怎么用" / "Pi 的 API 长啥样" 这种产品教程
    - 不引用某个产品的私有命名（如 Claude Code 的 Skill、Pi 的 Lazy Skills 这种产品术语）
    - 不假设读者只用某一个工具
-5. **追求的目标**：读完 Part 3-6 后，读者能**独立设计一个 Agent harness / 实现一个 Agent / 评估一个生产 Agent**，而不依赖任何一个特定产品
+5. **追求的目标**：读完 Part 3-7 后，读者能**独立设计一个 Agent harness / 实现一个 Agent / 评估一个生产 Agent**，而不依赖任何一个特定产品
 
 **判别标准**：一个章节的内容，去掉后换一个产品来描述仍然成立 → 这是通用要素；换一个产品就不成立 → 这是产品特性（应剔除）。
 
@@ -237,16 +241,29 @@ agentkit/
 │   └── ch05-*.md
 ├── part-2-.../
 ├── ...
+├── part-7-实战与进阶/
+│   ├── README.md
+│   ├── ch35-*.md
+│   ├── ...
+│   └── ch42-*.md
 └── code/
-    └── part-N/
+    ├── part-N/
+    │   ├── README.md
+    │   └── *.py
+    ├── part-7/
+    │   ├── README.md
+    │   └── *.py
+    └── mini-coding-agent/
         ├── README.md
-        └── *.py
+        ├── run_demo.py
+        ├── mini_coding_agent/
+        └── tests/
 ```
 
 ## 十一、范围（Out-of-Scope）
 
 - **Part 1 不涉及：** Agent 架构、Harness、工业落地、LLM 家族细节
-- **Part 2-6 不重复：** AI/ML 基础、Transformer 训练数学推导
+- **Part 2-7 不重复：** AI/ML 基础、Transformer 训练数学推导
 - **全书不涉及：** 数学严格证明、复现论文实验、最新模型逐个横评
 
 ## 十二、变更流程
