@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-labelledby="t d">
+  <title id="t">神经网络与深度学习基础</title>
+  <desc id="d">神经网络与深度学习基础：搭建起&quot;神经元 → 损失函数 → 反向传播 → 优化器&quot;的最小心智模型，为理解 Transformer 训练做准备。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="368" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="119" height="26" rx="13" fill="#4E86BD"/>
+  <text x="87.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch2 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">神经网络与深度学习基础</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">搭建起&quot;神经元 → 损失函数 → 反向传播 → 优化器&quot;的最小心智模型，为理解 Transformer 训练做准备。</text>
+<path d="M 308 184 C 318 184, 322 184, 332 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 470 184 C 480 184, 484 184, 494 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 588 184 C 598 184, 602 184, 612 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 650.5 206 C 650.5 231, 662 231, 662 256" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 615 278 C 605 278, 601 278, 591 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 497 278 C 487 278, 483 278, 473 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 379 278 C 369 278, 365 278, 355 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 355 278 L 896 278 Q 904 278 904 270 L 904 192 Q 904 184 896 184 L 473 184" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="232" y="162" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="270" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">输入 x</text>
+<g filter="url(#soft)"><rect x="332" y="162" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="401" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">线性变换 Wx+b</text>
+<g filter="url(#soft)"><rect x="494" y="162" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="541" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">激活函数</text>
+<g filter="url(#soft)"><rect x="612" y="162" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="650.5" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">下一层</text>
+<g filter="url(#soft)"><rect x="615" y="256" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="662" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">输出预测</text>
+<g filter="url(#soft)"><rect x="497" y="256" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="544" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">计算损失</text>
+<g filter="url(#soft)"><rect x="379" y="256" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="426" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">反向传播</text>
+<g filter="url(#soft)"><rect x="212" y="256" width="143" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="283.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">优化器更新权重</text>
+  <line x1="28" y1="326" x2="932" y2="326" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="347" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="347" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch2 本章导览</text>
+</svg>

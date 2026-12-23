@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" width="960" height="668" role="img" aria-labelledby="t d">
+  <title id="t">SFT 监督微调：把“会接话”的模型教成“会听话”</title>
+  <desc id="d">预训练教模型猜下一个 token；SFT 用 (指令, 回答) 对继续训练，让它学会按指令办事</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="668" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">SFT 监督微调：把“会接话”的模型教成“会听话”</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">预训练教模型猜下一个 token；SFT 用 (指令, 回答) 对继续训练，让它学会按指令办事</text>
+<rect x="28" y="164" width="440" height="178" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="44" y="180" width="78" height="28" rx="14" fill="#8C9AAE" stroke="#8C9AAE" stroke-width="1.5"/>
+<text x="83" y="199" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Base 模型</text>
+<text x="140" y="200" text-anchor="start" font-size="14" font-weight="700" fill="#17324D">只会接着往下说</text>
+<rect x="48" y="226" width="400" height="44" rx="10" fill="#F6F7F9" stroke="#E1D9CA" stroke-width="1.5"/>
+<text x="64" y="253" text-anchor="start" font-size="13.5" font-weight="600" fill="#17324D">问：中国的首都是哪里？</text>
+<text x="64" y="292" text-anchor="start" font-size="13" font-weight="500" fill="#B7631F">Base 可能接：“中国的首都是哪里？这是一个常见问题……”</text>
+<text x="64" y="316" text-anchor="start" font-size="12" font-weight="500" fill="#5F7286">（把问题续写下去，而不是回答）</text>
+<rect x="28" y="360" width="440" height="178" rx="14" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+<rect x="44" y="376" width="78" height="28" rx="14" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="83" y="395" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">SFT 后</text>
+<text x="140" y="396" text-anchor="start" font-size="14" font-weight="700" fill="#17324D">按指令给回答</text>
+<rect x="48" y="422" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="64" y="449" text-anchor="start" font-size="13.5" font-weight="600" fill="#17324D">问：中国的首都是哪里？</text>
+<text x="64" y="488" text-anchor="start" font-size="13.5" font-weight="700" fill="#2E7D5B">答：北京。</text>
+<text x="64" y="514" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">学会了“看到指令 → 给出回答”</text>
+<rect x="492" y="164" width="440" height="374" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<text x="512" y="196" text-anchor="start" font-size="16" font-weight="800" fill="#17324D">训练数据：一条一条的 (指令, 回答) 对</text>
+<rect x="512" y="218" width="400" height="76" rx="12" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="528" y="244" text-anchor="start" font-size="12.5" font-weight="600" fill="#17324D">指令：把这句话翻成英文：今天天气很好</text>
+<text x="528" y="270" text-anchor="start" font-size="12.5" font-weight="600" fill="#2E7D5B">回答：The weather is nice today.</text>
+<rect x="512" y="310" width="400" height="76" rx="12" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.5"/>
+<text x="528" y="336" text-anchor="start" font-size="12.5" font-weight="600" fill="#17324D">指令：用一句话解释什么是 Agent</text>
+<text x="528" y="362" text-anchor="start" font-size="12.5" font-weight="600" fill="#2E7D5B">回答：能自己看情况、动手把事办完的程序。</text>
+<text x="512" y="420" text-anchor="start" font-size="14" font-weight="800" fill="#17324D">数据从哪来？</text>
+<rect x="512" y="434" width="148" height="22" rx="11" fill="#F7F3EA" stroke="#E1D9CA" stroke-width="1.3"/><text x="586" y="449.2" text-anchor="middle" font-size="12" font-weight="500" fill="#5F7286">人工标注（质量高、贵）</text>
+<rect x="512" y="460" width="160" height="22" rx="11" fill="#F7F3EA" stroke="#E1D9CA" stroke-width="1.3"/><text x="592" y="475.2" text-anchor="middle" font-size="12" font-weight="500" fill="#5F7286">强模型蒸馏（老师带学生）</text>
+<rect x="512" y="486" width="148" height="22" rx="11" fill="#F7F3EA" stroke="#E1D9CA" stroke-width="1.3"/><text x="586" y="501.2" text-anchor="middle" font-size="12" font-weight="500" fill="#5F7286">用户日志里筛高质量对话</text>
+<rect x="512" y="512" width="104" height="22" rx="11" fill="#F7F3EA" stroke="#E1D9CA" stroke-width="1.3"/><text x="564" y="527.2" text-anchor="middle" font-size="12" font-weight="500" fill="#5F7286">规则 / 模板合成</text>
+<text x="912" y="514" text-anchor="end" font-size="12.5" font-weight="700" fill="#4E86BD">多样化比数量更重要</text>
+<rect x="28" y="558" width="904" height="44" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.5"/>
+<text x="480" y="586" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">一句话：预训练让它“会续写”，SFT 用问答对教它“听指令回答”</text>
+  <line x1="28" y1="626" x2="932" y2="626" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="647" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="647" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

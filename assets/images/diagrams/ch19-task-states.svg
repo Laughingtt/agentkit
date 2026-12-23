@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 661" width="960" height="661" role="img" aria-labelledby="t d">
+  <title id="t">A2A Task 的八个状态</title>
+  <desc id="d">A2A Task 的八个状态（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="661" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch19 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">A2A Task 的八个状态</text>
+<path d="M 460 169 C 460 202, 460 202, 460 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 279 C 460 312, 390.5 312, 390.5 345" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 390.5 389 C 390.5 422, 131.5 422, 131.5 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 213 477 L 896 477 Q 904 477 904 469 L 904 375 Q 904 367 896 367 L 441.5 367" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 390.5 389 C 390.5 422, 323.5 422, 323.5 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 400 477 L 912 477 Q 920 477 920 469 L 920 375 Q 920 367 912 367 L 441.5 367" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 390.5 389 C 390.5 422, 491.5 422, 491.5 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 390.5 389 C 390.5 422, 626 422, 626 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 390.5 389 C 390.5 422, 755.5 422, 755.5 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 279 C 460 312, 525 312, 525 345" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 491.5 499 C 491.5 532, 398 532, 398 565" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 626 499 C 626 532, 460 532, 460 565" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 755.5 499 C 755.5 532, 522 532, 522 565" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 525 389 C 525 426, 856 426, 856 463" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="402.5" y="235" width="115" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">submitted</text>
+<g filter="url(#soft)"><rect x="342.5" y="345" width="96" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="390.5" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">working</text>
+<g filter="url(#soft)"><rect x="50" y="455" width="163" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="131.5" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">input-required</text>
+<g filter="url(#soft)"><rect x="247" y="455" width="153" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="323.5" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">auth-required</text>
+<g filter="url(#soft)"><rect x="434" y="455" width="115" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="491.5" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">completed</text>
+<g filter="url(#soft)"><rect x="583" y="455" width="86" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="626" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">failed</text>
+<g filter="url(#soft)"><rect x="703" y="455" width="105" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="755.5" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">canceled</text>
+<g filter="url(#soft)"><rect x="472.5" y="345" width="105" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="525" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">rejected</text>
+<circle cx="460" cy="155" r="11" fill="#D9772B" stroke="#D9772B" stroke-width="2.2"/>
+<circle cx="398" cy="579" r="11" fill="#FFFFFF" stroke="#7D8BA1" stroke-width="2.2"/>
+<circle cx="398" cy="579" r="5" fill="#7D8BA1"/>
+<circle cx="460" cy="579" r="11" fill="#FFFFFF" stroke="#7D8BA1" stroke-width="2.2"/>
+<circle cx="460" cy="579" r="5" fill="#7D8BA1"/>
+<circle cx="522" cy="579" r="11" fill="#FFFFFF" stroke="#7D8BA1" stroke-width="2.2"/>
+<circle cx="522" cy="579" r="5" fill="#7D8BA1"/>
+<circle cx="856" cy="477" r="11" fill="#FFFFFF" stroke="#7D8BA1" stroke-width="2.2"/>
+<circle cx="856" cy="477" r="5" fill="#7D8BA1"/>
+<g opacity="0.97"><rect x="440.5" y="191.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="203.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">派活</text></g>
+<g opacity="0.97"><rect x="405.8" y="301.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="425.3" y="313.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">开工</text></g>
+<g opacity="0.97"><rect x="235.0" y="411.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="261.0" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">缺信息</text></g>
+<g opacity="0.97"><rect x="866.0" y="411.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="892.0" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">补齐了</text></g>
+<g opacity="0.97"><rect x="331.0" y="411.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="357.0" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">缺凭证</text></g>
+<g opacity="0.97"><rect x="868.0" y="369.0" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="900.0" y="381.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">凭证到位</text></g>
+<g opacity="0.97"><rect x="421.5" y="411.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="441.0" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">干完</text></g>
+<g opacity="0.97"><rect x="482.3" y="411.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="508.3" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">干砸了</text></g>
+<g opacity="0.97"><rect x="547.0" y="411.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="573.0" y="423.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">被叫停</text></g>
+<g opacity="0.97"><rect x="460.5" y="301.0" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="492.5" y="313.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">当场不接</text></g>
+  <line x1="28" y1="619" x2="932" y2="619" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="640" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="640" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch19 图解</text>
+</svg>

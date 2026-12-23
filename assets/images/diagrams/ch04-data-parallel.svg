@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" width="960" height="458" role="img" aria-labelledby="t d">
+  <title id="t">数据并行：各算各的梯度，汇总后一起更新</title>
+  <desc id="d">数据并行：各算各的梯度，汇总后一起更新（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="458" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">数据并行：各算各的梯度，汇总后一起更新</text>
+<path d="M 175 202 C 175 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 365 202 C 365 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 555 202 C 555 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 745 202 C 745 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 296 C 460 321, 460 321, 460 346" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="92" y="141" width="166" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="175" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">GPU 0</text>
+<text x="175" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">完整模型 + 第 1 份数据</text>
+<g filter="url(#soft)"><rect x="397" y="252" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="279" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">汇总所有梯度</text>
+<g filter="url(#soft)"><rect x="282" y="141" width="166" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="365" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">GPU 1</text>
+<text x="365" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">完整模型 + 第 2 份数据</text>
+<g filter="url(#soft)"><rect x="472" y="141" width="166" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="555" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">GPU 2</text>
+<text x="555" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">完整模型 + 第 3 份数据</text>
+<g filter="url(#soft)"><rect x="662" y="141" width="166" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="745" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">GPU 3</text>
+<text x="745" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">完整模型 + 第 4 份数据</text>
+<g filter="url(#soft)"><rect x="397" y="346" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">统一更新参数</text>
+  <line x1="28" y1="416" x2="932" y2="416" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="437" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="437" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

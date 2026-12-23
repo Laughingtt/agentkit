@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 694" width="960" height="694" role="img" aria-labelledby="t d">
+  <title id="t">Agent 级评测与基准 本章导览</title>
+  <desc id="d">Ch39 Agent 级评测与基准 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="694" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch39 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Agent 级评测与基准</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">单轮答对只说明一句话，Agent 好不好要看它怎么一步步把事办成。</text>
+<g filter="url(#soft)"><rect x="28" y="162" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="174" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="188" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">1</text>
+<text x="86" y="193" font-size="15.5" font-weight="700" fill="#17324D">39.1 为什么单轮答案打分不够</text>
+<g filter="url(#soft)"><rect x="492" y="162" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="174" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="188" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">2</text>
+<text x="550" y="193" font-size="15.5" font-weight="700" fill="#17324D">39.2 基准地图</text>
+<text x="550" y="212" font-size="13" font-weight="500" fill="#5F7286">每个基准到底在测什么</text>
+<g filter="url(#soft)"><rect x="28" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="270" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="284" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">3</text>
+<text x="86" y="289" font-size="15.5" font-weight="700" fill="#17324D">39.3 指标</text>
+<text x="86" y="308" font-size="13" font-weight="500" fill="#5F7286">把一次执行变成能比较的数字</text>
+<g filter="url(#soft)"><rect x="492" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="270" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="284" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">4</text>
+<text x="550" y="289" font-size="15.5" font-weight="700" fill="#17324D">39.4 评测环境</text>
+<text x="550" y="308" font-size="13" font-weight="500" fill="#5F7286">固定、隔离、可复现、可重放</text>
+<g filter="url(#soft)"><rect x="28" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="366" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="380" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">5</text>
+<text x="86" y="385" font-size="15.5" font-weight="700" fill="#17324D">39.5 私有评测集与线上失败回流</text>
+<g filter="url(#soft)"><rect x="492" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="366" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="380" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">6</text>
+<text x="550" y="385" font-size="15.5" font-weight="700" fill="#17324D">39.6 离线评测、在线评测与 LLM-as-judge 的关系</text>
+<g filter="url(#soft)"><rect x="28" y="450" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="462" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="476" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">7</text>
+<text x="86" y="481" font-size="15.5" font-weight="700" fill="#17324D">39.7 一个端到端的 Agent 级评测 demo</text>
+<g filter="url(#soft)"><rect x="492" y="450" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="462" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="476" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">8</text>
+<text x="550" y="481" font-size="15.5" font-weight="700" fill="#17324D">39.8 小结</text>
+<g filter="url(#soft)"><rect x="28" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="558" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="572" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">9</text>
+<text x="86" y="577" font-size="15.5" font-weight="700" fill="#17324D">本章练习</text>
+  <line x1="28" y1="652" x2="932" y2="652" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="673" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="673" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch39 本章导览</text>
+</svg>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 810" width="960" height="810" role="img" aria-labelledby="t d">
+  <title id="t">小结与衔接：六项功能如何拼成完整 Agent</title>
+  <desc id="d">小结与衔接：六项功能如何拼成完整 Agent：把前五章（Ch23–Ch27）的积木收成一张图，再指出上线前还缺的五格。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="810" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#4E86BD"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch28 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">小结与衔接：六项功能如何拼成完整 Agent</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">把前五章（Ch23–Ch27）的积木收成一张图，再指出上线前还缺的五格。</text>
+<path d="M 460 223 C 460 248, 193.5 248, 193.5 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 223 C 460 248, 310 248, 310 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 223 C 460 248, 410 248, 410 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 223 C 460 248, 510 248, 510 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 223 C 460 248, 610 248, 610 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 223 C 460 248, 726.5 248, 726.5 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 193.5 334 C 193.5 359, 580 359, 580 384" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 726.5 334 C 726.5 359, 580 359, 580 384" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 310 334 C 310 359.75, 342.5 359.75, 342.5 385.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 610 334 C 610 359.75, 342.5 359.75, 342.5 385.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 193.5 334 C 193.5 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 310 334 C 310 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410 334 C 410 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 510 334 C 510 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 610 334 C 610 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 726.5 334 C 726.5 425, 460 425, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 342.5 464.5 C 342.5 490.25, 460 490.25, 460 516" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 595 C 460 620, 460 620, 460 645" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="395.5" y="162" width="129" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">外壳主循环</text>
+<text x="460" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">（Part 4 Ch17）</text>
+<g filter="url(#soft)"><rect x="139" y="273" width="109" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="193.5" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">① 工具调用</text>
+<text x="193.5" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch23</text>
+<g filter="url(#soft)"><rect x="272" y="273" width="76" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="310" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">② 检索</text>
+<text x="310" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch23</text>
+<g filter="url(#soft)"><rect x="372" y="273" width="76" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="410" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">③ 记忆</text>
+<text x="410" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch24</text>
+<g filter="url(#soft)"><rect x="472" y="273" width="76" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="510" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">④ 规划</text>
+<text x="510" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch24</text>
+<g filter="url(#soft)"><rect x="572" y="273" width="76" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="610" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">⑤ 协作</text>
+<text x="610" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch25</text>
+<g filter="url(#soft)"><rect x="672" y="273" width="109" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="726.5" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">⑥ 执行代码</text>
+<text x="726.5" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch26</text>
+<g filter="url(#soft)"><rect x="234.5" y="385.5" width="216" height="79" rx="12" fill="#F3EEFB" stroke="#A99AD0" stroke-width="1.4"/></g>
+<text x="342.5" y="411" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">协议层 Ch27</text>
+<text x="342.5" y="428" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">能力接出去 · 任务派出去 · 机器</text>
+<text x="342.5" y="446" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">自己付钱</text>
+<g filter="url(#soft)"><rect x="474.5" y="384" width="211" height="82" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="580" y="409.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">横切的一层：权限闸 · 沙</text>
+<text x="580" y="430.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">箱 · 上下文预算</text>
+<text x="580" y="447.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">（Part 4 Ch20 / Ch21）</text>
+<g filter="url(#soft)"><rect x="350.5" y="516" width="219" height="79" rx="12" fill="#E9F6EE" stroke="#7BB894" stroke-width="1.4"/></g>
+<text x="460" y="541.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">能跑</text>
+<text x="460" y="558.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">有手 · 有记性 · 有计划 · 有队伍</text>
+<text x="460" y="576.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">· 能写代码 · 能对外</text>
+<g filter="url(#soft)"><rect x="350.5" y="645" width="219" height="97" rx="12" fill="#FDEAEA" stroke="#D98A8A" stroke-width="1.4"/></g>
+<text x="460" y="670.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">能上线</text>
+<text x="460" y="687.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">看得见 · 说得清 · 挡得住 · 花得</text>
+<text x="460" y="705.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">起 · 合得了规</text>
+<text x="460" y="723.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">→ Part 6</text>
+<g opacity="0.97"><rect x="428.0" y="609.0" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="621.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">还缺五格</text></g>
+  <line x1="28" y1="768" x2="932" y2="768" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="789" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="789" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch28 本章导览</text>
+</svg>

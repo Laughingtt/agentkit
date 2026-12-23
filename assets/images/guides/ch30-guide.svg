@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">Evaluation：让 Agent 的好坏可被衡量</title>
+  <desc id="d">Evaluation：让 Agent 的好坏可被衡量（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#6B5B95"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch30 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Evaluation：让 Agent 的好坏可被衡量</text>
+<path d="M 269 171.5 C 279 171.5, 283 171.5, 293 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 433 171.5 C 443 171.5, 447 171.5, 457 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 628 171.5 C 638 171.5, 642 171.5, 652 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 721 202 C 721 227, 736 227, 736 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 659 282.5 C 649 282.5, 645 282.5, 635 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 481 282.5 C 471 282.5, 467 282.5, 457 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 303 282.5 C 293 282.5, 289 282.5, 279 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="131" y="141" width="138" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="200" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.1 没有分数</text>
+<text x="200" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">就没有质量信号</text>
+<g filter="url(#soft)"><rect x="293" y="141" width="140" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="363" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.2 三种范式</text>
+<text x="363" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">单点 / 成对 / 对标</text>
+<g filter="url(#soft)"><rect x="457" y="141" width="171" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="542.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.3 用模型当裁判</text>
+<text x="542.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">LLM-as-a-Judge</text>
+<g filter="url(#soft)"><rect x="652" y="141" width="138" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="721" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.4 四种偏置</text>
+<text x="721" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">与对策</text>
+<g filter="url(#soft)"><rect x="659" y="252" width="154" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="736" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.5 检索型指标</text>
+<text x="736" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">RAGAS 四项</text>
+<g filter="url(#soft)"><rect x="481" y="252" width="154" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="558" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.6 最小流水线</text>
+<text x="558" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">代码跑通</text>
+<g filter="url(#soft)"><rect x="303" y="252" width="154" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="380" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.7 离线与在线</text>
+<text x="380" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">护栏 / 影子流量</text>
+<g filter="url(#soft)"><rect x="108" y="252" width="171" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="193.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">30.8 评测的版本化</text>
+<text x="193.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">换尺子等于迁移</text>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch30 本章导览</text>
+</svg>

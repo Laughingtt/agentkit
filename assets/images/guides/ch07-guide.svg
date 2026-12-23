@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 628" width="960" height="628" role="img" aria-labelledby="t d">
+  <title id="t">现代 LLM 的关键变体 本章导览</title>
+  <desc id="d">现代 LLM 的五条关键变体路线</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="628" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="119" height="26" rx="13" fill="#6B5B95"/>
+  <text x="87.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch7 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 2 · 大模型与 Agent 的演进</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">现代 LLM 的关键变体</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">当代模型身上贴着五个标签，每个标签解决一个具体痛点。</text>
+<g filter="url(#soft)"><rect x="36" y="318" width="200" height="94" rx="20" fill="#6B5B95"/></g>
+<text x="136" y="362" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">现代 LLM</text>
+<text x="136" y="388" text-anchor="middle" font-size="13" font-weight="500" fill="#E9E3F4">关键变体：五条演化路线</text>
+<path d="M 236 365 C 270 365, 270 203, 320 203" fill="none" stroke="#6B5B95" stroke-width="2" opacity="0.65"/>
+<circle cx="320" cy="203" r="4" fill="#6B5B95"/>
+<g filter="url(#soft)"><rect x="320" y="170" width="612" height="66" rx="14" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.5"/></g>
+<rect x="334" y="187" width="30" height="30" rx="15" fill="#F2EEF8"/>
+<text x="349" y="208" text-anchor="middle" font-size="15" font-weight="800" fill="#6B5B95">1</text>
+<text x="380" y="198" font-size="16.5" font-weight="800" fill="#17324D">MoE 稀疏专家</text>
+<text x="380" y="220" font-size="13.5" font-weight="500" fill="#5F7286">每个 token 只让小部分专家干活，省算力</text>
+<path d="M 236 365 C 270 365, 270 284, 320 284" fill="none" stroke="#6B5B95" stroke-width="2" opacity="0.65"/>
+<circle cx="320" cy="284" r="4" fill="#6B5B95"/>
+<g filter="url(#soft)"><rect x="320" y="251" width="612" height="66" rx="14" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.5"/></g>
+<rect x="334" y="268" width="30" height="30" rx="15" fill="#F2EEF8"/>
+<text x="349" y="289" text-anchor="middle" font-size="15" font-weight="800" fill="#6B5B95">2</text>
+<text x="380" y="279" font-size="16.5" font-weight="800" fill="#17324D">SSM 混合架构</text>
+<text x="380" y="301" font-size="13.5" font-weight="500" fill="#5F7286">用线性状态空间补注意力，长序列更省</text>
+<path d="M 236 365 C 270 365, 270 365, 320 365" fill="none" stroke="#6B5B95" stroke-width="2" opacity="0.65"/>
+<circle cx="320" cy="365" r="4" fill="#6B5B95"/>
+<g filter="url(#soft)"><rect x="320" y="332" width="612" height="66" rx="14" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.5"/></g>
+<rect x="334" y="349" width="30" height="30" rx="15" fill="#F2EEF8"/>
+<text x="349" y="370" text-anchor="middle" font-size="15" font-weight="800" fill="#6B5B95">3</text>
+<text x="380" y="360" font-size="16.5" font-weight="800" fill="#17324D">推理模型</text>
+<text x="380" y="382" font-size="13.5" font-weight="500" fill="#5F7286">回答前先想一段：测试时多花计算换准确</text>
+<path d="M 236 365 C 270 365, 270 446, 320 446" fill="none" stroke="#6B5B95" stroke-width="2" opacity="0.65"/>
+<circle cx="320" cy="446" r="4" fill="#6B5B95"/>
+<g filter="url(#soft)"><rect x="320" y="413" width="612" height="66" rx="14" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.5"/></g>
+<rect x="334" y="430" width="30" height="30" rx="15" fill="#F2EEF8"/>
+<text x="349" y="451" text-anchor="middle" font-size="15" font-weight="800" fill="#6B5B95">4</text>
+<text x="380" y="441" font-size="16.5" font-weight="800" fill="#17324D">长上下文</text>
+<text x="380" y="463" font-size="13.5" font-weight="500" fill="#5F7286">窗口从 4K 扩到 100K，KV cache 跟着涨</text>
+<path d="M 236 365 C 270 365, 270 527, 320 527" fill="none" stroke="#6B5B95" stroke-width="2" opacity="0.65"/>
+<circle cx="320" cy="527" r="4" fill="#6B5B95"/>
+<g filter="url(#soft)"><rect x="320" y="494" width="612" height="66" rx="14" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.5"/></g>
+<rect x="334" y="511" width="30" height="30" rx="15" fill="#F2EEF8"/>
+<text x="349" y="532" text-anchor="middle" font-size="15" font-weight="800" fill="#6B5B95">5</text>
+<text x="380" y="522" font-size="16.5" font-weight="800" fill="#17324D">多模态</text>
+<text x="380" y="544" font-size="13.5" font-weight="500" fill="#5F7286">文本、图像、音频放进同一个模型</text>
+  <line x1="28" y1="586" x2="932" y2="586" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="607" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="607" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch7 本章导览</text>
+</svg>

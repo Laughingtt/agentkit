@@ -27,3 +27,52 @@
   margin-left: auto;
   margin-right: auto;
 }
+
+/**
+ * 块级公式横向滚动保护
+ *
+ * 长公式（如 DPO loss、KV cache 估算）在窄屏正文栏里可能超出宽度；
+ * 允许横向滚动而不是被裁掉，保证公式完整可见。
+ */
+.vp-doc mjx-container[jax="SVG"][display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+/**
+ * 清晰度与阅读体验
+ * 1) 中文优先用系统正文字体，避免 500/600 字重被合成得发虚；
+ * 2) 大屏上把正文栏略微加宽，插图缩放更少、文字更大；
+ * 3) 所有插图点击可全屏看原尺寸矢量图（配合 index.ts 的简易放大层）。
+ */
+:root {
+  --vp-font-family-base: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Hiragino Sans GB", system-ui, sans-serif;
+}
+.vp-doc {
+  font-size: 17px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.vp-doc p, .vp-doc li {
+  line-height: 1.85;
+}
+@media (min-width: 1360px) {
+  .VPDoc.has-aside .content-container { max-width: 780px; }
+}
+.vp-doc img {
+  cursor: zoom-in;
+  border-radius: 8px;
+}
+.vp-lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(15, 23, 42, 0.84);
+  cursor: zoom-out; overflow: auto;
+}
+.vp-lightbox img {
+  display: block; width: auto; height: auto;
+  max-width: 96vw; border-radius: 8px; cursor: zoom-out;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+  background: #F7F3EA;
+}

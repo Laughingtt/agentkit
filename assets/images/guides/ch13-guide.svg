@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="t d">
+  <title id="t">记忆机制：记住什么、怎么找回来、什么时候忘 本章导览</title>
+  <desc id="d">记忆机制：四类记忆内容与长期存储</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch13 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 3 · Agent 原理</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">记忆机制：记住什么、怎么找回来、什么时候忘</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">上下文窗口装不下全部过去，于是有了记忆；于是就有了三个工程决策。</text>
+<g filter="url(#soft)"><rect x="390" y="168" width="180" height="54" rx="16" fill="#2E7D5B"/></g>
+<text x="480" y="202" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">记忆机制</text>
+<path d="M 440 222 C 440 248, 278 240, 278 266" fill="none" stroke="#2E7D5B" stroke-width="2" opacity="0.6"/>
+<path d="M 520 222 C 520 248, 744 240, 744 266" fill="none" stroke="#2E7D5B" stroke-width="2" opacity="0.6"/>
+<rect x="28" y="266" width="500" height="286" rx="16" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.6"/>
+<text x="46" y="298" font-size="16" font-weight="800" fill="#2E7D5B">四类内容（装什么）</text>
+<rect x="42" y="314" width="472" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="62" cy="336" r="4" fill="#2E7D5B"/>
+<text x="76" y="333" font-size="14.5" font-weight="700" fill="#17324D">工作记忆</text>
+<text x="76" y="350" font-size="12.5" font-weight="500" fill="#5F7286">载体：上下文窗口</text>
+<rect x="42" y="368" width="472" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="62" cy="390" r="4" fill="#2E7D5B"/>
+<text x="76" y="387" font-size="14.5" font-weight="700" fill="#17324D">情节记忆</text>
+<text x="76" y="404" font-size="12.5" font-weight="500" fill="#5F7286">载体：轨迹日志</text>
+<rect x="42" y="422" width="472" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="62" cy="444" r="4" fill="#2E7D5B"/>
+<text x="76" y="441" font-size="14.5" font-weight="700" fill="#17324D">语义记忆</text>
+<text x="76" y="458" font-size="12.5" font-weight="500" fill="#5F7286">载体：检索库</text>
+<rect x="42" y="476" width="472" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="62" cy="498" r="4" fill="#2E7D5B"/>
+<text x="76" y="495" font-size="14.5" font-weight="700" fill="#17324D">程序性记忆</text>
+<text x="76" y="512" font-size="12.5" font-weight="500" fill="#5F7286">载体：项目说明文件</text>
+<rect x="556" y="266" width="376" height="178" rx="16" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.6"/>
+<text x="574" y="298" font-size="16" font-weight="800" fill="#2E7D5B">长期柜子（存多久）</text>
+<rect x="570" y="314" width="348" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="590" cy="336" r="4" fill="#2E7D5B"/>
+<text x="604" y="333" font-size="14.5" font-weight="700" fill="#17324D">跨会话文件或数据库</text>
+<text x="604" y="350" font-size="12.5" font-weight="500" fill="#5F7286">存到外面，下次还能取回来</text>
+<rect x="570" y="368" width="348" height="44" rx="10" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.2"/>
+<circle cx="590" cy="390" r="4" fill="#2E7D5B"/>
+<text x="604" y="387" font-size="14.5" font-weight="700" fill="#17324D">装需要长期保留的内容</text>
+<text x="604" y="404" font-size="12.5" font-weight="500" fill="#5F7286">不是每句话都值得长期保存</text>
+  <line x1="28" y1="578" x2="932" y2="578" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="599" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="599" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch13 本章导览</text>
+</svg>

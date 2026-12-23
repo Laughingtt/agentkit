@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-labelledby="t d">
+  <title id="t">RLHF 与对齐</title>
+  <desc id="d">RLHF 与对齐：从&quot;会续写&quot;到&quot;听得懂话、答得体面&quot;，看 LLM 是怎么被&quot;调教&quot;成对话助手的。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="368" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="119" height="26" rx="13" fill="#4E86BD"/>
+  <text x="87.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch5 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">RLHF 与对齐</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">从&quot;会续写&quot;到&quot;听得懂话、答得体面&quot;，看 LLM 是怎么被&quot;调教&quot;成对话助手的。</text>
+<path d="M 267 184 C 277 184, 281 184, 291 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 417 184 C 427 184, 431 184, 441 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 619 184 C 629 184, 633 184, 643 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 267 184 C 277 184, 633 184, 643 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 696.5 206 C 696.5 231, 578.5 231, 578.5 256" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 515.5 278 C 505.5 278, 501.5 278, 491.5 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 397.5 278 C 387.5 278, 383.5 278, 373.5 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="171" y="162" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="219" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">SFT 模型</text>
+<g filter="url(#soft)"><rect x="291" y="162" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="354" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">人类偏好标注</text>
+<g filter="url(#soft)"><rect x="441" y="162" width="178" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="530" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">训练 Reward Model</text>
+<g filter="url(#soft)"><rect x="643" y="162" width="107" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="696.5" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">PPO / DPO</text>
+<g filter="url(#soft)"><rect x="515.5" y="256" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="578.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">对齐后的模型</text>
+<g filter="url(#soft)"><rect x="397.5" y="256" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="444.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">红队评估</text>
+<g filter="url(#soft)"><rect x="279.5" y="256" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="326.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">迭代改进</text>
+  <line x1="28" y1="326" x2="932" y2="326" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="347" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="347" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch5 本章导览</text>
+</svg>

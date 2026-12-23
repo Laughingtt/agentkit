@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">模型路由器与成本控制：把每一分钱花在值得的地方</title>
+  <desc id="d">模型路由器与成本控制：把每一分钱花在值得的地方（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#6B5B95"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch32 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">模型路由器与成本控制：把每一分钱花在值得的地方</text>
+<path d="M 327 171.5 C 337 171.5, 341 171.5, 351 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 473 171.5 C 483 171.5, 487 171.5, 497 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 635 171.5 C 645 171.5, 649 171.5, 659 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 728 202 C 728 227, 533.5 227, 533.5 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 472.5 282.5 C 462.5 282.5, 458.5 282.5, 448.5 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="124" y="141" width="203" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="225.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.1 上线第一周的账单</text>
+<text x="225.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">钱花在哪</text>
+<g filter="url(#soft)"><rect x="351" y="141" width="122" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="412" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.2 路由器</text>
+<text x="412" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">该发哪一档</text>
+<g filter="url(#soft)"><rect x="497" y="141" width="138" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="566" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.3 四层缓存</text>
+<text x="566" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">同一份钱花两次</text>
+<g filter="url(#soft)"><rect x="659" y="141" width="138" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="728" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.4 推测解码</text>
+<text x="728" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">先猜后验</text>
+<g filter="url(#soft)"><rect x="472.5" y="252" width="122" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="533.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.5 批处理</text>
+<text x="533.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">凑一车再发</text>
+<g filter="url(#soft)"><rect x="326.5" y="252" width="122" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="387.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">32.6 怎么选</text>
+<text x="387.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">按顺序做</text>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch32 本章导览</text>
+</svg>

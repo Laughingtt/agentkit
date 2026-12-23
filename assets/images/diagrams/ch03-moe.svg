@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 329" width="960" height="329" role="img" aria-labelledby="t d">
+  <title id="t">MoE：路由器只挑少数专家干活</title>
+  <desc id="d">MoE：路由器只挑少数专家干活（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="329" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch3 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">MoE：路由器只挑少数专家干活</text>
+<path d="M 238 194 C 264 194, 258 194, 284 194" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 361 194 C 387 194, 381 163, 407 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 361 194 C 387 194, 381 225, 407 225" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 483 163 C 509 163, 503 163, 529 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 483 225 C 509 225, 503 225, 529 225" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 603 163 C 629 163, 623 194, 649 194" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 603 225 C 629 225, 623 194, 649 194" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="123" y="172" width="115" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="180.5" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">输入 token</text>
+<g filter="url(#soft)"><rect x="284" y="172" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="322.5" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">路由器</text>
+<g filter="url(#soft)"><rect x="407" y="141" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="445" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">专家 1</text>
+<g filter="url(#soft)"><rect x="407" y="203" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="445" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">专家 3</text>
+<g filter="url(#soft)"><rect x="529" y="141" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="566" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">权重</text>
+<g filter="url(#soft)"><rect x="529" y="203" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="566" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">权重</text>
+<g filter="url(#soft)"><rect x="649" y="172" width="148" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="723" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">加权求和 → 输出</text>
+<g opacity="0.97"><rect x="320.0" y="142.0" width="50" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="345.0" y="154.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">top-k</text></g>
+<g opacity="0.97"><rect x="359.0" y="257.0" width="50" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="384.0" y="269.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">top-k</text></g>
+  <line x1="28" y1="287" x2="932" y2="287" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="308" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="308" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch3 图解</text>
+</svg>

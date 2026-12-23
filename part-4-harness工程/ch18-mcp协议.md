@@ -20,38 +20,19 @@
 
 本章只回答 Ch17 留下的那一个问题：**职责四（协议接入）是怎么被标准化的。** 别的六项职责在后续章节展开。
 
-```mermaid
-graph TD
-    subgraph P["协议接入"]
-        direction LR
-        D[18.1 没有它会怎样] --> W[18.2 MCP 是什么]
-        W --> R[18.3 三个角色]
-        R --> F[18.4 三种活跃原语]
-        F --> T[18.5 传输层]
-        T --> C[18.6 能力发现]
-        C --> X[18.7 被弃用的原语]
-        X --> K[18.8 最小实现]
-    end
-    P -.产出.-> G[两份能读懂的最小代码]
-```
+![Ch18 MCP 协议 本章导览](../assets/images/guides/ch18-guide.svg)
 
-读法：18.1 到 18.4 是主菜——先演痛点，再给定义、三角色、三原语。18.5 到 18.7 是三件"细但必须知道"的事：消息怎么送、能力怎么报、以及**已经消失的东西去了哪**。18.8 是代码，18.9 讲上生产前的安全边界，18.10 收尾。
+*图：Ch18 本章导览。*
+
+读法：18.1 到 18.4 是主菜——先演痛点，再给定义、三角色、三原语。18.5 到 18.7 是三件"细但必须知道"的事：消息怎么送、能力怎么报、以及**已经消失的东西去了哪**。18.8 留了最小 demo 的入口（完整代码在 Ch27），18.9 讲上生产前的安全边界，18.10 收尾。
 
 ⚠️ **全章有一个前置提醒**：MCP 是一个仍在快速修订的规范，本章讲的是 **2026-07-28 版**。这是本书引入的一条阅读纪律——
 
 > **看任何协议文档，先确认它说的是哪个日期的版本。** 同一份文档的半年后版本可能已经把本章讲的东西删掉了。
 
-## 18.0 一分钟读懂后面要用的三个词
+## 18.0 读前提示：三个词去哪里查
 
-- **JSON**：一种"键: 值"的文本单据，像一张填好的快递单。大括号 `{ }` 装一组，方括号 `[ ]` 装一排；键和文字值要用双引号包起来。下面这段就是一份 JSON：`"name"` 是键，"create_ticket" 是值：
-
-  ```json
-  { "name": "create_ticket", "required": ["title"] }
-  ```
-
-- **HTTP**：电脑之间"请求—响应"的送信规矩。请求有两种常见动作：**GET**（按地址取一份内容）和 **POST**（把一份内容交给对方）；响应会带一个**状态码**（`200` 表示成功，`404` 表示没找到，`500` 表示对方出错）。JSON 常被装进 HTTP 的信封里来回送。
-- **鉴权**：证明"你是谁、有没有权限"的手续。**token（令牌）** 就是通行证，像取快递的取件码或门禁卡；有的服务用一次性令牌，有的用 OAuth（一种"让用户点同意、再把通行证发给程序"的登录流程）。
-
+读本章要用到 JSON、HTTP（GET/POST/状态码）和鉴权/令牌（OAuth）。**这些词的解释统一收在 [附录 A 术语表](../appendix-glossary.md)**（A.0 与 A.4），这里不再重复放词表。
 
 ## 18.1 先演一次"没有协议会怎样"
 
@@ -135,27 +116,9 @@ MCP 里只有三个角色，不多不少：
 
 下面是一次完整的"搜一个笔记"的调用。**注意看，模型只出现在其中两行**，其余全是外壳在转（这是 Ch17 17.3 那张图的重演）：
 
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant H as Host
-    participant M as 模型
-    participant C as Client
-    participant S as Server
+![MCP 三个角色与一次完整调用](../assets/images/diagrams/ch18-mcp-roles.svg)
 
-    U->>H: "找一下关于协议的笔记"
-    H->>H: 把工具清单写进上下文        〔职责三 上下文与记忆〕
-    H->>M: 一段文字 + 一份工具清单
-    M-->>H: 我要调 search_notes（意图，不是命令）
-    H->>H: 这次调用要不要先问人？      〔职责一 工具与权限〕
-    H->>H: 这一步在哪儿跑、隔离到什么程度？〔职责二 执行隔离〕
-    H->>C: 发一条 tools/call 请求
-    C->>S: 送过去（走哪种传输都行）
-    S-->>C: 结果，或一条错误
-    C-->>H: 原样带回
-    H->>H: 记进上下文 + 留痕          〔职责六 会话与状态〕
-    H-->>U: 回答
-```
+*图：MCP 三个角色与一次完整调用。*
 
 把这次调用拆成"谁做了什么"，是本章最值得记住的一段：
 
@@ -388,134 +351,13 @@ MCP 的原语从最早的六项一路减到三项。这个过程本身是个好�
 
 ## 18.8 最小服务端与客户端示例
 
-光看协议名字没用，下面两份代码把 18.3 到 18.6 串起来跑一遍。完整文件在 `code/part-4/mcp_server_min.py` 与 `code/part-4/mcp_client_min.py`，下面只节选最能说明问题的部分。
+完整的服务端/客户端实现和逐段讲解，统一放在 **Part 5 Ch27 §27.3–27.4**；本章不再重复贴代码，只保留 `code/part-4/` 的两份教学 demo：
 
-两份文件读之前先摆结构，一眼看清楚"谁主动找谁"——**MCP 里 client 是拉起 server 的那一方，这个方向很多人在看协议图时会看反**：
+- **跑一遍**：`python3 code/part-4/mcp_client_min.py`（会自动拉起同目录的 `mcp_server_min.py`），走完“发现 → 列工具 → 调工具”。
+- **看结构**：client 是拉起 server 的一方；server 的所有活都在 `handle(req)` 里按 `method` 分派（`server/discover`、三个笔记工具、未知方法回标准错误码）。
+- **记边界**：server 代码里**没有任何一行拦 `create_note`**——权限与审批属于宿主外壳（见 Ch21），不属于 MCP 协议。
 
-```mermaid
-graph TD
-    A["StdioClient<br/>客户端类"] -->|"启动时拉起"| B["mcp_server_min.py<br/>作为子进程"]
-    A -->|"一行 JSON 请求<br/>走 stdin"| B
-    B -->|"一行 JSON 响应<br/>走 stdout"| A
-    B --> H["handle 分派"]
-    H --> M1["server/discover"]
-    H --> M2["三个笔记工具"]
-    H --> M3["未知方法<br/>回标准错误码"]
-```
-
-**看图上那个不对称的形状**：箭头是双向的，但**控制权在客户端**——是它 `subprocess` 起 server，server 起来之后只是被动应答。18.6 讲的"能力发现"就是第一条 `server/discover`；18.4 讲的那三类原语，在这份最小实现里只落了 Tools 一类，具体就是那三个笔记方法。**server 端所有的活都发生在 `handle` 这一个函数里**，它做的事只有一件：看 `method` 是什么，转给对应的 `call_*`。
-
-**server 端——分派逻辑。** 摘自 `code/part-4/mcp_server_min.py`，原样照抄。注意每次返回都带 `resultType`（它的另一种取值见 18.7.3），每次未知方法都回标准错误码：
-
-```python
-def handle(req):
-    """把一条请求变成一条响应。返回值永远是 dict，直接序列化即可。"""
-    method = req.get("method", "")
-    params = req.get("params", {})
-    rid = req.get("id")
-
-    if method == "server/discover":
-        return {
-            "jsonrpc": "2.0",
-            "id": rid,
-            "result": {
-                "resultType": "complete",
-                "supportedVersions": [PROTOCOL_VERSION],
-                "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
-                "_meta": {"io.modelcontextprotocol/serverInfo": SERVER_INFO},
-                "instructions": "一个演示用的笔记库。改动写操作前请先问人。",
-            },
-        }
-
-    if method == "tools/list":
-        return {
-            "jsonrpc": "2.0",
-            "id": rid,
-            "result": {"resultType": "complete", "tools": TOOLS},
-        }
-
-    if method == "tools/call":
-        name = params.get("name", "")
-        handler = HANDLERS.get(name)
-        if handler is None:
-            # 工具不存在：用 JSON-RPC 的标准错误码，别自己编一个
-            return {
-                "jsonrpc": "2.0",
-                "id": rid,
-                "error": {"code": -32601, "message": f"没有这个工具：{name}"},
-            }
-        return {"jsonrpc": "2.0", "id": rid, "result": handler(params)}
-
-    return {
-        "jsonrpc": "2.0",
-        "id": rid,
-        "error": {"code": -32601, "message": f"未实现的方法：{method}"},
-    }
-```
-
-**client 端——发一条请求。** 摘自 `code/part-4/mcp_client_min.py` 的 `StdioClient` 类，同样原样照抄。每一行请求都自带版本、身份、能力，这是 18.6.2 那条规则在代码里的样子：
-
-```python
-    def request(self, method, params=None):
-        # 每一行请求都自带这几样，这是 2026-07-28 版的核心变化：
-        # 协议版本、客户端身份、客户端能力，都随请求走，而不是靠一次握手定下来。
-        meta = {
-            "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
-            "io.modelcontextprotocol/clientInfo": {"name": "demo-host", "version": "0.1.0"},
-            "io.modelcontextprotocol/clientCapabilities": {},
-        }
-        payload = dict(params or {})
-        payload["_meta"] = meta
-
-        msg = {"jsonrpc": "2.0", "id": self._new_id(), "method": method, "params": payload}
-        self.proc.stdin.write(json.dumps(msg, ensure_ascii=False) + "\n")
-        self.proc.stdin.flush()
-
-        line = self.proc.stdout.readline()
-        if not line:
-            raise RuntimeError("服务端没有回答就退出了")
-        return json.loads(line)
-```
-
-三件从代码里能读出来、而正文里不好讲的事：
-
-1. **server 的全部知识就是一张 `HANDLERS` 字典。** 它不知道宿主是谁、不知道对话长什么样，也不需要知道——这正是 18.3 那条"server 看不到整段对话"的设计。
-2. **请求和响应靠一个 `id` 配对。** 换掉 SDK（封装好协议细节的开发包）也得自己处理这件事，因为它不是 MCP 的发明，是 JSON-RPC 的地基。
-3. **权限判定不在这里。** 代码里没有任何一行拦 `create_note`。**"这次调用要不要先问人"是宿主在收到模型意图之后、发请求之前做的事**（见 Ch21）——server 只管执行，管不了也不该管。
-
-⚠️ **Pi 1.10 的 MCP 接入还有一个本段代码没有展示、但很重要的设计：工具暴露方式。** 它把每个 MCP 工具注册成 `mcp__<server>__<tool>`，再用 `exposure` 决定模型怎么够得着：
-
-| 暴露方式 | 模型怎么用它 | 适合什么 |
-|---|---|---|
-| `codemode`（默认） | 不让模型直接看到工具声明；模型写一段跑在 QuickJS 沙箱里的 JS，用 `tools.mcp__server__tool()` 调用，脚本可并行和过滤结果 | 工具多、结果大、需要组合调用的 server |
-| `deferred` | 先不声明；模型用 `tool_search` 搜到后，下一轮才把匹配的工具声明出来 | 工具很多但会直接逐个调用的 server |
-| `direct` | 像内置工具一样直接声明给模型 | 少而常用的工具 |
-| `hidden` | 注册但不可达 | 先接上、暂不开放 |
-
-另外 Pi 支持 stdio 和 streamable HTTP 两种传输，**明确拒绝 SSE**（要求改用 streamable HTTP）；远程 server 的 OAuth 登录可以用 `/mcp` 或 `pi mcp login` 完成。这和本章"协议负责报文、宿主负责策略"的分工完全一致——**暴露方式、鉴权、重连、工具检索都是宿主侧的选择，不在 MCP 报文规范里**。
-
-**配套可运行 demo：**
-
-```bash
-python3 code/part-4/mcp_client_min.py
-```
-
-它会自动拉起同目录的 `mcp_server_min.py`，走一遍"发现 → 列工具 → 调工具"。预期输出（节选）：
-
-```text
-[1] 服务端身份：{'name': 'notes-demo', 'version': '0.1.0'}
-    支持的协议版本：['2026-07-28']
-    声明的能力：['prompts', 'resources', 'tools']
-[2] 这个 server 一共有 3 个工具：
-    - search_notes：在笔记库里按关键词查找，返回命中的标题和摘要。（必填参数：['keyword']）
-    - read_note：按标题取回一篇笔记的全文。（必填参数：['title']）
-    - create_note：新建一篇笔记。会改动外部世界，所以宿主通常会先问人。（必填参数：['title', 'body']）
-[3] 调用结果（resultType=complete）：
-    命中 1 篇：
-- 读书笔记：《协议设计》第 3 章：弃用要给迁移时钟…
-```
-
-**只需看懂这几行：** `[1]` 是能力发现（server 报自己会用哪一版协议、有哪些能力）；`[2]` 是从 `tools/list` 拿到的三项工具说明书（模型就是靠名字、用途、必填参数决定调哪个）；`[3]` 是一次 `tools/call` 的结果。全程没有哪一行在判断"这个工具能不能调"——那是宿主在发请求前做的事（见 Ch21）。想单看 server 也可以直接运行 `python3 code/part-4/mcp_server_min.py`，它会打印一条内置自检结果。
+完整文件与输出说明见 `code/part-4/README.md`。
 
 ## 18.9 生产化安全：把 MCP 接上生产线之前
 
@@ -569,25 +411,18 @@ python3 code/part-4/mcp_client_min.py
 
 ### 18.9.5 MCP 生产检查单
 
-上生产前，拿这张表逐项打勾（不要求一次全做完，但没做的项要知道风险）：
+逐项检查单已统一收进 **Part 5 Ch27 §27.9.4「统一检查单（MCP / A2A / x402 通用）」**，这里不重复；本节只负责讲清 MCP 特有的风险（鉴权、工具投毒、恶意 server、权限与网络边界）。
 
-- [ ] 远程 server 已启用鉴权（OAuth/令牌），token 有时效、可撤销、按 server 隔离
-- [ ] 凭据不进提示词、工具参数、会话记录和日志；仓库里没有硬编码密钥
-- [ ] server 来源可信、版本固定；工具清单/描述/schema 变更有人复核
-- [ ] 工具描述与返回内容按不可信输入处理，不把 `annotations` 当安全保证
-- [ ] 写操作与高风险动作走宿主权限闸（allow/ask/deny），默认拒绝兜底
-- [ ] server 运行在最小权限环境：受限工作目录、最小网络出口、必要时容器隔离
-- [ ] 对外 HTTP 有 TLS、Origin/重绑定防护、限流与超时；不默认监听公网
-- [ ] 审计日志脱敏并可追溯；定期检查依赖漏洞与过期 token
-- [ ] 有离线/本地替身可回归测试；生产失败有明确报错而不是静默成功
-
-> 更广的供应链与攻击面（模型权重、提示注入、红队回归）见 Part 6 Ch31；可靠的失败重试、超时、限流与恢复设计见 Part 7 Ch35；手写 MCP server 侧还要补的安全责任见 Part 5 Ch27 27.9。
+> 更广的供应链与攻击面（模型权重、提示注入、红队回归）见 Part 6 Ch31；可靠的失败重试、超时、限流与恢复设计见 Part 7 Ch35；手写 MCP server 侧还要补的安全责任见 Part 5 Ch27 §27.9。
 
 ### 读完只要记住 3 件事
 
 1. **MCP 是 Agent 接工具的“统一插座”**：宿主（Agent 外壳）里装着客户端，客户端去连工具服务端；工具、资源、提示模板是三种最基本的消息类型。
 2. **调用一次工具就是三步：发现工具清单 → 调用 → 读取结果**；协议只规定消息格式，权限判断、重试、鉴权仍属于宿主或客户端要管的工程问题。
 3. **协议规范会换版本**：看 MCP 文档先看日期；旧功能被弃用不等于马上删除，而现实中客户端还要兼容旧服务端（例如 Pi 会先发 `initialize` 再退回新版方式）。
+
+**MCP 与技能（Skill）的分工。** MCP 负责“接工具”：把外部能力按统一报文暴露给外壳；技能负责“一类任务怎么做”：一份 `SKILL.md` 说明书加参考资料/脚本，启动只给名称和描述，遇到任务再按需加载（见 17.5 与 Ch40 §40.5）。两者不互相替代——MCP 可以提供一个工具，技能则教模型怎么一步步用好它。
+
 
 ## 18.10 本章小结
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 698" width="960" height="698" role="img" aria-labelledby="t d">
+  <title id="t">渐进披露：技能信息分三层加载</title>
+  <desc id="d">渐进披露：技能信息分三层加载（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="698" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch40 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">渐进披露：技能信息分三层加载</text>
+<path d="M 460.5 220 C 460.5 245, 460.5 245, 460.5 270" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 314 C 460.5 339, 369 339, 369 364" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 314 C 460.5 343.25, 538.5 343.25, 538.5 372.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 369 425 C 369 450, 460.5 450, 460.5 475" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 519 C 460.5 544, 393.5 544, 393.5 569" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 519 C 460.5 548.25, 560 548.25, 560 577.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="354" y="141" width="213" height="79" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">第 1 层</text>
+<text x="460.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">启动时：技能名 + 一句话描述 +</text>
+<text x="460.5" y="201.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">位置</text>
+<g filter="url(#soft)"><rect x="400.5" y="270" width="120" height="44" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.8"/></g>
+<text x="460.5" y="297" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">任务需要吗?</text>
+<g filter="url(#soft)"><rect x="303" y="364" width="132" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="369" y="389.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">第 2 层</text>
+<text x="369" y="406.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">加载完整指令文件</text>
+<g filter="url(#soft)"><rect x="459" y="372.5" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="538.5" y="399.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">不加载，省上下文</text>
+<g filter="url(#soft)"><rect x="392.5" y="475" width="136" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.8"/></g>
+<text x="460.5" y="502" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">还缺参考资料?</text>
+<g filter="url(#soft)"><rect x="306" y="569" width="175" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="393.5" y="594.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">第 3 层</text>
+<text x="393.5" y="611.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">读 references / 跑脚本</text>
+<g filter="url(#soft)"><rect x="505" y="577.5" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="560" y="604.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">按指令干活</text>
+<g opacity="0.97"><rect x="395.3" y="328.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="414.8" y="340.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">需要</text></g>
+<g opacity="0.97"><rect x="473.5" y="332.3" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="499.5" y="344.4" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">不需要</text></g>
+<g opacity="0.97"><rect x="413.5" y="533.0" width="27" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="427.0" y="545.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">是</text></g>
+<g opacity="0.97"><rect x="496.8" y="537.3" width="27" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="510.3" y="549.4" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">否</text></g>
+  <line x1="28" y1="656" x2="932" y2="656" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="677" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="677" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch40 图解</text>
+</svg>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 661" width="960" height="661" role="img" aria-labelledby="t d">
+  <title id="t">长时记忆三层分工：向量、关系、时序</title>
+  <desc id="d">长时记忆三层分工：向量、关系、时序（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="661" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch24 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">长时记忆三层分工：向量、关系、时序</text>
+<path d="M 460 185 C 460 214, 460 214, 460 243" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 287 C 460 316, 385 316, 385 345" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 385 389 C 385 418, 385 418, 385 447" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 385 491 C 385 520, 385 520, 385 549" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 287 C 460 316, 518.5 316, 518.5 345" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 385 389 C 385 418, 518.5 418, 518.5 447" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 385 491 C 385 520, 543 520, 543 549" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="364" y="141" width="192" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">一次检索：报销怎么走</text>
+<g filter="url(#soft)"><rect x="421.5" y="243" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="270" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">向量层</text>
+<g filter="url(#soft)"><rect x="346.5" y="345" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="385" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">关系层</text>
+<g filter="url(#soft)"><rect x="346.5" y="447" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="385" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">时序层</text>
+<g filter="url(#soft)"><rect x="322" y="549" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="385" y="576" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">给模型的几条</text>
+<g filter="url(#soft)"><rect x="463.5" y="345" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="518.5" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">向量层的洞</text>
+<g filter="url(#soft)"><rect x="463.5" y="447" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="518.5" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">关系层的洞</text>
+<g filter="url(#soft)"><rect x="488" y="549" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="543" y="576" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">时序层的洞</text>
+<g opacity="0.97"><rect x="359.0" y="305.0" width="127" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="422.5" y="317.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">捞出意思最像的几条</text></g>
+<g opacity="0.97"><rect x="328.0" y="391.8" width="114" height="52.5" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="385.0" y="403.9" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">滤掉过期的</text>
+<text x="385.0" y="419.4" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">滤掉没权限的</text>
+<text x="385.0" y="434.9" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">同一事实只留一行</text></g>
+<g opacity="0.97"><rect x="328.0" y="509.0" width="114" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="385.0" y="521.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">答：当时是哪一版</text></g>
+<g opacity="0.97"><rect x="503.3" y="297.5" width="139" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="572.8" y="309.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">捞得出错的也捞得出过</text>
+<text x="572.8" y="325.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">期的</text></g>
+<g opacity="0.97"><rect x="465.8" y="399.5" width="139" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="535.3" y="411.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">说不上这条什么时候变</text>
+<text x="535.3" y="427.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">的</text></g>
+<g opacity="0.97"><rect x="478.0" y="501.5" width="139" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="547.5" y="513.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">明年再问一次就答不出</text>
+<text x="547.5" y="529.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">该用哪一版</text></g>
+  <line x1="28" y1="619" x2="932" y2="619" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="640" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="640" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch24 图解</text>
+</svg>

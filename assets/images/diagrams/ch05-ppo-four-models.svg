@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 349" width="960" height="349" role="img" aria-labelledby="t d">
+  <title id="t">PPO 的四个模型各管什么</title>
+  <desc id="d">PPO 的四个模型各管什么（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="349" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch5 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">PPO 的四个模型各管什么</text>
+<path d="M 196 171.5 C 222 171.5, 216 211, 242 211" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 316 211 C 342 211, 336 171.5, 362 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 456 171.5 C 482 171.5, 516.5 180, 542.5 180" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 316 211 C 342 211, 336 250.5, 362 250.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 456 250.5 C 482 250.5, 476 242, 502 242" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 636.5 180 C 662.5 180, 697 211, 723 211" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 677 242 C 703 242, 697 211, 723 211" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 196 250.5 C 222 250.5, 697 211, 723 211" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 819 211 L 896 211 Q 904 211 904 203 L 904 179.5 Q 904 171.5 896 171.5 L 199 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="102" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="149" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">策略模型</text>
+<text x="149" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">要训</text>
+<g filter="url(#soft)"><rect x="242" y="189" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="279" y="216" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">回答</text>
+<g filter="url(#soft)"><rect x="362" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="409" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">奖励模型</text>
+<text x="409" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">冻结</text>
+<g filter="url(#soft)"><rect x="542.5" y="158" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="589.5" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">最终得分</text>
+<g filter="url(#soft)"><rect x="362" y="220" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="409" y="245.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">价值模型</text>
+<text x="409" y="262.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">要训</text>
+<g filter="url(#soft)"><rect x="502" y="220" width="175" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="589.5" y="247" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">优势：比预估好多少</text>
+<g filter="url(#soft)"><rect x="723" y="189" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="771" y="216" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">PPO 更新</text>
+<g filter="url(#soft)"><rect x="102" y="220" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="149" y="245.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">参考模型</text>
+<text x="149" y="262.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">冻结</text>
+<g opacity="0.97"><rect x="233.0" y="150.5" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="265.0" y="162.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">生成回答</text></g>
+<g opacity="0.97"><rect x="479.8" y="150.5" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="499.3" y="162.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">打分</text></g>
+<g opacity="0.97"><rect x="459.5" y="221.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="479.0" y="233.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">预估</text></g>
+<g opacity="0.97"><rect x="473.5" y="190.0" width="58" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="502.5" y="202.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">KL 约束</text></g>
+  <line x1="28" y1="307" x2="932" y2="307" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="328" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="328" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch5 图解</text>
+</svg>

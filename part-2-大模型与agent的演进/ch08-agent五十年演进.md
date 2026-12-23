@@ -15,14 +15,9 @@
 
 ## 本章导览
 
-```mermaid
-graph TD
-    A[Symbolic 1950s] --> B[Reactive 1980s]
-    A --> C[Cognitive 1990s]
-    B --> D[Hybrid 1990s]
-    C --> D
-    D --> E[LLM-based 2022]
-```
+![Ch8 Agent 五十年演进 本章导览](../assets/images/guides/ch08-guide.svg)
+
+*图：Ch8 本章导览。*
 
 这张图现在的身份是**回顾图**，不是讲课：它只把五十年排了个序，方块里的名词还没讲，看不懂是正常的。全图就一件事——四波浪潮：1950s 的 Symbolic 开局（下一节就从 1956 年的 Logic Theorist 讲起），1980s 的 Reactive 反叛，1990s 的 Cognitive 回摆，2022 年 LLM-based 登场；多出的 Hybrid 方块不是第五波，而是 Reactive 与 Cognitive 两支合流出的桥梁（它那两篇代表作都出在 1990 年代初，见 8.6），它直接托起了 LLM-based。它的正确用法在 8.8：读到那里再回来对照，每个方块你都应能补上年份、代表工作和一句话贡献——首次讲解一律在正文里完成，图只负责收束。
 

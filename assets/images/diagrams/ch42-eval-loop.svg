@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">评测驱动的迭代闭环：改一层、验一层</title>
+  <desc id="d">评测驱动的迭代闭环：改一层、验一层（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch42 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">评测驱动的迭代闭环：改一层、验一层</text>
+<path d="M 269 171.5 C 279 171.5, 283 171.5, 293 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 440 171.5 C 450 171.5, 454 171.5, 464 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 570 171.5 C 580 171.5, 584 171.5, 594 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 677.5 202 C 677.5 227, 606.5 227, 606.5 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 540.5 282.5 C 530.5 282.5, 526.5 282.5, 516.5 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 672.5 282.5 L 896 282.5 Q 904 282.5 904 274.5 L 904 179.5 Q 904 171.5 896 171.5 L 573 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 397.5 282.5 C 387.5 282.5, 383.5 282.5, 373.5 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 373.5 282.5 L 912 282.5 Q 920 282.5 920 274.5 L 920 179.5 Q 920 171.5 912 171.5 L 272 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="159" y="141" width="110" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="214" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">固定评测集</text>
+<text x="214" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">代表真实任务</text>
+<g filter="url(#soft)"><rect x="293" y="141" width="147" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="366.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">跑基线</text>
+<text x="366.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">记成功率/成本/安全</text>
+<g filter="url(#soft)"><rect x="464" y="141" width="106" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="517" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">失败归因</text>
+<text x="517" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">是哪一类问题</text>
+<g filter="url(#soft)"><rect x="594" y="141" width="167" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="677.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">只改一层</text>
+<text x="677.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">提示词/检索/外壳/数据</text>
+<g filter="url(#soft)"><rect x="540.5" y="252" width="132" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="606.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">回归评测</text>
+<text x="606.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">对比基线与旧版本</text>
+<g filter="url(#soft)"><rect x="397.5" y="252" width="119" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="457" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">小流量上线</text>
+<text x="457" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">看线上真实表现</text>
+<g filter="url(#soft)"><rect x="247.5" y="252" width="126" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="310.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">线上失败回流</text>
+<text x="310.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">补进评测集</text>
+<g opacity="0.97"><rect x="502.5" y="203.5" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="528.5" y="215.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">变好了</text></g>
+<g opacity="0.97"><rect x="789.0" y="216.0" width="89" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="833.5" y="228.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">没变好或变差</text></g>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch42 图解</text>
+</svg>

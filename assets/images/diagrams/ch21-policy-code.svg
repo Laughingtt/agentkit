@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1073" width="960" height="1073" role="img" aria-labelledby="t d">
+  <title id="t">权限策略与钩子注册：代码里的调用关系</title>
+  <desc id="d">权限策略与钩子注册：代码里的调用关系（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="1073" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch21 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">权限策略与钩子注册：代码里的调用关系</text>
+<path d="M 460 185 C 460 210, 460 210, 460 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 279 C 460 304, 460 304, 460 329" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 390 C 460 415, 460 415, 460 440" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 484 C 460 509, 395 509, 395 534" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 484 C 460 509, 520 509, 520 534" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 395 595 C 395 620, 460 620, 460 645" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 520 595 C 520 620, 460 620, 460 645" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 706 C 460 731, 460 731, 460 756" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 911 C 460 936, 278 936, 278 961" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 911 C 460 936, 455 936, 455 961" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 911 C 460 936, 637 936, 637 961" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 800 C 460 825, 460 825, 460 850" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="397" y="141" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型给的意图</text>
+<g filter="url(#soft)"><rect x="374" y="235" width="172" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">decide_expanded</text>
+<g filter="url(#soft)"><rect x="402.5" y="329" width="115" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="354.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">real_path</text>
+<text x="460" y="371.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">落点解析</text>
+<g filter="url(#soft)"><rect x="417" y="440" width="86" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="467" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">decide</text>
+<g filter="url(#soft)"><rect x="347" y="534" width="96" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="395" y="559.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">matches</text>
+<text x="395" y="576.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">逐条规则比</text>
+<g filter="url(#soft)"><rect x="467" y="534" width="106" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="520" y="559.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">_best</text>
+<text x="520" y="576.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">优先级取胜者</text>
+<g filter="url(#soft)"><rect x="400.5" y="645" width="119" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="670.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Verdict</text>
+<text x="460" y="687.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">三档加一句理由</text>
+<g filter="url(#soft)"><rect x="397" y="756" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">外壳照此执行</text>
+<g filter="url(#soft)"><rect x="398" y="850" width="124" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="875.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Hooks.fire</text>
+<text x="460" y="892.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">时刻表到点</text>
+<g filter="url(#soft)"><rect x="211" y="961" width="134" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="278" y="988" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">auto_format</text>
+<g filter="url(#soft)"><rect x="369" y="961" width="172" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="455" y="988" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">block_git_write</text>
+<g filter="url(#soft)"><rect x="565" y="961" width="144" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="637" y="988" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">append_trace</text>
+<g opacity="0.97"><rect x="421.5" y="814.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="826.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">执行前触发</text></g>
+  <line x1="28" y1="1031" x2="932" y2="1031" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="1052" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="1052" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch21 图解</text>
+</svg>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 771" width="960" height="771" role="img" aria-labelledby="t d">
+  <title id="t">离线模拟网页的状态机</title>
+  <desc id="d">离线模拟网页的状态机（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="771" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch41 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">离线模拟网页的状态机</text>
+<path d="M 460 169 C 460 202, 460 202, 460 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 279 C 460 312, 460 312, 460 345" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 389 C 460 422, 460 422, 460 455" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 448 455 C 432 421, 488 421, 472 455" fill="none" stroke="#7D8BA1" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M 460 499 C 460 532, 460 532, 460 565" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 499 C 460 532, 460 532, 460 565" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 609 C 460 642, 460 642, 460 675" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<circle cx="460" cy="155" r="11" fill="#D9772B" stroke="#D9772B" stroke-width="2.2"/>
+<g filter="url(#soft)"><rect x="423" y="235" width="74" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">首页</text>
+<g filter="url(#soft)"><rect x="413" y="345" width="94" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">搜索结果</text>
+<g filter="url(#soft)"><rect x="413" y="455" width="94" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="482" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">课程详情</text>
+<g filter="url(#soft)"><rect x="413" y="565" width="94" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="592" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">操作完成</text>
+<circle cx="460" cy="689" r="11" fill="#FFFFFF" stroke="#7D8BA1" stroke-width="2.2"/>
+<circle cx="460" cy="689" r="5" fill="#7D8BA1"/>
+<g opacity="0.97"><rect x="403.0" y="293.5" width="114" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="305.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">输入关键词并点搜</text>
+<text x="460.0" y="321.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">索</text></g>
+<g opacity="0.97"><rect x="402.0" y="403.5" width="116" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="415.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">点开「Agent 原理</text>
+<text x="460.0" y="431.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">公开课」</text></g>
+<g opacity="0.97"><rect x="536.0" y="458.5" width="114" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="593.0" y="470.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">提交校验失败（显</text>
+<text x="593.0" y="486.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">示错误提示）</text></g>
+<g opacity="0.97"><rect x="415.5" y="502.0" width="89" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="514.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">免费报名成功</text></g>
+<g opacity="0.97"><rect x="403.0" y="616.5" width="114" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="628.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">人工批准后支付成</text>
+<text x="460.0" y="644.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">功</text></g>
+  <line x1="28" y1="729" x2="932" y2="729" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="750" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="750" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch41 图解</text>
+</svg>

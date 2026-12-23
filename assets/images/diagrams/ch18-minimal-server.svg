@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 586" width="960" height="586" role="img" aria-labelledby="t d">
+  <title id="t">最小 MCP 服务端与客户端</title>
+  <desc id="d">最小 MCP 服务端与客户端（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="586" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch18 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">最小 MCP 服务端与客户端</text>
+<path d="M 460 202 C 460 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 202 C 460 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 556 282.5 L 896 282.5 Q 904 282.5 904 274.5 L 904 179.5 Q 904 171.5 896 171.5 L 530 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 460 313 C 460 338, 460 338, 460 363" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 407 C 460 436.25, 320 436.25, 320 465.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 407 C 460 436.25, 493 436.25, 493 465.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 407 C 460 432, 633 432, 633 457" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="393" y="141" width="134" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">StdioClient</text>
+<text x="460" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">客户端类</text>
+<g filter="url(#soft)"><rect x="364" y="252" width="192" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">mcp_server_min.py</text>
+<text x="460" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">作为子进程</text>
+<g filter="url(#soft)"><rect x="398" y="363" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="390" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">handle 分派</text>
+<g filter="url(#soft)"><rect x="234" y="465.5" width="172" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="320" y="492.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">server/discover</text>
+<g filter="url(#soft)"><rect x="430" y="465.5" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="493" y="492.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">三个笔记工具</text>
+<g filter="url(#soft)"><rect x="580" y="457" width="106" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="633" y="482.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">未知方法</text>
+<text x="633" y="499.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">回标准错误码</text>
+<g opacity="0.97"><rect x="421.5" y="225.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="237.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">启动时拉起</text></g>
+<g opacity="0.97"><rect x="496.0" y="311.5" width="101" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="546.5" y="323.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">一行 JSON 请求</text>
+<text x="546.5" y="339.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">走 stdin</text></g>
+<g opacity="0.97"><rect x="777.0" y="208.5" width="101" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="827.5" y="220.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">一行 JSON 响应</text>
+<text x="827.5" y="236.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">走 stdout</text></g>
+  <line x1="28" y1="544" x2="932" y2="544" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="565" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="565" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch18 图解</text>
+</svg>

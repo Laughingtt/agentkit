@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 817" width="960" height="817" role="img" aria-labelledby="t d">
+  <title id="t">记忆的三个决策：写、读、忘</title>
+  <desc id="d">记忆的三个决策：写、读、忘（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="817" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch13 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 3 · Agent 原理</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">记忆的三个决策：写、读、忘</text>
+<path d="M 460 185 C 460 210, 460 210, 460 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 279 C 460 304, 460 304, 460 329" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 539.5 257 L 896 257 Q 904 257 904 249 L 904 171 Q 904 163 896 163 L 534.5 163" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 460 373 C 460 398, 393 398, 393 423" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 393 467 C 393 492, 344 492, 344 517" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 344 561 C 344 586, 393 586, 393 611" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 440 539 L 912 539 Q 920 539 920 531 L 920 359 Q 920 351 912 351 L 501.5 351" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 430 633 L 928 633 Q 936 633 936 625 L 936 171 Q 936 163 928 163 L 534.5 163" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 460 373 C 460 398, 519 398, 519 423" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 519 467 C 519 492, 568 492, 568 517" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 568 561 C 568 586, 509 586, 509 611" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 509 655 C 509 680, 460 680, 460 705" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 539.5 727 L 934 727 Q 942 727 942 719 L 942 171 Q 942 163 934 163 L 534.5 163" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="388.5" y="141" width="143" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">一轮任务跑完了</text>
+<g filter="url(#soft)"><rect x="380.5" y="235" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.8"/></g>
+<text x="460" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">写：什么值得记？</text>
+<g filter="url(#soft)"><rect x="421.5" y="329" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">记忆库</text>
+<g filter="url(#soft)"><rect x="346" y="423" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="393" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">留在库里</text>
+<g filter="url(#soft)"><rect x="248" y="517" width="192" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.8"/></g>
+<text x="344" y="544" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">衰减：又老又不重要？</text>
+<g filter="url(#soft)"><rect x="356" y="611" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="393" y="638" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">清掉</text>
+<g filter="url(#soft)"><rect x="464" y="423" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="519" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">下一轮开始</text>
+<g filter="url(#soft)"><rect x="464" y="517" width="208" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.8"/></g>
+<text x="568" y="544" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">读：捞不捞？捞哪几条？</text>
+<g filter="url(#soft)"><rect x="454" y="611" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="509" y="638" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">拼进提示词</text>
+<g filter="url(#soft)"><rect x="380.5" y="705" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="732" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型照着这几条干</text>
+<g opacity="0.97"><rect x="440.5" y="293.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="305.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">值得</text></g>
+<g opacity="0.97"><rect x="866.0" y="199.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="892.0" y="211.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">不值得</text></g>
+<g opacity="0.97"><rect x="355.0" y="575.0" width="27" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="368.5" y="587.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">是</text></g>
+<g opacity="0.97"><rect x="886.5" y="448.0" width="27" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="900.0" y="460.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">否</text></g>
+<g opacity="0.97"><rect x="500.0" y="575.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="538.5" y="587.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">捞出的几条</text></g>
+  <line x1="28" y1="775" x2="932" y2="775" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="796" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="796" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch13 图解</text>
+</svg>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 673" width="960" height="673" role="img" aria-labelledby="t d">
+  <title id="t">协议集成：把能力装上插座 本章导览</title>
+  <desc id="d">Ch27 协议集成：把能力装上插座 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="673" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#4E86BD"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch27 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">协议集成：把能力装上插座</text>
+<g filter="url(#soft)"><rect x="28" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="153" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="167" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">1</text>
+<text x="86" y="172" font-size="15.5" font-weight="700" fill="#17324D">27.1 没有协议的日子</text>
+<text x="86" y="191" font-size="13" font-weight="500" fill="#5F7286">先把三段苦日子各演一遍</text>
+<g filter="url(#soft)"><rect x="492" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="153" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="167" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">2</text>
+<text x="550" y="172" font-size="15.5" font-weight="700" fill="#17324D">27.2 三条判据</text>
+<text x="550" y="191" font-size="13" font-weight="500" fill="#5F7286">接到手的东西该怎么归类</text>
+<g filter="url(#soft)"><rect x="28" y="237" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="249" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="263" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">3</text>
+<text x="86" y="268" font-size="15.5" font-weight="700" fill="#17324D">27.3 MCP 最小服务端</text>
+<text x="86" y="287" font-size="13" font-weight="500" fill="#5F7286">三种原语一次写齐</text>
+<g filter="url(#soft)"><rect x="492" y="237" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="249" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="263" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">4</text>
+<text x="550" y="268" font-size="15.5" font-weight="700" fill="#17324D">27.4 MCP 最小客户端</text>
+<text x="550" y="287" font-size="13" font-weight="500" fill="#5F7286">发现 → 调用 → 处理结果</text>
+<g filter="url(#soft)"><rect x="28" y="333" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="345" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="359" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">5</text>
+<text x="86" y="364" font-size="15.5" font-weight="700" fill="#17324D">27.5 A2A 最小服务端</text>
+<text x="86" y="383" font-size="13" font-weight="500" fill="#5F7286">一份自述页 + 两个方法</text>
+<g filter="url(#soft)"><rect x="492" y="333" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="345" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="359" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">6</text>
+<text x="550" y="364" font-size="15.5" font-weight="700" fill="#17324D">27.6 A2A 最小客户端</text>
+<text x="550" y="383" font-size="13" font-weight="500" fill="#5F7286">发现、派活、轮询</text>
+<g filter="url(#soft)"><rect x="28" y="429" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="441" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="455" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="460" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">7</text>
+<text x="86" y="460" font-size="15.5" font-weight="700" fill="#17324D">27.7 x402 支付协议介绍</text>
+<g filter="url(#soft)"><rect x="492" y="429" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="441" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="455" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="460" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">8</text>
+<text x="550" y="460" font-size="15.5" font-weight="700" fill="#17324D">27.8 三个协议的对照</text>
+<g filter="url(#soft)"><rect x="28" y="525" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="537" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="551" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="556" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">9</text>
+<text x="86" y="556" font-size="15.5" font-weight="700" fill="#17324D">27.9 生产化安全</text>
+<text x="86" y="575" font-size="13" font-weight="500" fill="#5F7286">从教学 demo 到能对外服务</text>
+  <line x1="28" y1="631" x2="932" y2="631" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="652" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="652" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch27 本章导览</text>
+</svg>

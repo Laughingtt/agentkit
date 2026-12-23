@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">预训练数据流水线：从原始语料到训练集</title>
+  <desc id="d">预训练数据流水线：从原始语料到训练集（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">预训练数据流水线：从原始语料到训练集</text>
+<path d="M 334 171.5 C 344 171.5, 348 171.5, 358 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 524 171.5 C 534 171.5, 538 171.5, 548 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 622 171.5 C 632 171.5, 636 171.5, 646 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 686 202 C 686 227, 460 227, 460 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="194" y="141" width="140" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="264" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">原始语料</text>
+<text x="264" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">网页 / 代码 / 书籍</text>
+<g filter="url(#soft)"><rect x="358" y="141" width="166" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="441" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">清洗</text>
+<text x="441" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">去标签 + 认语言 + 打分</text>
+<g filter="url(#soft)"><rect x="548" y="141" width="74" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="585" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">去重</text>
+<text x="585" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">算指纹</text>
+<g filter="url(#soft)"><rect x="646" y="141" width="80" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="686" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">配比</text>
+<text x="686" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">多源混合</text>
+<g filter="url(#soft)"><rect x="410.5" y="252" width="99" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">训练数据</text>
+<text x="460" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">砍掉 90% 后</text>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

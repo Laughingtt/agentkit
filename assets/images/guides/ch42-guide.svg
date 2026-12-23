@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" width="960" height="402" role="img" aria-labelledby="t d">
+  <title id="t">Agent 后训练与微调选读（选读 / 进阶）</title>
+  <desc id="d">Agent 后训练与微调选读（选读 / 进阶）：先问该不该微调，再看怎么训练，最后防它作弊。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="402" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch42 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Agent 后训练与微调选读（选读 / 进阶）</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">先问该不该微调，再看怎么训练，最后防它作弊。</text>
+<path d="M 237 192.5 C 247 192.5, 251 192.5, 261 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 448 192.5 C 458 192.5, 462 192.5, 472 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 659 192.5 C 669 192.5, 673 192.5, 683 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 776.5 223 C 776.5 248, 460 248, 460 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="50" y="162" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="143.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">42.1 先问该不该微调</text>
+<text x="143.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">手册 / 资料柜 / 培训</text>
+<g filter="url(#soft)"><rect x="261" y="162" width="187" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="354.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">42.2 轨迹数据与练法</text>
+<text x="354.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">SFT / 偏好 / RLVR</text>
+<g filter="url(#soft)"><rect x="472" y="162" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="565.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">42.3 环境与奖励设计</text>
+<text x="565.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">小心奖励黑客</text>
+<g filter="url(#soft)"><rect x="683" y="162" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="776.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">42.4 评测驱动的闭环</text>
+<text x="776.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">改一层 验一层</text>
+<g filter="url(#soft)"><rect x="358.5" y="273" width="203" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">42.5 小模型与本地模型</text>
+<text x="460" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">算总账再决定</text>
+  <line x1="28" y1="360" x2="932" y2="360" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="381" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="381" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch42 本章导览</text>
+</svg>

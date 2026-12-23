@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 704" width="960" height="704" role="img" aria-labelledby="t d">
+  <title id="t">注意力：三步看懂每个词怎么回头找线索</title>
+  <desc id="d">以「他」为例：用 Q 和每个词的 K 打分，softmax 变成百分比，再按比例混合每个词的 V。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="704" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch3 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">注意力：三步看懂每个词怎么“回头找线索”</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">以「小明借了小王的书，他说下周还」里的「他」为例——先不用背公式，走一遍例子就懂了</text>
+<rect x="28" y="160" width="904" height="54" rx="14" fill="#FFF7EC" stroke="#E8A33D" stroke-width="1.4"/>
+<text x="480" y="195" text-anchor="middle" font-size="20" font-weight="700" fill="#17324D">小明借了小王的书，<tspan font-size="23" font-weight="800" fill="#D9772B">他</tspan>说下周还。</text>
+<rect x="676" y="174" width="240" height="26" rx="13" fill="#FFFFFF" stroke="#E8A33D" stroke-width="1"/>
+<text x="796" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B7631F">「他」在问：我指的是谁？</text>
+<rect x="28" y="232" width="288" height="330" rx="12" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4" filter="url(#soft)"/>
+<circle cx="58" cy="262" r="14" fill="#4E86BD"/>
+<text x="58" y="267" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">1</text>
+<text x="82" y="268" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">打分：Q 和每个 K 对一对</text>
+<text x="44" y="296" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">Q（「他」的问题）=(1,0)；K 越像 Q，分越</text>
+<text x="44" y="314" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">高</text>
+<rect x="336" y="232" width="288" height="330" rx="12" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4" filter="url(#soft)"/>
+<circle cx="366" cy="262" r="14" fill="#B7631F"/>
+<text x="366" y="267" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">2</text>
+<text x="390" y="268" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">变成百分比：softmax</text>
+<text x="352" y="296" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">把分数转成加起来正好等于 100% 的比例</text>
+<rect x="644" y="232" width="288" height="330" rx="12" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4" filter="url(#soft)"/>
+<circle cx="674" cy="262" r="14" fill="#2E7D5B"/>
+<text x="674" y="267" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">3</text>
+<text x="698" y="268" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">按比例取内容：乘 V</text>
+<text x="660" y="296" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">每个词都有自己的内容 V，按比例混合</text>
+<rect x="44" y="350" width="62" height="28" rx="9" fill="#F6F7F9" stroke="#E1D9CA" stroke-width="1.2"/>
+<text x="75" y="369" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">他</text>
+<rect x="120" y="357" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="120" y="357" width="130" height="14" rx="7" fill="#D9772B" stroke="#D9772B" stroke-width="1.4"/>
+<text x="266" y="370" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">1.0</text>
+<rect x="44" y="396" width="62" height="28" rx="9" fill="#F6F7F9" stroke="#E1D9CA" stroke-width="1.2"/>
+<text x="75" y="415" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">借</text>
+<rect x="120" y="403" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="120" y="403" width="8" height="14" rx="7" fill="#9AA8BD" stroke="#9AA8BD" stroke-width="1.4"/>
+<text x="266" y="416" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">0.0</text>
+<rect x="44" y="442" width="62" height="28" rx="9" fill="#F6F7F9" stroke="#E1D9CA" stroke-width="1.2"/>
+<text x="75" y="461" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">小王</text>
+<rect x="120" y="449" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="120" y="449" width="65" height="14" rx="7" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.4"/>
+<text x="266" y="462" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">0.5</text>
+<rect x="44" y="488" width="62" height="28" rx="9" fill="#F6F7F9" stroke="#E1D9CA" stroke-width="1.2"/>
+<text x="75" y="507" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">书</text>
+<rect x="120" y="495" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="120" y="495" width="26" height="14" rx="7" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.4"/>
+<text x="266" y="508" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">0.2</text>
+<text x="44" y="536" text-anchor="start" font-size="12.5" font-weight="700" fill="#4E86BD">分数越高 = 和「他」的问题越对得上</text>
+<rect x="352" y="350" width="62" height="28" rx="9" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="383" y="369" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">他</text>
+<rect x="428" y="357" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="428" y="357" width="53" height="14" rx="7" fill="#D9772B" stroke="#D9772B" stroke-width="1.4"/>
+<text x="574" y="370" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">41%</text>
+<rect x="352" y="396" width="62" height="28" rx="9" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="383" y="415" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">借</text>
+<rect x="428" y="403" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="428" y="403" width="20" height="14" rx="7" fill="#9AA8BD" stroke="#9AA8BD" stroke-width="1.4"/>
+<text x="574" y="416" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">15%</text>
+<rect x="352" y="442" width="62" height="28" rx="9" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="383" y="461" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">小王</text>
+<rect x="428" y="449" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="428" y="449" width="33" height="14" rx="7" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.4"/>
+<text x="574" y="462" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">25%</text>
+<rect x="352" y="488" width="62" height="28" rx="9" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="383" y="507" text-anchor="middle" font-size="14" font-weight="800" fill="#17324D">书</text>
+<rect x="428" y="495" width="130" height="14" rx="7" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.4"/>
+<rect x="428" y="495" width="25" height="14" rx="7" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.4"/>
+<text x="574" y="508" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">19%</text>
+<text x="352" y="536" text-anchor="start" font-size="12.5" font-weight="700" fill="#B7631F">四份加起来正好等于 100%</text>
+<text x="660" y="340" text-anchor="start" font-size="14" font-weight="800" fill="#17324D">新「他」（混合后的表示）=</text>
+<rect x="660" y="360" width="48" height="24" rx="8" fill="#D9772B" stroke="#D9772B" stroke-width="1.4"/>
+<text x="684" y="377" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">41%</text>
+<text x="716" y="377" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">× V(他)</text>
+<rect x="834" y="366" width="29" height="12" rx="6" fill="#D9772B" stroke="#D9772B" stroke-width="1.4"/>
+<rect x="660" y="394" width="48" height="24" rx="8" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.4"/>
+<text x="684" y="411" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">25%</text>
+<text x="716" y="411" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">× V(小王)</text>
+<rect x="834" y="400" width="18" height="12" rx="6" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.4"/>
+<rect x="660" y="428" width="48" height="24" rx="8" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.4"/>
+<text x="684" y="445" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">19%</text>
+<text x="716" y="445" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">× V(书)</text>
+<rect x="834" y="434" width="13" height="12" rx="6" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.4"/>
+<rect x="660" y="462" width="48" height="24" rx="8" fill="#9AA8BD" stroke="#9AA8BD" stroke-width="1.4"/>
+<text x="684" y="479" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">15%</text>
+<text x="716" y="479" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">× V(借)</text>
+<rect x="834" y="468" width="11" height="12" rx="6" fill="#9AA8BD" stroke="#9AA8BD" stroke-width="1.4"/>
+<rect x="660" y="504" width="256" height="42" rx="10" fill="#F3EEFB" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="788" y="522" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">不是只挑一个词，而是把大家的内容</text>
+<text x="788" y="539" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B3F8C">按比例混进来 → 得到语境里的「他」</text>
+<rect x="28" y="580" width="904" height="58" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.4"/>
+<text x="48" y="616" text-anchor="start" font-size="16.5" font-weight="800" fill="#FFFFFF">Attention(Q, K, V) = softmax( Q·Kᵀ / √d_k ) · V</text>
+<text x="912" y="605" text-anchor="end" font-size="12.5" font-weight="600" fill="#C9D6E3">① Q·Kᵀ = 打分</text>
+<text x="912" y="624" text-anchor="end" font-size="12.5" font-weight="600" fill="#C9D6E3">② softmax = 变百分比　③ × V = 混合内容</text>
+  <line x1="28" y1="662" x2="932" y2="662" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="683" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="683" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch3 图解</text>
+</svg>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" width="960" height="790" role="img" aria-labelledby="t d">
+  <title id="t">Coding Agent 设计与主流产品对照 本章导览</title>
+  <desc id="d">Ch40 Coding Agent 设计与主流产品对照 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="790" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch40 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Coding Agent 设计与主流产品对照</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">会聊天不等于会改代码，Coding Agent 的本事藏在循环、工具和边界里。</text>
+<g filter="url(#soft)"><rect x="28" y="162" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="174" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="188" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">1</text>
+<text x="86" y="193" font-size="15.5" font-weight="700" fill="#17324D">40.1 一个 coding agent 的完整循环</text>
+<text x="86" y="212" font-size="13" font-weight="500" fill="#5F7286">读 → 改 → 跑 → 验 → 记录</text>
+<g filter="url(#soft)"><rect x="492" y="162" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="174" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="188" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">2</text>
+<text x="550" y="193" font-size="15.5" font-weight="700" fill="#17324D">40.2 文件编辑格式与 diff 审核</text>
+<g filter="url(#soft)"><rect x="28" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="270" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="284" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">3</text>
+<text x="86" y="289" font-size="15.5" font-weight="700" fill="#17324D">40.3 仓库检索</text>
+<text x="86" y="308" font-size="13" font-weight="500" fill="#5F7286">grep / find / 符号 / 文件地图</text>
+<g filter="url(#soft)"><rect x="492" y="258" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="270" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="284" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">4</text>
+<text x="550" y="289" font-size="15.5" font-weight="700" fill="#17324D">40.4 git、worktree、检查点与回滚</text>
+<g filter="url(#soft)"><rect x="28" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="366" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="380" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">5</text>
+<text x="86" y="385" font-size="15.5" font-weight="700" fill="#17324D">40.5 技能、指令与渐进披露</text>
+<g filter="url(#soft)"><rect x="492" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="366" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="380" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">6</text>
+<text x="550" y="385" font-size="15.5" font-weight="700" fill="#17324D">40.6 plan mode、审批、权限 UX 与人类中断</text>
+<g filter="url(#soft)"><rect x="28" y="450" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="462" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="476" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">7</text>
+<text x="86" y="481" font-size="15.5" font-weight="700" fill="#17324D">40.7 无头模式、RPC、SDK 与嵌入式调用</text>
+<g filter="url(#soft)"><rect x="492" y="450" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="462" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="476" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">8</text>
+<text x="550" y="481" font-size="15.5" font-weight="700" fill="#17324D">40.8 产品设计对照表</text>
+<text x="550" y="500" font-size="13" font-weight="500" fill="#5F7286">各产品选择了什么、放弃了什么</text>
+<g filter="url(#soft)"><rect x="28" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="558" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="572" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">9</text>
+<text x="86" y="577" font-size="15.5" font-weight="700" fill="#17324D">40.9 框架 / SDK 生态选型地图</text>
+<g filter="url(#soft)"><rect x="492" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="558" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="572" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">10</text>
+<text x="550" y="577" font-size="15.5" font-weight="700" fill="#17324D">40.10 小结与练习</text>
+<g filter="url(#soft)"><rect x="28" y="642" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="654" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="668" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="673" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">11</text>
+<text x="86" y="673" font-size="15.5" font-weight="700" fill="#17324D">本章练习</text>
+  <line x1="28" y1="748" x2="932" y2="748" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="769" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="769" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch40 本章导览</text>
+</svg>

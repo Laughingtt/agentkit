@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 628" width="960" height="628" role="img" aria-labelledby="t d">
+  <title id="t">LoRA：冻结主权重，只训练两条小旁路</title>
+  <desc id="d">把大矩阵 ΔW 拆成两个很窄的矩阵 B × A；参数量从 16M 降到约 65K（0.4%），推理时还能合回去</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="628" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">LoRA：冻结主权重，只训练两条小旁路</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">把大矩阵 ΔW 拆成两个很窄的矩阵 B × A；参数量从 16M 降到约 65K（0.4%），推理时还能合回去</text>
+<rect x="28" y="164" width="904" height="250" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<text x="48" y="196" text-anchor="start" font-size="16.5" font-weight="800" fill="#17324D">输入 x 同时走两条路</text>
+<rect x="48" y="268" width="110" height="48" rx="12" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="103" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">输入 x</text>
+<path d="M 158 284 C 210 284, 210 242, 270 242" fill="none" stroke="#4E86BD" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="272" y="210" width="300" height="62" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.8"/>
+<text x="422" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#4E86BD">原始权重 W（4096 × 4096）</text>
+<text x="422" y="258" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5F7286">冻结 ❄ 不训练 · 约 16M 参数</text>
+<path d="M 158 302 C 210 302, 210 342, 270 342" fill="none" stroke="#D9772B" stroke-width="2.5" marker-end="url(#arr-o)"/>
+<rect x="272" y="310" width="128" height="62" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.8"/>
+<text x="336" y="336" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B7631F">A（8 × 4096）</text>
+<text x="336" y="357" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5F7286">训练 ✎</text>
+<line x1="404" y1="341" x2="446" y2="341" stroke="#D9772B" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-o)"/>
+<rect x="448" y="310" width="128" height="62" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.8"/>
+<text x="512" y="336" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B7631F">B（4096 × 8）</text>
+<text x="512" y="357" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5F7286">训练 ✎</text>
+<path d="M 572 242 H 660 V 284" fill="none" stroke="#4E86BD" stroke-width="2.5"/>
+<path d="M 576 341 H 660 V 310" fill="none" stroke="#D9772B" stroke-width="2.5"/>
+<circle cx="660" cy="297" r="22" fill="#FFFFFF" stroke="#17324D" stroke-width="2"/>
+<text x="660" y="304" text-anchor="middle" font-size="24" font-weight="800" fill="#17324D">+</text>
+<line x1="682" y1="297" x2="740" y2="297" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="744" y="272" width="160" height="50" rx="12" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="824" y="296" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2E7D5B">输出 = Wx + BAx</text>
+<text x="824" y="314" text-anchor="middle" font-size="11.5" font-weight="500" fill="#5F7286">推理时可合并回 W</text>
+<text x="48" y="396" text-anchor="start" font-size="13" font-weight="600" fill="#5F7286">B 初始化为 0 → 训练刚开始 BA = 0，模型行为与原模型完全一样；再慢慢学出改动</text>
+<rect x="28" y="434" width="440" height="128" rx="14" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="48" y="464" text-anchor="start" font-size="15.5" font-weight="800" fill="#17324D">算一笔账：参数少了多少</text>
+<text x="48" y="492" text-anchor="start" font-size="13.5" font-weight="600" fill="#5F7286">原始 W：4096 × 4096 = 16,777,216（约 16M）</text>
+<text x="48" y="518" text-anchor="start" font-size="13.5" font-weight="700" fill="#4E86BD">LoRA 新增：4096×8 + 8×4096 = 65,536（约 65K）</text>
+<text x="48" y="544" text-anchor="start" font-size="13" font-weight="600" fill="#5F7286">占比约 0.4% —— 只动了一小碟“酱料”</text>
+<rect x="492" y="434" width="440" height="128" rx="14" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.5"/>
+<text x="512" y="464" text-anchor="start" font-size="15.5" font-weight="800" fill="#6B5B95">QLoRA：再把主权重压到 4-bit</text>
+<text x="512" y="492" text-anchor="start" font-size="13.5" font-weight="600" fill="#5F7286">fp16 每个参数 2 字节 → 4-bit 只占半个字节</text>
+<text x="512" y="518" text-anchor="start" font-size="13.5" font-weight="600" fill="#5F7286">显存降到约 1/4，再在量化后的 base 上做 LoRA</text>
+<text x="512" y="544" text-anchor="start" font-size="13" font-weight="700" fill="#6B5B95">例子：单张 48GB 卡微调 65B 模型</text>
+  <line x1="28" y1="586" x2="932" y2="586" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="607" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="607" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

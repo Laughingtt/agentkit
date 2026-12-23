@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 577" width="960" height="577" role="img" aria-labelledby="t d">
+  <title id="t">真实案例与全书小结 本章导览</title>
+  <desc id="d">Ch34 真实案例与全书小结 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="577" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#6B5B95"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch34 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">真实案例与全书小结</text>
+<g filter="url(#soft)"><rect x="28" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="153" width="6" height="39" rx="3" fill="#6B5B95"/>
+<circle cx="62" cy="167" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="62" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">1</text>
+<text x="86" y="172" font-size="15.5" font-weight="700" fill="#17324D">34.1 案例一</text>
+<text x="86" y="191" font-size="13" font-weight="500" fill="#5F7286">Klarna 的 AI 客服，和它真正的教训</text>
+<g filter="url(#soft)"><rect x="492" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="153" width="6" height="39" rx="3" fill="#6B5B95"/>
+<circle cx="526" cy="167" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="526" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">2</text>
+<text x="550" y="172" font-size="15.5" font-weight="700" fill="#17324D">34.2 案例二</text>
+<text x="550" y="191" font-size="13" font-weight="500" fill="#5F7286">一个编码 Agent 的观测实践</text>
+<g filter="url(#soft)"><rect x="28" y="237" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="249" width="6" height="39" rx="3" fill="#6B5B95"/>
+<circle cx="62" cy="263" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="62" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">3</text>
+<text x="86" y="268" font-size="15.5" font-weight="700" fill="#17324D">34.3 案例三</text>
+<text x="86" y="287" font-size="13" font-weight="500" fill="#5F7286">一家中型企业的知识库问答</text>
+<g filter="url(#soft)"><rect x="492" y="237" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="249" width="6" height="21" rx="3" fill="#6B5B95"/>
+<circle cx="526" cy="263" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="526" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">4</text>
+<text x="550" y="268" font-size="15.5" font-weight="700" fill="#17324D">34.4 三个案例的共性</text>
+<g filter="url(#soft)"><rect x="28" y="333" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="345" width="6" height="39" rx="3" fill="#6B5B95"/>
+<circle cx="62" cy="359" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="62" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">5</text>
+<text x="86" y="364" font-size="15.5" font-weight="700" fill="#17324D">34.5 全书</text>
+<text x="86" y="383" font-size="13" font-weight="500" fill="#5F7286">七个 Part 各回答了哪个问题</text>
+<g filter="url(#soft)"><rect x="492" y="333" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="345" width="6" height="21" rx="3" fill="#6B5B95"/>
+<circle cx="526" cy="359" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="526" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">6</text>
+<text x="550" y="364" font-size="15.5" font-weight="700" fill="#17324D">34.6 上线一份 Agent 的 30 天清单</text>
+<g filter="url(#soft)"><rect x="28" y="429" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="441" width="6" height="21" rx="3" fill="#6B5B95"/>
+<circle cx="62" cy="455" r="13" fill="#F2EEF8" stroke="#CFC3E5" stroke-width="1.2"/>
+<text x="62" y="460" text-anchor="middle" font-size="13" font-weight="800" fill="#6B5B95">7</text>
+<text x="86" y="460" font-size="15.5" font-weight="700" fill="#17324D">34.7 未来 12–24 个月</text>
+  <line x1="28" y1="535" x2="932" y2="535" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="556" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="556" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch34 本章导览</text>
+</svg>

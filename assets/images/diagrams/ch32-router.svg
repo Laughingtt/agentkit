@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 682" width="960" height="682" role="img" aria-labelledby="t d">
+  <title id="t">三种路由策略：规则、元模型、混合</title>
+  <desc id="d">三种路由策略：规则、元模型、混合（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="682" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch32 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">三种路由策略：规则、元模型、混合</text>
+<path d="M 460 185 C 460 210, 245.5 210, 245.5 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 245.5 296 C 245.5 321, 225 321, 225 346" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 225 408 C 225 433, 460 433, 460 458" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 185 C 460 210, 414.5 210, 414.5 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 414.5 296 C 414.5 321, 461.5 321, 461.5 346" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 185 C 460 210, 629 210, 629 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 629 296 C 629 321, 696.5 321, 696.5 346" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 502 C 460 527, 460 527, 460 552" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 414.5 296 C 414.5 424, 460 424, 460 552" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 629 296 C 629 424, 460 424, 460 552" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="397" y="141" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">一个请求进来</text>
+<g filter="url(#soft)"><rect x="179.5" y="235" width="132" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="245.5" y="260.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">规则路由</text>
+<text x="245.5" y="277.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">几十行关键词代码</text>
+<g filter="url(#soft)"><rect x="118" y="346" width="214" height="62" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="225" y="371.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">零调用 · 零延迟 · 完全可</text>
+<text x="225" y="392.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">解释</text>
+<g filter="url(#soft)"><rect x="397" y="458" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="485" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">但关键词会漏</text>
+<g filter="url(#soft)"><rect x="335.5" y="235" width="158" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="414.5" y="260.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">元模型路由</text>
+<text x="414.5" y="277.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">再调一次小模型估难度</text>
+<g filter="url(#soft)"><rect x="356" y="346" width="211" height="62" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="461.5" y="371.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">能读语义 · 但要先花一次</text>
+<text x="461.5" y="392.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">钱</text>
+<g filter="url(#soft)"><rect x="517.5" y="235" width="223" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="629" y="260.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">混合路由</text>
+<text x="629" y="277.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">小模型先跑，便宜检查器判够不够</text>
+<g filter="url(#soft)"><rect x="591" y="346" width="211" height="62" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="696.5" y="371.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">跑得好就交付 · 不够再升</text>
+<text x="696.5" y="392.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">级重跑</text>
+<g filter="url(#soft)"><rect x="356" y="552" width="208" height="62" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="577.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">评测集攒够再判断要不要</text>
+<text x="460" y="598.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">换</text>
+<g opacity="0.97"><rect x="421.5" y="516.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="528.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">起步用这个</text></g>
+<g opacity="0.97"><rect x="386.3" y="413.0" width="102" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="437.3" y="425.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">攒够了再换上来</text></g>
+<g opacity="0.97"><rect x="506.0" y="413.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="544.5" y="425.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">终态常是它</text></g>
+  <line x1="28" y1="640" x2="932" y2="640" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="661" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="661" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch32 图解</text>
+</svg>

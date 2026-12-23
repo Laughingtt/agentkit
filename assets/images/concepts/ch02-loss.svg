@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 624" width="960" height="624" role="img" aria-labelledby="t d">
+  <title id="t">损失函数：模型答得有多错，用一把尺子量出来</title>
+  <desc id="d">连续值用均方误差（MSE），离散分类用交叉熵（Cross-Entropy）——任务不同，指挥棒也不同</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="624" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch2 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">损失函数：模型答得有多错，用一把尺子量出来</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">连续值用均方误差（MSE），离散分类用交叉熵（Cross-Entropy）——任务不同，指挥棒也不同</text>
+<rect x="28" y="164" width="440" height="330" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="44" y="180" width="86" height="28" rx="14" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.5"/>
+<text x="87" y="199" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">MSE</text>
+<text x="142" y="200" text-anchor="start" font-size="14" font-weight="700" fill="#17324D">均方误差 · 回归任务</text>
+<text x="48" y="236" text-anchor="start" font-size="14" font-weight="600" fill="#5F7286">L = 平均[(预测 − 真实)²]</text>
+<line x1="60" y1="434" x2="430" y2="434" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="60" y1="284" x2="60" y2="434" stroke="#C9D1DC" stroke-width="1.5"/>
+<text x="64" y="278" text-anchor="start" font-size="11.5" font-weight="600" fill="#8A97A8">房价</text>
+<text x="426" y="452" text-anchor="end" font-size="11.5" font-weight="600" fill="#8A97A8">面积 →</text>
+<line x1="80" y1="404" x2="410" y2="306" stroke="#4E86BD" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="150" y1="364" x2="150" y2="383.2121212121212" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="150" cy="364" r="5" fill="#4E86BD"/>
+<line x1="210" y1="398" x2="210" y2="365.3939393939394" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="210" cy="398" r="5" fill="#4E86BD"/>
+<line x1="270" y1="352" x2="270" y2="347.57575757575756" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="270" cy="352" r="5" fill="#4E86BD"/>
+<line x1="320" y1="394" x2="320" y2="332.72727272727275" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="320" cy="394" r="5" fill="#D9772B"/>
+<line x1="370" y1="368" x2="370" y2="317.8787878787879" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="370" cy="368" r="5" fill="#4E86BD"/>
+<line x1="410" y1="410" x2="410" y2="306" stroke="#D9772B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="410" cy="410" r="5" fill="#4E86BD"/>
+<text x="48" y="470" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">误差平方后，大错被放大得更狠 → 模型倾向平滑预测</text>
+<rect x="492" y="164" width="440" height="330" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="508" y="180" width="86" height="28" rx="14" fill="#6B5B95" stroke="#6B5B95" stroke-width="1.5"/>
+<text x="551" y="199" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">交叉熵</text>
+<text x="606" y="200" text-anchor="start" font-size="14" font-weight="700" fill="#17324D">离散分类 · 看正确答案的概率</text>
+<text x="512" y="236" text-anchor="start" font-size="14" font-weight="600" fill="#5F7286">L = −log(模型给正确答案的概率 p)</text>
+<text x="514" y="275" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">猫（正确）</text>
+<rect x="624" y="261" width="210" height="18" rx="9" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.5"/>
+<rect x="624" y="261" width="208" height="18" rx="9" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="846" y="275" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">99.0%</text>
+<text x="514" y="311" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">狗</text>
+<rect x="624" y="297" width="210" height="18" rx="9" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.5"/>
+<rect x="624" y="297" width="12" height="18" rx="9" fill="#C9D1DC" stroke="#C9D1DC" stroke-width="1.5"/>
+<text x="846" y="311" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">0.8%</text>
+<text x="514" y="347" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">鸟</text>
+<rect x="624" y="333" width="210" height="18" rx="9" fill="#EEF1F5" stroke="#EEF1F5" stroke-width="1.5"/>
+<rect x="624" y="333" width="12" height="18" rx="9" fill="#C9D1DC" stroke="#C9D1DC" stroke-width="1.5"/>
+<text x="846" y="347" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">0.2%</text>
+<line x1="538" y1="470" x2="694" y2="470" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="538" y1="392" x2="538" y2="470" stroke="#C9D1DC" stroke-width="1.5"/>
+<polyline points="546.8,405.8 552.1,412.1 557.4,417.4 562.8,422.0 568.1,426.0 573.4,429.7 578.7,432.9 584.1,435.9 589.4,438.6 594.7,441.2 600.0,443.5 605.4,445.7 610.7,447.8 616.0,449.7 621.3,451.6 626.6,453.3 632.0,455.0 637.3,456.6 642.6,458.1 647.9,459.5 653.3,460.9 658.6,462.3 663.9,463.5 669.2,464.8 674.6,466.0 679.9,467.1 685.2,468.2 690.5,469.3" fill="none" stroke="#6B5B95" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="542" y="384" text-anchor="start" font-size="11.5" font-weight="600" fill="#8A97A8">−log p：p 越小，惩罚涨得越快</text>
+<text x="694" y="486" text-anchor="end" font-size="11.5" font-weight="600" fill="#8A97A8">p（正确答案）→</text>
+<text x="718" y="402" text-anchor="start" font-size="13" font-weight="700" fill="#2E7D5B">p = 0.99 → 损失 ≈ 0.01</text>
+<text x="718" y="428" text-anchor="start" font-size="13" font-weight="700" fill="#B7631F">p = 0.10 → 损失 ≈ 2.3</text>
+<text x="718" y="454" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">逼模型给正确答案更高的概率</text>
+<rect x="28" y="514" width="904" height="44" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.5"/>
+<text x="480" y="542" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">怎么选：预测连续的数（房价、温度）用 MSE；从几个类别里选一个（分词、猫狗鸟）用交叉熵</text>
+  <line x1="28" y1="582" x2="932" y2="582" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="603" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="603" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch2 图解</text>
+</svg>

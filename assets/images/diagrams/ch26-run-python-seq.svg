@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 757" width="960" height="757" role="img" aria-labelledby="t d">
+  <title id="t">run_python 一次完整调用的时序</title>
+  <desc id="d">run_python 一次完整调用的时序（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="757" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch26 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">run_python 一次完整调用的时序</text>
+<line x1="96" y1="179" x2="96" y2="695" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="288" y1="179" x2="288" y2="695" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="480" y1="179" x2="480" y2="695" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="672" y1="179" x2="672" y2="695" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="864" y1="179" x2="864" y2="695" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="96" y1="253" x2="284" y2="253" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="192" y="221" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">run_python(code,</text>
+<text x="192" y="239" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">files)</text>
+<line x1="288" y1="297" x2="476" y2="297" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="384" y="283" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">这个动作准不准</text>
+<line x1="480" y1="341" x2="292" y2="341" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="384" y="327" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">放行（已在规则里）</text>
+<line x1="288" y1="385" x2="668" y2="385" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="371" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">建沙箱（关网络 / 限时 / 限额）</text>
+<path d="M 672 417 H 706 V 437 H 675" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="718" y="421" font-size="13.5" font-weight="500" fill="#5F7286">写入 files</text>
+<path d="M 672 457 H 706 V 477 H 675" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="718" y="461" font-size="13.5" font-weight="500" fill="#5F7286">跑 code</text>
+<line x1="672" y1="509" x2="292" y2="509" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="495" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">stdout / stderr / artifacts</text>
+<path d="M 288 541 H 322 V 561 H 291" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="334" y="545" font-size="13.5" font-weight="500" fill="#5F7286">截断到上限</text>
+<line x1="288" y1="593" x2="668" y2="593" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="579" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">拆沙箱（释放计费）</text>
+<line x1="288" y1="637" x2="100" y2="637" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="192" y="623" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">固定形状的 JSON</text>
+<rect x="594" y="655" width="348" height="36" rx="9" fill="#FFF7DC" stroke="#E6CE8B" stroke-width="1.3"/>
+<text x="768" y="673" text-anchor="middle" font-size="13" font-weight="500" fill="#6B5A2E">网络这条路是断的</text>
+<g filter="url(#soft)"><rect x="50" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="96" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">模型</text>
+<g filter="url(#soft)"><rect x="242" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="288" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">外壳</text>
+<g filter="url(#soft)"><rect x="434" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="480" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">权限闸门</text>
+<g filter="url(#soft)"><rect x="626" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="672" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">沙箱</text>
+<g filter="url(#soft)"><rect x="818" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="864" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">外部世界</text>
+  <line x1="28" y1="715" x2="932" y2="715" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="736" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="736" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch26 图解</text>
+</svg>

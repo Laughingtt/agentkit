@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 659" width="960" height="659" role="img" aria-labelledby="t d">
+  <title id="t">RLHF 两阶段：先训打分器，再训策略模型</title>
+  <desc id="d">RLHF 两阶段：先训打分器，再训策略模型（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="659" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch5 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">RLHF 两阶段：先训打分器，再训策略模型</text>
+<line x1="96" y1="179" x2="96" y2="597" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="352" y1="179" x2="352" y2="597" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="608" y1="179" x2="608" y2="597" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="864" y1="179" x2="864" y2="597" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<rect x="18" y="209" width="668" height="36" rx="9" fill="#FFF7DC" stroke="#E6CE8B" stroke-width="1.3"/>
+<text x="352" y="227" text-anchor="middle" font-size="13" font-weight="500" fill="#6B5A2E">阶段一：训练打分器</text>
+<line x1="352" y1="271" x2="100" y2="271" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="224" y="257" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">生成同一问题的多个回答</text>
+<path d="M 96 303 H 130 V 323 H 99" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="142" y="307" font-size="13.5" font-weight="500" fill="#5F7286">两两比较，标注哪个更好</text>
+<line x1="96" y1="355" x2="604" y2="355" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="352" y="341" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">偏好对（A, B, A 更好）</text>
+<path d="M 608 387 H 642 V 407 H 611" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="654" y="391" font-size="13.5" font-weight="500" fill="#5F7286">监督学习，学打分</text>
+<rect x="530" y="413" width="412" height="36" rx="9" fill="#FFF7DC" stroke="#E6CE8B" stroke-width="1.3"/>
+<text x="736" y="431" text-anchor="middle" font-size="13" font-weight="500" fill="#6B5A2E">阶段二：用 PPO 训策略</text>
+<line x1="864" y1="475" x2="612" y2="475" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="736" y="461" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">把自己新生成的回答拿去评分</text>
+<line x1="608" y1="519" x2="860" y2="519" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="736" y="505" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">返回一个分数</text>
+<path d="M 864 551 H 898 V 571 H 867" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="850" y="555" text-anchor="end" font-size="13.5" font-weight="500" fill="#5F7286">按分数高低调参数（KL 约束拉回 SFT</text>
+<text x="850" y="573" text-anchor="end" font-size="13.5" font-weight="500" fill="#5F7286">）</text>
+<g filter="url(#soft)"><rect x="50" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="96" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">标注员</text>
+<g filter="url(#soft)"><rect x="306" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="352" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">SFT 模型</text>
+<g filter="url(#soft)"><rect x="545" y="141" width="126" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="608" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">Reward Model</text>
+<g filter="url(#soft)"><rect x="792.5" y="141" width="143" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="864" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">策略模型（要训）</text>
+  <line x1="28" y1="617" x2="932" y2="617" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="638" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="638" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch5 图解</text>
+</svg>

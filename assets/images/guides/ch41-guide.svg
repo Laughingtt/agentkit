@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" width="960" height="402" role="img" aria-labelledby="t d">
+  <title id="t">浏览器与 Computer-use Agent</title>
+  <desc id="d">浏览器与 Computer-use Agent：让 Agent 像人一样看屏幕、点按钮，还得随时能被叫停。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="402" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch41 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">浏览器与 Computer-use Agent</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">让 Agent 像人一样看屏幕、点按钮，还得随时能被叫停。</text>
+<path d="M 286 192.5 C 296 192.5, 300 192.5, 310 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 464 192.5 C 474 192.5, 478 192.5, 488 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 626 192.5 C 636 192.5, 640 192.5, 650 192.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 735.5 223 C 735.5 248, 565.5 248, 565.5 273" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 474.5 303.5 C 464.5 303.5, 460.5 303.5, 450.5 303.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="99" y="162" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="192.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.1 为什么操作界面</text>
+<text x="192.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">没有接口时才用它</text>
+<g filter="url(#soft)"><rect x="310" y="162" width="154" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="387" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.2 观测与动作</text>
+<text x="387" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">眼睛怎么看 手怎么动</text>
+<g filter="url(#soft)"><rect x="488" y="162" width="138" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="557" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.3 循环控制</text>
+<text x="557" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">看 → 想 → 点 → 验</text>
+<g filter="url(#soft)"><rect x="650" y="162" width="171" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="735.5" y="187.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.4 安全与可撤销</text>
+<text x="735.5" y="204.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">登录态 / 支付 / 注入</text>
+<g filter="url(#soft)"><rect x="474.5" y="273" width="182" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="565.5" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.5 离线模拟 demo</text>
+<text x="565.5" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">状态机 + 安全闸门</text>
+<g filter="url(#soft)"><rect x="263.5" y="273" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="357" y="298.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">41.6 失败模式与评测</text>
+<text x="357" y="315.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">怎么算成功 怎么防翻车</text>
+  <line x1="28" y1="360" x2="932" y2="360" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="381" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="381" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch41 本章导览</text>
+</svg>

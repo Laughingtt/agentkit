@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 666" width="960" height="666" role="img" aria-labelledby="t d">
+  <title id="t">AI ⊃ ML ⊃ DL：三个概念是层层包含的关系</title>
+  <desc id="d">AI 是目标，机器学习（ML）是实现方法，深度学习（DL）是机器学习里用多层神经网络的那一类；LLM 就处在深度学习里面</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="666" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch1 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">AI ⊃ ML ⊃ DL：三个概念是层层包含的关系</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">AI 是目标，机器学习（ML）是实现方法，深度学习（DL）是机器学习里用多层神经网络的那一类；LLM 就处在深度学习里面</text>
+<rect x="28" y="162" width="480" height="372" rx="36" fill="#FFF7EC" stroke="#E8A33D" stroke-width="2"/>
+<text x="56" y="200" text-anchor="start" font-size="20" font-weight="800" fill="#B7631F">AI 人工智能</text>
+<text x="56" y="222" text-anchor="start" font-size="13.5" font-weight="500" fill="#5F7286">目标：让机器完成需要智能的任务</text>
+<rect x="318" y="180" width="172" height="32" rx="16" fill="#FFFFFF" stroke="#EEC3A0" stroke-width="1.2"/>
+<text x="404" y="201" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B7631F">规则路线 · 专家系统</text>
+<rect x="64" y="238" width="408" height="274" rx="30" fill="#EAF2FA" stroke="#7DA4C8" stroke-width="2"/>
+<text x="92" y="270" text-anchor="start" font-size="19" font-weight="800" fill="#1F4E79">ML 机器学习</text>
+<text x="92" y="291" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">方法：人准备数据，机器从数据里学规则</text>
+<rect x="108" y="302" width="320" height="190" rx="26" fill="#E6F3EC" stroke="#2E7D5B" stroke-width="2"/>
+<text x="136" y="334" text-anchor="start" font-size="18" font-weight="800" fill="#2E7D5B">DL 深度学习</text>
+<text x="136" y="354" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">实现：多层神经网络做函数逼近</text>
+<text x="136" y="376" text-anchor="start" font-size="12.5" font-weight="700" fill="#2E7D5B">如 CNN · Transformer</text>
+<rect x="166" y="400" width="204" height="58" rx="18" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="268" y="426" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">LLM 大语言模型</text>
+<text x="268" y="446" text-anchor="middle" font-size="11.5" font-weight="500" fill="#DDF0E4">本书的主角，就在 DL 这一层</text>
+<text x="310" y="508" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F4E79">如决策树 · SVM</text>
+<rect x="532" y="162" width="400" height="114" rx="16" fill="#FFF7EC" stroke="#EEC3A0" stroke-width="1.5"/>
+<rect x="548" y="178" width="54" height="26" rx="13" fill="#B7631F" stroke="#B7631F" stroke-width="1.5"/>
+<text x="575" y="196" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">AI</text>
+<text x="614" y="197" text-anchor="start" font-size="15.5" font-weight="800" fill="#17324D">目标：让机器表现出智能</text>
+<text x="550" y="226" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">识别猫狗、理解一句话、下棋、开车…… 规则路线也属于 AI，但</text>
+<text x="550" y="246" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">不属于机器学习。</text>
+<rect x="532" y="290" width="400" height="114" rx="16" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<rect x="548" y="306" width="54" height="26" rx="13" fill="#1F4E79" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="575" y="324" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">ML</text>
+<text x="614" y="325" text-anchor="start" font-size="15.5" font-weight="800" fill="#17324D">方法：从数据里学规则</text>
+<text x="550" y="354" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">传统编程是“人写规则”；机器学习反过来——人准备数据，机器</text>
+<text x="550" y="374" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">自己学出规则。</text>
+<rect x="532" y="418" width="400" height="114" rx="16" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+<rect x="548" y="434" width="54" height="26" rx="13" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="575" y="452" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">DL</text>
+<text x="614" y="453" text-anchor="start" font-size="15.5" font-weight="800" fill="#17324D">实现：多层神经网络</text>
+<text x="550" y="482" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">用很多层小计算单元去逼近复杂规律；Transformer 和 LLM 都</text>
+<text x="550" y="502" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">是这一层的产物。</text>
+<rect x="28" y="554" width="904" height="46" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.5"/>
+<text x="480" y="583" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">记住：AI ⊃ ML ⊃ DL；LLM 不是和它们并列的概念，而是长在 DL 里的一个后代</text>
+  <line x1="28" y1="624" x2="932" y2="624" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="645" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="645" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch1 图解</text>
+</svg>

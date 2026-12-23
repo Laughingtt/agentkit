@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 347" width="960" height="347" role="img" aria-labelledby="t d">
+  <title id="t">Part 3 到 Part 4 的交接：四个缺口</title>
+  <desc id="d">Part 3 到 Part 4 的交接：四个缺口（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="347" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch16 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 3 · Agent 原理</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Part 3 到 Part 4 的交接：四个缺口</text>
+<path d="M 283 185 C 283 210, 217 210, 217 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 401 185 C 401 210, 371 210, 371 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 519 185 C 519 210, 533 210, 533 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 637 185 C 637 210, 695 210, 695 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="236" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="283" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">装不下了</text>
+<g filter="url(#soft)"><rect x="156" y="235" width="122" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="217" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">上下文 Ch20</text>
+<g filter="url(#soft)"><rect x="354" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="401" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具私有</text>
+<g filter="url(#soft)"><rect x="302" y="235" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="371" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具协议 Ch18</text>
+<g filter="url(#soft)"><rect x="472" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="519" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">交接靠猜</text>
+<g filter="url(#soft)"><rect x="464" y="235" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="533" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">协作协议 Ch19</text>
+<g filter="url(#soft)"><rect x="590" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="637" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">禁令悬空</text>
+<g filter="url(#soft)"><rect x="626" y="235" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="695" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">权限沙箱 Ch21</text>
+  <line x1="28" y1="305" x2="932" y2="305" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="326" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="326" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch16 图解</text>
+</svg>

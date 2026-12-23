@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 709" width="960" height="709" role="img" aria-labelledby="t d">
+  <title id="t">MCP 传输：stdio / Streamable HTTP 与 tools/call</title>
+  <desc id="d">MCP 传输：stdio / Streamable HTTP 与 tools/call（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="709" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch27 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">MCP 传输：stdio / Streamable HTTP 与 tools/call</text>
+<line x1="96" y1="179" x2="96" y2="647" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="864" y1="179" x2="864" y2="647" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="96" y1="235" x2="860" y2="235" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="221" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">启动子进程（stdio）或连 http://…/mcp</text>
+<line x1="96" y1="279" x2="860" y2="279" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="265" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">tools/list —— 有哪些工具</text>
+<line x1="864" y1="323" x2="100" y2="323" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="309" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">名字 + 说明 + 入参格式 + 行为标注</text>
+<path d="M 96 355 H 130 V 375 H 99" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="142" y="359" font-size="13.5" font-weight="500" fill="#5F7286">转成模型看得懂的工具清单</text>
+<rect x="18" y="381" width="156" height="54" rx="9" fill="#FFF7DC" stroke="#E6CE8B" stroke-width="1.3"/>
+<text x="96" y="399" text-anchor="middle" font-size="13" font-weight="500" fill="#6B5A2E">模型回一句&quot;调用</text>
+<text x="96" y="417" text-anchor="middle" font-size="13" font-weight="500" fill="#6B5A2E">search_notes&quot;</text>
+<path d="M 96 449 H 130 V 469 H 99" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="142" y="453" font-size="13.5" font-weight="500" fill="#5F7286">过权限判定（Part 4 Ch21）</text>
+<line x1="96" y1="501" x2="860" y2="501" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="487" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">tools/call {name, arguments}</text>
+<path d="M 864 533 H 898 V 553 H 867" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="850" y="537" text-anchor="end" font-size="13.5" font-weight="500" fill="#5F7286">执行函数，组装结果</text>
+<line x1="864" y1="585" x2="100" y2="585" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="571" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">content（给模型）+ structured_content（给代码）+ is_error</text>
+<path d="M 96 617 H 130 V 637 H 99" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="142" y="621" font-size="13.5" font-weight="500" fill="#5F7286">把 content 写回对话，继续下一轮</text>
+<g filter="url(#soft)"><rect x="50" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="96" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">宿主</text>
+<g filter="url(#soft)"><rect x="813" y="141" width="102" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="864" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">MCP 服务端</text>
+  <line x1="28" y1="667" x2="932" y2="667" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="688" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="688" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch27 图解</text>
+</svg>

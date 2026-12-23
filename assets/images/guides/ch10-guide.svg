@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-labelledby="t d">
+  <title id="t">从模型到 Agent：必备的工程组件</title>
+  <desc id="d">从模型到 Agent：必备的工程组件：LLM 只是大脑，Agent 是大脑 + 身体——本章给出身体的五块积木。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="368" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#6B5B95"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch10 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 2 · 大模型与 Agent 的演进</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">从模型到 Agent：必备的工程组件</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">LLM 只是大脑，Agent 是大脑 + 身体——本章给出身体的五块积木。</text>
+<path d="M 286 184 C 296 184, 300 184, 310 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 409 278 L 896 278 Q 904 278 904 270 L 904 192 Q 904 184 896 184 L 463 184" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 460 184 C 470 184, 474 184, 484 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 589 184 C 599 184, 603 184, 613 184" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 661 206 C 661 231, 583.5 231, 583.5 256" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 531 278 C 521 278, 517 278, 507 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 433 278 C 423 278, 419 278, 409 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="212" y="162" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="249" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">输入</text>
+<g filter="url(#soft)"><rect x="310" y="162" width="150" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="385" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Context 上下文</text>
+<g filter="url(#soft)"><rect x="285" y="256" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="347" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Memory 记忆</text>
+<g filter="url(#soft)"><rect x="484" y="162" width="105" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="536.5" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Plan 规划</text>
+<g filter="url(#soft)"><rect x="613" y="162" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="661" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Act 执行</text>
+<g filter="url(#soft)"><rect x="531" y="256" width="105" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="583.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Tool 工具</text>
+<g filter="url(#soft)"><rect x="433" y="256" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="470" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">观察</text>
+  <line x1="28" y1="326" x2="932" y2="326" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="347" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="347" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch10 本章导览</text>
+</svg>

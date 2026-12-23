@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 591" width="960" height="591" role="img" aria-labelledby="t d">
+  <title id="t">三种多 Agent 架构：谁来定下一步</title>
+  <desc id="d">三种多 Agent 架构：谁来定下一步（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="591" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch25 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">三种多 Agent 架构：谁来定下一步</text>
+<rect x="257" y="141" width="252" height="382" rx="14" fill="#EAF2FA" fill-opacity="0.55" stroke="#B7D0E8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="267" y="157" font-size="12.5" font-weight="700" fill="#4E86BD">角色式：顺序人事先写死</text>
+<rect x="370" y="141" width="130.5" height="280" rx="14" fill="#EAF2FA" fill-opacity="0.55" stroke="#B7D0E8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="380" y="157" font-size="12.5" font-weight="700" fill="#4E86BD">图式：边就是判定</text>
+<rect x="480" y="141" width="183" height="280" rx="14" fill="#EAF2FA" fill-opacity="0.55" stroke="#B7D0E8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="490" y="157" font-size="12.5" font-weight="700" fill="#4E86BD">对话式：靠模型下一句</text>
+<path d="M 307.5 207 C 307.5 236, 322.5 236, 322.5 265" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 322.5 309 C 322.5 338, 340 338, 340 367" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 340 411 C 340 440, 460 440, 460 469" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 419 207 C 419 236, 434 236, 434 265" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 434 309 C 434 338, 451.5 338, 451.5 367" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 472.5 287 L 896 287 Q 904 287 904 279 L 904 193 Q 904 185 896 185 L 459 185" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 571.5 207 C 571.5 236, 571.5 236, 571.5 265" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 571.5 309 C 571.5 338, 571.5 338, 571.5 367" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="269" y="163" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="307.5" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">研究员</text>
+<g filter="url(#soft)"><rect x="285.5" y="265" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="322.5" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">写手</text>
+<g filter="url(#soft)"><rect x="301.5" y="367" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="340" y="394" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">审稿人</text>
+<g filter="url(#soft)"><rect x="423" y="469" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="496" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">交付</text>
+<g filter="url(#soft)"><rect x="382" y="163" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="419" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">编码</text>
+<g filter="url(#soft)"><rect x="395.5" y="265" width="77" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="434" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">跑测试</text>
+<g filter="url(#soft)"><rect x="414.5" y="367" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="451.5" y="394" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">交付</text>
+<g filter="url(#soft)"><rect x="492" y="163" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="571.5" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">一群人待一个屋子</text>
+<g filter="url(#soft)"><rect x="508.5" y="265" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.8"/></g>
+<text x="571.5" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">谁想说话谁说</text>
+<g filter="url(#soft)"><rect x="524.5" y="367" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="571.5" y="394" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">没人拍板</text>
+<g opacity="0.97"><rect x="423.3" y="327.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="442.8" y="339.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">通过</text></g>
+<g opacity="0.97"><rect x="776.0" y="225.0" width="102" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="827.0" y="237.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">不过且不满三次</text></g>
+  <line x1="28" y1="549" x2="932" y2="549" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="570" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="570" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch25 图解</text>
+</svg>

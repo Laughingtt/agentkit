@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1245" width="960" height="1245" role="img" aria-labelledby="t d">
+  <title id="t">权限、钩子、隔离环境串成一条链路</title>
+  <desc id="d">权限、钩子、隔离环境串成一条链路（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="1245" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch21 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">权限、钩子、隔离环境串成一条链路</text>
+<rect x="40" y="323" width="880" height="858" rx="8" fill="none" stroke="#B7C3D3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<rect x="50" y="333" width="77" height="19" rx="6" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1"/>
+<text x="57" y="347" font-size="11.5" font-weight="700" fill="#1F4E79">alt [放行]</text>
+<line x1="40" y1="653" x2="920" y2="653" stroke="#B7C3D3" stroke-width="1.1" stroke-dasharray="4 4"/>
+<rect x="50" y="659" width="107" height="19" rx="6" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1"/>
+<text x="57" y="673" font-size="11.5" font-weight="700" fill="#8A4B12">else [需要点头]</text>
+<line x1="40" y1="1129" x2="920" y2="1129" stroke="#B7C3D3" stroke-width="1.1" stroke-dasharray="4 4"/>
+<rect x="50" y="1135" width="84" height="19" rx="6" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1"/>
+<text x="57" y="1149" font-size="11.5" font-weight="700" fill="#8A4B12">else [拒绝]</text>
+<rect x="40" y="737" width="880" height="400" rx="8" fill="none" stroke="#B7C3D3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<rect x="50" y="747" width="88" height="19" rx="6" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1"/>
+<text x="57" y="761" font-size="11.5" font-weight="700" fill="#1F4E79">alt [人点头]</text>
+<line x1="40" y1="1067" x2="920" y2="1067" stroke="#B7C3D3" stroke-width="1.1" stroke-dasharray="4 4"/>
+<rect x="50" y="1073" width="95" height="19" rx="6" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1"/>
+<text x="57" y="1087" font-size="11.5" font-weight="700" fill="#8A4B12">else [人拒绝]</text>
+<line x1="96" y1="179" x2="96" y2="1183" stroke="#EEC3A0" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="288" y1="179" x2="288" y2="1183" stroke="#EEC3A0" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="480" y1="179" x2="480" y2="1183" stroke="#EEC3A0" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="672" y1="179" x2="672" y2="1183" stroke="#EEC3A0" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="864" y1="179" x2="864" y2="1183" stroke="#EEC3A0" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="96" y1="235" x2="284" y2="235" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="192" y="221" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">一个意图</text>
+<path d="M 288 267 H 322 V 287 H 291" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="334" y="271" font-size="13.5" font-weight="500" fill="#5F7286">展开成命令</text>
+<path d="M 288 307 H 322 V 327 H 291" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="334" y="311" font-size="13.5" font-weight="500" fill="#5F7286">对展开后的命令判定</text>
+<line x1="288" y1="359" x2="476" y2="359" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="384" y="345" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">工具执行前</text>
+<line x1="480" y1="403" x2="292" y2="403" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="384" y="389" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">放行或拦下</text>
+<line x1="288" y1="447" x2="668" y2="447" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="433" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">在受限环境里执行</text>
+<line x1="672" y1="491" x2="292" y2="491" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="477" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">结果与改动清单</text>
+<line x1="288" y1="535" x2="476" y2="535" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="384" y="521" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">工具执行后</text>
+<line x1="480" y1="597" x2="292" y2="597" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="384" y="565" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">收尾：格式化、留痕、摘</text>
+<text x="384" y="583" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">要</text>
+<line x1="288" y1="641" x2="100" y2="641" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="192" y="627" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">结果回填上下文</text>
+<line x1="288" y1="685" x2="860" y2="685" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="576" y="671" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">拿展开后的命令请求授权</text>
+<line x1="864" y1="729" x2="292" y2="729" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="576" y="715" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">同意或拒绝</text>
+<line x1="288" y1="773" x2="476" y2="773" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="384" y="759" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">工具执行前</text>
+<line x1="480" y1="817" x2="292" y2="817" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="384" y="803" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">放行或拦下</text>
+<line x1="288" y1="861" x2="668" y2="861" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="480" y="847" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">在受限环境里执行</text>
+<line x1="672" y1="905" x2="292" y2="905" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="891" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">结果与改动清单</text>
+<line x1="288" y1="949" x2="476" y2="949" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="384" y="935" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">工具执行后</text>
+<line x1="480" y1="1011" x2="292" y2="1011" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="384" y="979" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">收尾：格式化、留痕、摘</text>
+<text x="384" y="997" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">要</text>
+<line x1="288" y1="1055" x2="100" y2="1055" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="192" y="1041" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">结果回填上下文</text>
+<line x1="288" y1="1117" x2="100" y2="1117" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="192" y="1085" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">跳过这一条，记一笔&quot;被</text>
+<text x="192" y="1103" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">拒&quot;</text>
+<line x1="288" y1="1161" x2="100" y2="1161" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="192" y="1147" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">停在这里，不执行</text>
+<g filter="url(#soft)"><rect x="50" y="141" width="92" height="38" rx="12" fill="#FCEEDF" stroke="#D9772B" stroke-width="1.6"/></g>
+<text x="96" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">模型</text>
+<g filter="url(#soft)"><rect x="238" y="141" width="100" height="38" rx="12" fill="#FCEEDF" stroke="#D9772B" stroke-width="1.6"/></g>
+<text x="288" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">权限与展开</text>
+<g filter="url(#soft)"><rect x="434" y="141" width="92" height="38" rx="12" fill="#FCEEDF" stroke="#D9772B" stroke-width="1.6"/></g>
+<text x="480" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">钩子</text>
+<g filter="url(#soft)"><rect x="626" y="141" width="92" height="38" rx="12" fill="#FCEEDF" stroke="#D9772B" stroke-width="1.6"/></g>
+<text x="672" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">隔离环境</text>
+<g filter="url(#soft)"><rect x="818" y="141" width="92" height="38" rx="12" fill="#FCEEDF" stroke="#D9772B" stroke-width="1.6"/></g>
+<text x="864" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">人</text>
+  <line x1="28" y1="1203" x2="932" y2="1203" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="1224" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="1224" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch21 图解</text>
+</svg>

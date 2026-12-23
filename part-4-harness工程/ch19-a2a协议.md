@@ -22,22 +22,9 @@
 
 **框里那台远端 Agent 自己还带着一整套外壳。A2A 连的是两个壳，不是一个壳和一个模型。**
 
-```mermaid
-graph TD
-    U[用户] --> H1[本地外壳]
+![Ch19 A2A：让 Agent 之间也能对上话 本章导览](../assets/images/guides/ch19-guide.svg)
 
-    subgraph 远端["另一个 Agent 的外壳（你看不见里面）"]
-        H2[协议接入]
-        L2[它的 Agent 循环]
-        H2 --> L2
-    end
-
-    H1 -->|读自述页 Agent Card| H2
-    H1 -->|派一个任务 Task| H2
-    H2 -->|可能反过来问人 input-required| H1
-    H2 -->|交付成果 Artifact| H1
-    H1 -->|MCP 接工具| T[本地工具]
-```
+*图：Ch19 本章导览。*
 
 图里已经藏着全章要点：**箭头是双向的、有状态的、可能会折回来。** 上一章那种工具调用只有一个来回——发出请求、拿回结果，问完就结束。
 
@@ -212,33 +199,9 @@ v1.0 定义了八个状态。按"任务还能不能动"分三组。**先记住�
 
 把状态和它们之间能走的路画出来，就是一张**状态机（state machine）图**：状态像游戏里的关卡，箭头像"这关能去哪一关"。下面这张图用短名画（代码里换成正式值即可）：
 
-```mermaid
-stateDiagram-v2
-    state "submitted" as SUB
-    state "working" as WK
-    state "input-required" as IN
-    state "auth-required" as AU
-    state "completed" as OK
-    state "failed" as NG
-    state "canceled" as CA
-    state "rejected" as RJ
+![A2A Task 的八个状态](../assets/images/diagrams/ch19-task-states.svg)
 
-    [*] --> SUB: 派活
-    SUB --> WK: 开工
-    WK --> IN: 缺信息
-    IN --> WK: 补齐了
-    WK --> AU: 缺凭证
-    AU --> WK: 凭证到位
-    WK --> OK: 干完
-    WK --> NG: 干砸了
-    WK --> CA: 被叫停
-    SUB --> RJ: 当场不接
-
-    OK --> [*]
-    NG --> [*]
-    CA --> [*]
-    RJ --> [*]
-```
+*图：A2A Task 的八个状态。*
 
 四个终结状态都是**终点**：任务进了这些状态就不能再往里递消息了。这和职责六「会话与状态」是一回事——**能被后续消息改写的状态才叫活的。**
 
@@ -254,18 +217,9 @@ stateDiagram-v2
 
 19.1 那件事，加上协议之后，长这样：
 
-```mermaid
-sequenceDiagram
-    participant C as 委派方 client
-    participant R as 检索 Agent server
+![A2A 一次完整任务流转](../assets/images/diagrams/ch19-task-flow.svg)
 
-    C->>R: GET /.well-known/agent-card.json
-    R-->>C: 自述页（会什么、从哪儿接活）
-    C->>R: POST /message:send 说一句话
-    R-->>C: 任务 task-uuid，状态 input-required
-    C->>R: POST /message:send 带上 taskId 回一句
-    R-->>C: 状态 completed，附一份成果 artifact
-```
+*图：A2A 一次完整任务流转。*
 
 六条消息、三次往返，没有一次是"我调你一下你返回结果"。**第 4 步和第 5 步之间可以隔三小时**——如果对方在等一个真人回答。而报告 Agent 全程不知道对方用什么模型、什么框架、连着什么数据库。
 
@@ -304,97 +258,10 @@ sequenceDiagram
 
 ## 19.7 最小服务端与客户端
 
-完整可运行的两份文件在 `code/part-4/a2a_server_min.py` 与 `code/part-4/a2a_client_min.py`（纯标准库，已通过运行）。下面只节选最能说明协议的几段，不用逐行读；能对照着说出"服务端在交换什么"就够了（`BASE`、`VERSION` 是文件开头定义的服务地址和协议版本）。
+最小服务端/客户端的完整代码与逐段讲解，统一放在 **Part 5 Ch27 §27.5–27.6**；本章只保留 `code/part-4/` 的对照 demo：
 
-### 19.7.1 一个能被人委派的 Agent（服务端）
-
-**第一段：自述页**——`GET /.well-known/agent-card.json` 拿到的就是它，字段和 19.3 那张卡一一对应：
-
-```python
-# 节选：完整文件见 code/part-4/a2a_server_min.py
-def agent_card():
-    return {
-        "name": "档案检索助手",
-        "description": "只做一件事：把一份复杂档案查清楚并交回结论，不写报告。",
-        "version": "1.0.0",
-        "supportedInterfaces": [
-            {"url": BASE, "protocolBinding": "HTTP+JSON", "protocolVersion": VERSION}],
-        "capabilities": {"streaming": False, "pushNotifications": False},
-        "skills": [{"id": "archive_lookup", "name": "复杂档案检索",
-                    "description": "给定档案主题与年份范围，检索并汇总成结构化结论。"}]}
-```
-
-**第二段：停在半路问人。** 任务接单后先记成 `WORKING`；需要补充信息时，把状态改成 `TASK_STATE_INPUT_REQUIRED`，并挂上那句反问：
-
-```python
-def ask_back(task, question):
-    task["status"] = {"state": "TASK_STATE_INPUT_REQUIRED", "timestamp": now(),
-                      "message": {"role": "ROLE_AGENT", "parts": [{"text": question}]}}
-
-def deliver(task, answer):
-    task["status"] = {"state": "TASK_STATE_COMPLETED", "timestamp": now()}
-    task["artifacts"] = [{"artifactId": str(uuid.uuid4()), "name": "检索结论",
-                          "parts": [{"text": answer}]}]
-```
-
-**第三段：整个 A2A 的会话逻辑，就是这一个分岔**——这次消息有没有带 `taskId`：
-
-```python
-# 来自 do_POST("/message:send") 的核心分支
-if task_id is None:                       # 没带编号：新开一件事
-    task = start_task()
-    ask_back(task, "这份档案要限定年份范围吗？给我一个起止年份。")
-else:                                     # 带了编号：接着原来那件事说
-    task = TASKS.get(task_id)
-    deliver(task, "已按「{}」检索完毕，命中 3 份相关文件。".format(text))
-```
-
-`TASKS` 这张任务表不在协议里，它是第 6 项「会话与状态」要的留痕；完整文件还包含 `do_GET` 的路由和错误响应，注释里写着"真实实现还必须加"的部分（鉴权、校验请求头、把任务存进数据库等）就是这里刻意省略的。**不要把它搬去生产。**
-
-### 19.7.2 委派的那一方（客户端）
-
-客户端逻辑同样只有两段要紧：**带着编号发消息**（`send`），以及**追着任务状态走的那个循环**：
-
-```python
-# 节选：完整文件见 code/part-4/a2a_client_min.py
-def send(text, task_id=None):
-    msg = {"role": "ROLE_USER", "parts": [{"text": text}]}
-    if task_id:
-        msg["taskId"] = task_id              # 带上编号 = 接着原来那件事说
-    return request("POST", "/message:send", {"message": msg})["task"]
-
-# 主循环（在 run_flow() 里）：遇到终态收工、遇到反问就答、还在干活就轮询
-while True:
-    state = task["status"]["state"]
-    print("  状态：{}".format(state))
-    if state in TERMINAL:                    # completed/failed/canceled/rejected
-        break
-    if state in INTERRUPTED:                 # input-required / auth-required
-        print("  它反问：{}".format(task["status"]["message"]["parts"][0]["text"]))
-        task = send("限定 2023 年 1 月到 6 月", task_id)
-        continue
-    task = request("GET", "/tasks/{}".format(task_id))["task"]   # 轮询
-```
-
-**这个循环就是一个状态机**（19.4.2 讲过定义）：到终态就收工；对方在问你就补一句再送回去；还在处理就隔一会儿查一次。两个文件一起跑会看到：
-
-```bash
-python3 code/part-4/a2a_client_min.py
-```
-
-```text
-找到 Agent：档案检索助手（1.0.0）
-  技能：复杂档案检索 — 给定档案主题与年份范围，检索并汇总成结构化结论。
-派活：查一份 2023 年的项目验收档案
-  状态：TASK_STATE_INPUT_REQUIRED
-  它反问：这份档案要限定年份范围吗？给我一个起止年份。
-  状态：TASK_STATE_COMPLETED
-交付物[检索结论]：已按「限定 2023 年 1 月到 6 月」检索完毕，命中 3 份相关文件。
-```
-
-**只需看懂这几行：** 前两行是读自述页（19.3）；中间 `状态：TASK_STATE_INPUT_REQUIRED` 那一行是全章最值钱的一行——对方停下来问人，任务还挂着、稍后能接着走；下一行它带着补充答案重新发了一次，拿到 `COMPLETED`；最后一行是 `artifact` 成果。19.1 那四类故障里的第二类（对方反问导致超时）就是被这一来一回解决的。
-
-完整文件里 `INTERRUPTED` / `TERMINAL` / `request()` / `discover()` / `ensure_server()` 都有定义；Part 5 Ch27 会把它们补成更接近生产的版本（路由注册、落库、超时、重试、并发，以及 27.9 的生产安全边界）。**本章只想让你看清 A2A 到底在交换什么。**
+- **跑一遍**：分两个终端运行 `python3 code/part-4/a2a_server_min.py` 与 `a2a_client_min.py`，能看到“读自述页 → 派活 → 对方反问 input-required → 补答 → completed + artifact”。
+- **只记一句**：服务端返回的不是结果，而是一个**能暂停、能续跑的任务**；状态与成果的定义见 19.4–19.5。
 
 ## 19.8 A2A 在外壳里的位置
 
@@ -467,17 +334,9 @@ python3 code/part-4/a2a_client_min.py
 
 ### 19.9.5 A2A 生产检查单
 
-- [ ] 入站请求验身份与权限；出站凭据最小权限、短时有效、可撤销
-- [ ] 凭据不进消息文本、上下文与日志；HTTPS/TLS 全程开启
-- [ ] Agent Card / 消息 / `input-required` / artifact 均按不可信输入处理并加边界
-- [ ] 任务 `taskId` 随机不可猜，访问时校验租户/调用方归属
-- [ ] 回调地址白名单 + 验签；拒绝任意 URL；限流与超时齐全
-- [ ] 设任务超时/步数/费用上限，限制委派深度，防循环与重放
-- [ ] 高风险动作走本侧权限闸与人工审批；不因"对方是 Agent"而放宽
-- [ ] 按 `taskId` 可审计、日志脱敏；本地/离线替身可回归测试
-- [ ] 依赖的 SDK/服务来源可信、版本固定；升级前复核变更
+逐项检查单已统一收进 **Part 5 Ch27 §27.9.4「统一检查单（MCP / A2A / x402 通用）」**，这里不重复；本节只讲 A2A 特有的风险（双方鉴权、外部输入、任务/回调/资源边界、数据权限）。
 
-> 更广的攻击面与红队方法见 Part 6 Ch31；手写 A2A server 侧还要补的安全责任见 Part 5 Ch27 27.9；需要跨崩溃恢复长任务时，见 Part 7 Ch35。
+> 更广的攻击面与红队方法见 Part 6 Ch31；手写 A2A server 侧还要补的安全责任见 Part 5 Ch27 §27.9；需要跨崩溃恢复长任务时，见 Part 7 Ch35。
 
 ### 读完只要记住 3 件事
 

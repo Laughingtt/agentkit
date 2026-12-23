@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 618" width="960" height="618" role="img" aria-labelledby="t d">
+  <title id="t">缩放定律：模型、数据、算力要一起放大</title>
+  <desc id="d">参数每翻 10 倍，损失按固定比例下降；但模型和数据要匹配——大约 1 个参数配 20 个训练 token</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="618" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">缩放定律：模型、数据、算力要一起放大</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">参数每翻 10 倍，损失按固定比例下降；但模型和数据要匹配——大约 1 个参数配 20 个训练 token</text>
+<rect x="28" y="164" width="430" height="324" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<text x="48" y="196" text-anchor="start" font-size="16" font-weight="800" fill="#17324D">幂律：在双对数坐标上是一条直线</text>
+<line x1="66" y1="438" x2="422" y2="438" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="66" y1="242" x2="66" y2="438" stroke="#C9D1DC" stroke-width="1.5"/>
+<text x="70" y="218" text-anchor="start" font-size="12" font-weight="600" fill="#8A97A8">损失</text>
+<text x="422" y="457" text-anchor="end" font-size="12" font-weight="600" fill="#8A97A8">参数量 / 数据量 / 算力 →</text>
+<line x1="92" y1="276" x2="398" y2="402" stroke="#4E86BD" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130.25" cy="291.75" r="5" fill="#4E86BD"/>
+<circle cx="206.75" cy="323.25" r="5" fill="#4E86BD"/>
+<circle cx="283.25" cy="354.75" r="5" fill="#4E86BD"/>
+<circle cx="359.75" cy="386.25" r="5" fill="#4E86BD"/>
+<text x="102" y="310" text-anchor="start" font-size="13.5" font-weight="700" fill="#4E86BD">每变大 10 倍，损失降一个固定比例</text>
+<text x="102" y="334" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">三个维度形状相似——“大力出奇迹”</text>
+<rect x="482" y="164" width="450" height="324" rx="14" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="504" y="196" text-anchor="start" font-size="16.5" font-weight="800" fill="#17324D">同样算力下：模型和数据要匹配</text>
+<rect x="500" y="220" width="414" height="100" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.5"/>
+<text x="516" y="246" text-anchor="start" font-size="13.5" font-weight="800" fill="#D98A8A">旧想法（Kaplan）</text>
+<text x="516" y="272" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">参数 175B · token 300B</text>
+<text x="898" y="272" text-anchor="end" font-size="13.5" font-weight="800" fill="#D98A8A">参数 : token = 1 : 1.7</text>
+<text x="516" y="298" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">每个参数只吃到 1.7 个 token，数据喂不饱</text>
+<rect x="500" y="336" width="414" height="100" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.5"/>
+<text x="516" y="362" text-anchor="start" font-size="13.5" font-weight="800" fill="#2E7D5B">修正配置（Chinchilla）</text>
+<text x="516" y="388" text-anchor="start" font-size="13.5" font-weight="700" fill="#17324D">参数 70B · token 1.4T</text>
+<text x="898" y="388" text-anchor="end" font-size="13.5" font-weight="800" fill="#2E7D5B">参数 : token = 1 : 20</text>
+<text x="516" y="414" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">参数少四成，反而多数任务更强</text>
+<text x="504" y="462" text-anchor="start" font-size="12.5" font-weight="700" fill="#4E86BD">现代还会“故意过度训练”：小模型 + 多数据，省推理成本</text>
+<rect x="28" y="508" width="904" height="44" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.5"/>
+<text x="480" y="536" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">记住：模型变大、数据也要跟着变多；光把模型做大而数据跟不上，是白花钱</text>
+  <line x1="28" y1="576" x2="932" y2="576" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="597" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="597" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

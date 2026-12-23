@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 719" width="960" height="719" role="img" aria-labelledby="t d">
+  <title id="t">x402：402 报价 → 支付凭据 → 结算</title>
+  <desc id="d">x402：402 报价 → 支付凭据 → 结算（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="719" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch27 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">x402：402 报价 → 支付凭据 → 结算</text>
+<line x1="141.5" y1="179" x2="141.5" y2="657" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="480" y1="179" x2="480" y2="657" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="818.5" y1="179" x2="818.5" y2="657" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="141.5" y1="235" x2="476" y2="235" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="310.75" y="221" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">GET /search（不带票）</text>
+<line x1="480" y1="297" x2="145.5" y2="297" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="310.75" y="265" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">402 + PAYMENT-REQUIRED 头（报价：多少钱、哪</text>
+<text x="310.75" y="283" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">条网、付给谁）</text>
+<path d="M 141.5 329 H 175.5 V 349 H 144.5" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="187.5" y="333" font-size="13.5" font-weight="500" fill="#5F7286">挑一个自己支持的 (scheme,</text>
+<text x="187.5" y="351" font-size="13.5" font-weight="500" fill="#5F7286">network)，造一张支付凭据</text>
+<line x1="141.5" y1="397" x2="476" y2="397" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="310.75" y="383" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">GET /search + PAYMENT-SIGNATURE 头</text>
+<line x1="480" y1="441" x2="814.5" y2="441" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="649.25" y="427" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">POST /verify（凭据 + 报价）</text>
+<line x1="818.5" y1="485" x2="484" y2="485" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="649.25" y="471" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">验签结果</text>
+<line x1="480" y1="529" x2="814.5" y2="529" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="649.25" y="515" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">POST /settle（凭据 + 报价）</text>
+<line x1="818.5" y1="573" x2="484" y2="573" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="649.25" y="559" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">链上确认完成</text>
+<line x1="480" y1="635" x2="145.5" y2="635" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="310.75" y="603" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">200 + 结果体 + PAYMENT-RESPONSE 头（结算回</text>
+<text x="310.75" y="621" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">执）</text>
+<g filter="url(#soft)"><rect x="32.5" y="141" width="218" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="141.5" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">客户端（想调工具的 Agent）</text>
+<g filter="url(#soft)"><rect x="358.5" y="141" width="243" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="480" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">资源服务端（提供那个收费能力）</text>
+<g filter="url(#soft)"><rect x="734" y="141" width="169" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="818.5" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">结算方 facilitator</text>
+  <line x1="28" y1="677" x2="932" y2="677" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="698" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="698" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch27 图解</text>
+</svg>

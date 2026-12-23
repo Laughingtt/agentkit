@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 377" width="960" height="377" role="img" aria-labelledby="t d">
+  <title id="t">预训练目标：看前文，猜下一个 token</title>
+  <desc id="d">预训练目标：看前文，猜下一个 token（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="377" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch4 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">预训练目标：看前文，猜下一个 token</text>
+<path d="M 410 163 C 436 163, 430 163, 456 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410 225 C 436 225, 430 225, 456 225" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410 287 C 436 287, 430 287, 456 287" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410 163 C 436 163, 430 225, 456 225" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 410 163 C 436 163, 430 287, 456 287" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 410 225 C 436 225, 430 287, 456 287" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="334" y="141" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="372" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 1</text>
+<g filter="url(#soft)"><rect x="456" y="141" width="131" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="521.5" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 1 的预测</text>
+<g filter="url(#soft)"><rect x="334" y="203" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="372" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 2</text>
+<g filter="url(#soft)"><rect x="456" y="203" width="131" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="521.5" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 2 的预测</text>
+<g filter="url(#soft)"><rect x="334" y="265" width="76" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="372" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 3</text>
+<g filter="url(#soft)"><rect x="456" y="265" width="131" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="521.5" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">位置 3 的预测</text>
+<g opacity="0.97"><rect x="407.0" y="170.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="433.0" y="182.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">看不到</text></g>
+<g opacity="0.97"><rect x="407.0" y="198.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="433.0" y="210.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">看不到</text></g>
+<g opacity="0.97"><rect x="407.0" y="232.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="433.0" y="244.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">看不到</text></g>
+  <line x1="28" y1="335" x2="932" y2="335" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="356" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="356" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch4 图解</text>
+</svg>

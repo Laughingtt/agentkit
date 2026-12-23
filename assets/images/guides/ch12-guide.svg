@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 577" width="960" height="577" role="img" aria-labelledby="t d">
+  <title id="t">三大范式：ReAct / Reflexion / Plan-and-Execute 本章导览</title>
+  <desc id="d">Ch12 三大范式：ReAct / Reflexion / Plan-and-Execute 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="577" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch12 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 3 · Agent 原理</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">三大范式：ReAct / Reflexion / Plan-and-Execute</text>
+<g filter="url(#soft)"><rect x="28" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="153" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="167" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">1</text>
+<text x="86" y="172" font-size="15.5" font-weight="700" fill="#17324D">12.0 引子</text>
+<text x="86" y="191" font-size="13" font-weight="500" fill="#5F7286">同一个循环，三种跑法</text>
+<g filter="url(#soft)"><rect x="492" y="141" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="153" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="167" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">2</text>
+<text x="550" y="172" font-size="15.5" font-weight="700" fill="#17324D">12.1 ReAct 范式介绍</text>
+<text x="550" y="191" font-size="13" font-weight="500" fill="#5F7286">为什么有效</text>
+<g filter="url(#soft)"><rect x="28" y="237" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="249" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="263" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">3</text>
+<text x="86" y="268" font-size="15.5" font-weight="700" fill="#17324D">12.2 Reflexion 反思范式介绍</text>
+<g filter="url(#soft)"><rect x="492" y="237" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="249" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="263" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">4</text>
+<text x="550" y="268" font-size="15.5" font-weight="700" fill="#17324D">12.3 Plan-and-Execute 规划范式介绍</text>
+<g filter="url(#soft)"><rect x="28" y="333" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="345" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="359" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">5</text>
+<text x="86" y="364" font-size="15.5" font-weight="700" fill="#17324D">12.4 三种范式对比介绍</text>
+<g filter="url(#soft)"><rect x="492" y="333" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="345" width="6" height="39" rx="3" fill="#2E7D5B"/>
+<circle cx="526" cy="359" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="526" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">6</text>
+<text x="550" y="364" font-size="15.5" font-weight="700" fill="#17324D">12.5 选择指南</text>
+<text x="550" y="383" font-size="13" font-weight="500" fill="#5F7286">拿到一个任务怎么选</text>
+<g filter="url(#soft)"><rect x="28" y="429" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="441" width="6" height="21" rx="3" fill="#2E7D5B"/>
+<circle cx="62" cy="455" r="13" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.2"/>
+<text x="62" y="460" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D5B">7</text>
+<text x="86" y="460" font-size="15.5" font-weight="700" fill="#17324D">12.6 两个常见误用</text>
+  <line x1="28" y1="535" x2="932" y2="535" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="556" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="556" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch12 本章导览</text>
+</svg>

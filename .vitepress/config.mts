@@ -43,10 +43,23 @@ function partGroup(dir: string): DefaultTheme.SidebarItem {
   }
 }
 
-const sidebar: DefaultTheme.SidebarItem[] = readdirSync(root)
-  .filter((d) => /^part-\d/.test(d))
-  .sort(partOrder)
-  .map(partGroup)
+const appendixGroup: DefaultTheme.SidebarItem = {
+  text: '附录',
+  collapsed: false,
+  items: [
+    { text: '附录 A 术语表', link: '/appendix-glossary' },
+    { text: '附录 B 速查卡', link: '/appendix-cheatsheets' },
+    { text: '附录 C 自测与练习答案', link: '/appendix-exercises' },
+  ],
+}
+
+const sidebar: DefaultTheme.SidebarItem[] = [
+  ...readdirSync(root)
+    .filter((d) => /^part-\d/.test(d))
+    .sort(partOrder)
+    .map(partGroup),
+  appendixGroup,
+]
 
 /** 本地搜索默认按空白分词，中文整段会被当作一个词，这里退化为字粒度切分 */
 function tokenize(text: string): string[] {
@@ -91,6 +104,8 @@ export default withMermaid(
     markdown: {
       theme: { light: 'github-light', dark: 'github-dark' },
       toc: { level: [2, 3] },
+      // 开启公式渲染（依赖 markdown-it-mathjax3）
+      math: true,
     },
 
     vite: {
@@ -103,7 +118,10 @@ export default withMermaid(
 
     themeConfig: {
       siteTitle: 'Agent 原理及实践',
-      nav: [{ text: '目录', link: '/' }],
+      nav: [
+        { text: '目录', link: '/' },
+        { text: '附录', link: '/appendix-glossary' },
+      ],
       sidebar,
       outline: { level: [2, 3], label: '本页目录' },
       docFooter: { prev: '上一篇', next: '下一篇' },

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 765" width="960" height="765" role="img" aria-labelledby="t d">
+  <title id="t">持久化任务的状态流转</title>
+  <desc id="d">持久化任务的状态流转（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="765" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch35 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">持久化任务的状态流转</text>
+<path d="M 460 169 C 460 213, 460 213, 460 257" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 301 C 460 345, 460 345, 460 389" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 433 C 460 477, 314 477, 314 521" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 361 543 L 896 543 Q 904 543 904 535 L 904 419 Q 904 411 896 411 L 501.5 411" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 314 565 C 314 609, 460 609, 460 653" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 433 C 460 477, 470 477, 470 521" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460 433 C 460 477, 616 477, 616 521" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 498.5 411 L 912 411 Q 920 411 920 403 L 920 287 Q 920 279 912 279 L 501.5 279" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 653 543 L 928 543 Q 936 543 936 535 L 936 287 Q 936 279 928 279 L 501.5 279" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="460" cy="155" r="11" fill="#D9772B" stroke="#D9772B" stroke-width="2.2"/>
+<g filter="url(#soft)"><rect x="421.5" y="257" width="77" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="284" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">待运行</text>
+<g filter="url(#soft)"><rect x="421.5" y="389" width="77" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">运行中</text>
+<g filter="url(#soft)"><rect x="267" y="521" width="94" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="314" y="548" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">等待审批</text>
+<g filter="url(#soft)"><rect x="421.5" y="653" width="77" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460" y="680" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">已取消</text>
+<g filter="url(#soft)"><rect x="433" y="521" width="74" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="470" y="548" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">成功</text>
+<g filter="url(#soft)"><rect x="579" y="521" width="74" height="44" rx="18" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="616" y="548" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">失败</text>
+<g opacity="0.97"><rect x="428.0" y="334.0" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.0" y="346.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">取到任务</text></g>
+<g opacity="0.97"><rect x="336.0" y="458.5" width="102" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="387.0" y="470.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">遇到需审批的工</text>
+<text x="387.0" y="486.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">具</text></g>
+<g opacity="0.97"><rect x="856.5" y="466.0" width="71" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="892.0" y="478.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">批准/修改</text></g>
+<g opacity="0.97"><rect x="351.5" y="598.0" width="71" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="387.0" y="610.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">拒绝/取消</text></g>
+<g opacity="0.97"><rect x="479.0" y="466.0" width="102" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="530.0" y="478.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">完成且校验通过</text></g>
+<g opacity="0.97"><rect x="552.0" y="402.5" width="102" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="603.0" y="414.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">永久错误或重试</text>
+<text x="603.0" y="430.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">耗尽</text></g>
+<g opacity="0.97"><rect x="777.0" y="340.5" width="109" height="37" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="831.5" y="352.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">预算暂停/限流延</text>
+<text x="831.5" y="368.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">后</text></g>
+<g opacity="0.97"><rect x="784.0" y="428.0" width="102" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="835.0" y="440.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">人工修复后重试</text></g>
+  <line x1="28" y1="723" x2="932" y2="723" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="744" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="744" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch35 图解</text>
+</svg>

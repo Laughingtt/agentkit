@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 347" width="960" height="347" role="img" aria-labelledby="t d">
+  <title id="t">钩子挂在哪些时刻</title>
+  <desc id="d">钩子挂在哪些时刻（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="347" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch21 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">钩子挂在哪些时刻</text>
+<path d="M 330 163 C 340 163, 344 163, 354 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 448 163 C 458 163, 462 163, 472 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 582 163 C 592 163, 596 163, 606 163" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 653 185 C 653 210, 653 210, 653 235" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 598 257 C 588 257, 584 257, 574 257" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 480 257 C 470 257, 466 257, 456 257" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 456 257 L 896 257 Q 904 257 904 249 L 904 171 Q 904 163 896 163 L 451 163" fill="none" stroke="#D9772B" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 480 257 C 470 257, 332 257, 322 257" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 598 257 C 588 257, 584 257, 574 257" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 346 257 C 336 257, 332 257, 322 257" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="220" y="141" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="275" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">会话开始前</text>
+<g filter="url(#soft)"><rect x="354" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="401" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型被叫</text>
+<g filter="url(#soft)"><rect x="472" y="141" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="527" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型给意图</text>
+<g filter="url(#soft)"><rect x="606" y="141" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="653" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">权限判定</text>
+<g filter="url(#soft)"><rect x="598" y="235" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="653" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具执行前</text>
+<g filter="url(#soft)"><rect x="480" y="235" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="527" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">真正执行</text>
+<g filter="url(#soft)"><rect x="346" y="235" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="401" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具执行后</text>
+<g filter="url(#soft)"><rect x="212" y="235" width="110" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="267" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">会话结束时</text>
+<g opacity="0.97"><rect x="866.0" y="199.0" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="892.0" y="211.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">下一轮</text></g>
+<g opacity="0.97"><rect x="538.0" y="187.0" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="586.0" y="199.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">可以改写/拦下</text></g>
+<g opacity="0.97"><rect x="289.5" y="206.0" width="89" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="334.0" y="218.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">可以作废结果</text></g>
+  <line x1="28" y1="305" x2="932" y2="305" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="326" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="326" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch21 图解</text>
+</svg>

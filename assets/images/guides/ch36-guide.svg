@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" width="960" height="812" role="img" aria-labelledby="t d">
+  <title id="t">mini coding agent 综合项目：从零组装一个能改代码的 Agent</title>
+  <desc id="d">mini coding agent 综合项目：从零组装一个能改代码的 Agent：把前面学过的零件按顺序装起来，做出一个能读仓库、能改文件、能跑命令、能恢复会话的小型 coding agent。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="812" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#2E7D5B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch36 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 7 · 实战与进阶</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">mini coding agent 综合项目：从零组装一个能改代码的 Agent</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">把前面学过的零件按顺序装起来，做出一个能读仓库、能改文件、能跑命令、能恢复会话的小型 coding agent。</text>
+<path d="M 460.5 206 C 460.5 231, 460.5 231, 460.5 256" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 325, 143 325, 143 350" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 143 411 C 143 436, 241.5 436, 241.5 461" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 325, 287 325, 287 350" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 287 411 C 287 436, 446 436, 446 461" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 446 522 C 446 547, 460.5 547, 460.5 572" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 633 C 460.5 658, 460.5 658, 460.5 683" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 325, 441.5 325, 441.5 350" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 329.25, 605 329.25, 605 358.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 329.25, 768 329.25, 768 358.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 300 C 460.5 384.75, 665 384.75, 665 469.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 298.5 491.5 L 896 491.5 Q 904 491.5 904 483.5 L 904 286 Q 904 278 896 278 L 502 278" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 768 402.5 C 768 436, 665 436, 665 469.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="412.5" y="162" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">CLI 入口</text>
+<g filter="url(#soft)"><rect x="422" y="256" width="77" height="44" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="460.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">主循环</text>
+<g filter="url(#soft)"><rect x="88" y="350" width="110" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="143" y="375.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">上下文装配</text>
+<text x="143" y="392.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">与压缩</text>
+<g filter="url(#soft)"><rect x="184.5" y="461" width="114" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="241.5" y="486.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型适配层</text>
+<text x="241.5" y="503.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">离线/真实 API</text>
+<g filter="url(#soft)"><rect x="222" y="350" width="130" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="287" y="375.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">权限与审批</text>
+<text x="287" y="392.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">allow/ask/deny</text>
+<g filter="url(#soft)"><rect x="322.5" y="461" width="247" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="446" y="486.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具层</text>
+<text x="446" y="503.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">read/write/edit/bash/grep/find</text>
+<g filter="url(#soft)"><rect x="393.5" y="572" width="134" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="597.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">沙箱</text>
+<text x="460.5" y="614.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">路径/超时/黑名单</text>
+<g filter="url(#soft)"><rect x="401" y="683" width="119" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="708.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工作区</text>
+<text x="460.5" y="725.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">项目文件与命令</text>
+<g filter="url(#soft)"><rect x="376" y="350" width="131" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="441.5" y="375.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">JSONL 会话树</text>
+<text x="441.5" y="392.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">恢复/分叉</text>
+<g filter="url(#soft)"><rect x="531" y="358.5" width="148" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="605" y="385.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">生命周期 hooks</text>
+<g filter="url(#soft)"><rect x="703" y="358.5" width="130" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="768" y="385.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">JSONL trace</text>
+<g filter="url(#soft)"><rect x="593.5" y="469.5" width="143" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="665" y="496.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">离线测试与评测</text>
+  <line x1="28" y1="770" x2="932" y2="770" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="791" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="791" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch36 本章导览</text>
+</svg>

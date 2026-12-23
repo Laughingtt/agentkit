@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 644" width="960" height="644" role="img" aria-labelledby="t d">
+  <title id="t">激活函数：给网络加上“弯折”的能力</title>
+  <desc id="d">ReLU 一刀切、GELU 平滑过渡、Softmax 把一串分数变成概率——三张图看懂它们长什么样</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="644" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch2 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">激活函数：给网络加上“弯折”的能力</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">ReLU 一刀切、GELU 平滑过渡、Softmax 把一串分数变成概率——三张图看懂它们长什么样</text>
+<rect x="28" y="164" width="292" height="350" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="42" y="178" width="70" height="28" rx="14" fill="#4E86BD" stroke="#4E86BD" stroke-width="1.5"/>
+<text x="77" y="197" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">ReLU</text>
+<text x="124" y="198" text-anchor="start" font-size="13" font-weight="600" fill="#5F7286">f(x) = max(0, x)</text>
+<line x1="68" y1="354" x2="280" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="68" y1="250" x2="68" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<polyline points="68,354 174,354 280,250" fill="none" stroke="#4E86BD" stroke-width="4" stroke-linejoin="round"/>
+<text x="180" y="370" text-anchor="start" font-size="12" font-weight="600" fill="#8A97A8">0</text>
+<text x="76" y="242" text-anchor="start" font-size="12" font-weight="600" fill="#8A97A8">f(x)</text>
+<text x="50" y="416" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">正数原样输出，负数直接归零</text>
+<text x="50" y="439" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">7 → 7；−9 → 0</text>
+<text x="50" y="462" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">常见于 CNN / MLP；便宜、快</text>
+<text x="50" y="490" text-anchor="start" font-size="12.5" font-weight="700" fill="#4E86BD">开关：只放行正向推动</text>
+<rect x="334" y="164" width="292" height="350" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="348" y="178" width="70" height="28" rx="14" fill="#2E7D5B" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="383" y="197" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">GELU</text>
+<text x="430" y="198" text-anchor="start" font-size="13" font-weight="600" fill="#5F7286">f(x) = x · Φ(x)</text>
+<line x1="374" y1="354" x2="586" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="374" y1="250" x2="374" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<polyline points="374.0,339.3 382.8,339.4 391.7,339.6 400.5,340.0 409.3,340.5 418.2,341.2 427.0,342.1 435.8,343.1 444.7,343.9 453.5,344.2 462.3,343.7 471.2,342.1 480.0,339.1 488.8,334.7 497.7,328.9 506.5,321.9 515.3,314.1 524.2,305.9 533.0,297.6 541.8,289.2 550.7,281.1 559.5,273.1 568.3,265.3 577.2,257.7 586.0,250.1" fill="none" stroke="#2E7D5B" stroke-width="4" stroke-linejoin="round"/>
+<text x="486" y="370" text-anchor="start" font-size="12" font-weight="600" fill="#8A97A8">0</text>
+<text x="356" y="416" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">0 附近慢慢过渡，不是一刀切</text>
+<text x="356" y="439" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">负数端输出与梯度趋近 0</text>
+<text x="356" y="462" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">Transformer 的默认激活</text>
+<text x="356" y="490" text-anchor="start" font-size="12.5" font-weight="700" fill="#2E7D5B">过渡：越靠近 0 打得越轻</text>
+<rect x="640" y="164" width="292" height="350" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5" filter="url(#soft)"/>
+<rect x="654" y="178" width="70" height="28" rx="14" fill="#6B5B95" stroke="#6B5B95" stroke-width="1.5"/>
+<text x="689" y="197" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">Softmax</text>
+<text x="736" y="198" text-anchor="start" font-size="13" font-weight="600" fill="#5F7286">分数 → 概率</text>
+<line x1="680" y1="354" x2="892" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<line x1="680" y1="250" x2="680" y2="354" stroke="#C9D1DC" stroke-width="1.5"/>
+<rect x="706" y="270" width="40" height="84" rx="8" fill="#6B5B95" opacity="1"/>
+<text x="726" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">67%</text>
+<text x="726" y="371" text-anchor="middle" font-size="11.5" font-weight="500" fill="#5F7286">第一类</text>
+<rect x="766" y="324" width="40" height="30" rx="8" fill="#6B5B95" opacity="0.55"/>
+<text x="786" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">24%</text>
+<text x="786" y="371" text-anchor="middle" font-size="11.5" font-weight="500" fill="#5F7286">第二类</text>
+<rect x="826" y="343" width="40" height="11" rx="8" fill="#6B5B95" opacity="0.55"/>
+<text x="846" y="337" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">9%</text>
+<text x="846" y="371" text-anchor="middle" font-size="11.5" font-weight="500" fill="#5F7286">第三类</text>
+<text x="662" y="416" text-anchor="start" font-size="13" font-weight="700" fill="#17324D">每个值先指数化，再除以总和</text>
+<text x="662" y="439" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">[2, 1, 0] → [67%, 24%, 9%]</text>
+<text x="662" y="462" text-anchor="start" font-size="13" font-weight="500" fill="#5F7286">用于多分类输出层</text>
+<text x="662" y="490" text-anchor="start" font-size="12.5" font-weight="700" fill="#6B5B95">分配：加起来等于 1</text>
+<rect x="28" y="534" width="904" height="44" rx="14" fill="#17324D" stroke="#17324D" stroke-width="1.5"/>
+<text x="480" y="562" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">记住：ReLU 看正负、GELU 看平滑、Softmax 看比例——它们都给网络带来“非线性”</text>
+  <line x1="28" y1="602" x2="932" y2="602" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="623" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="623" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch2 图解</text>
+</svg>

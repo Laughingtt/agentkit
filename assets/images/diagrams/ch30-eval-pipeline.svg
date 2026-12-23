@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">最小评测流水线：数据 → 候选 → 裁判 → 门禁</title>
+  <desc id="d">最小评测流水线：数据 → 候选 → 裁判 → 门禁（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch30 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">最小评测流水线：数据 → 候选 → 裁判 → 门禁</text>
+<path d="M 324 171.5 C 334 171.5, 338 171.5, 348 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 442 171.5 C 452 171.5, 456 171.5, 466 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 559 171.5 C 569 171.5, 573 171.5, 583 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 633.5 202 C 633.5 227, 519 227, 519 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 684 171.5 L 904 171.5 Q 904 171.5 904 171.5 L 904 171.5 Q 904 171.5 904 171.5 L 327 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 472.5 282.5 C 462.5 282.5, 458.5 282.5, 448.5 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="236" y="141" width="88" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="280" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">数据集</text>
+<text x="280" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">样本+要点</text>
+<g filter="url(#soft)"><rect x="348" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="395" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">候选答案</text>
+<text x="395" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">跑被测版本</text>
+<g filter="url(#soft)"><rect x="466" y="141" width="93" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="512.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">裁判</text>
+<text x="512.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">按细则打分</text>
+<g filter="url(#soft)"><rect x="583" y="141" width="101" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="633.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">聚合</text>
+<text x="633.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">平均分/胜率</text>
+<g filter="url(#soft)"><rect x="472.5" y="252" width="93" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="519" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">门禁</text>
+<text x="519" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">过线才发布</text>
+<g filter="url(#soft)"><rect x="354.5" y="260.5" width="94" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="401.5" y="287.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">下一版本</text>
+<g opacity="0.97"><rect x="866.0" y="160.5" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="892.0" y="172.7" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">不达标</text></g>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch30 图解</text>
+</svg>

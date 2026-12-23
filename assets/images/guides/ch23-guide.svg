@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 886" width="960" height="886" role="img" aria-labelledby="t d">
+  <title id="t">Tool Calling 与 RAG 本章导览</title>
+  <desc id="d">Ch23 Tool Calling 与 RAG 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="886" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#4E86BD"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch23 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Tool Calling 与 RAG</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">给模型装上手脚，再把公司的知识接进它的脑子里。</text>
+<g filter="url(#soft)"><rect x="28" y="162" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="174" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="188" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">1</text>
+<text x="86" y="193" font-size="15.5" font-weight="700" fill="#17324D">23.1 先演一遍「没有它会怎样」</text>
+<g filter="url(#soft)"><rect x="492" y="162" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="174" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="188" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">2</text>
+<text x="550" y="193" font-size="15.5" font-weight="700" fill="#17324D">23.2 工具说明书</text>
+<text x="550" y="212" font-size="13" font-weight="500" fill="#5F7286">模型凭什么知道能干什么</text>
+<g filter="url(#soft)"><rect x="28" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="270" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="284" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">3</text>
+<text x="86" y="289" font-size="15.5" font-weight="700" fill="#17324D">23.3 三个旋钮</text>
+<text x="86" y="308" font-size="13" font-weight="500" fill="#5F7286">模型怎么调、调几个</text>
+<g filter="url(#soft)"><rect x="492" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="270" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="284" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">4</text>
+<text x="550" y="289" font-size="15.5" font-weight="700" fill="#17324D">23.4 主循环</text>
+<text x="550" y="308" font-size="13" font-weight="500" fill="#5F7286">模型怎么把意图变成一次执行</text>
+<g filter="url(#soft)"><rect x="28" y="354" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="366" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="380" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">5</text>
+<text x="86" y="385" font-size="15.5" font-weight="700" fill="#17324D">23.5 并行</text>
+<text x="86" y="404" font-size="13" font-weight="500" fill="#5F7286">什么时候拆开、什么时候合并</text>
+<g filter="url(#soft)"><rect x="492" y="354" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="366" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="380" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">6</text>
+<text x="550" y="385" font-size="15.5" font-weight="700" fill="#17324D">23.6 错误处理</text>
+<text x="550" y="404" font-size="13" font-weight="500" fill="#5F7286">让报错变成模型能读的东西</text>
+<g filter="url(#soft)"><rect x="28" y="450" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="462" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="476" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">7</text>
+<text x="86" y="481" font-size="15.5" font-weight="700" fill="#17324D">23.7 RAG 的动机</text>
+<text x="86" y="500" font-size="13" font-weight="500" fill="#5F7286">模型的三道墙</text>
+<g filter="url(#soft)"><rect x="492" y="450" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="462" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="476" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">8</text>
+<text x="550" y="481" font-size="15.5" font-weight="700" fill="#17324D">23.8 朴素 RAG（Naive RAG）介绍</text>
+<g filter="url(#soft)"><rect x="28" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="558" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="572" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">9</text>
+<text x="86" y="577" font-size="15.5" font-weight="700" fill="#17324D">23.9 端到端跑一遍</text>
+<g filter="url(#soft)"><rect x="492" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="558" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="572" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">10</text>
+<text x="550" y="577" font-size="15.5" font-weight="700" fill="#17324D">23.10 进阶 RAG（Advanced RAG）介绍</text>
+<g filter="url(#soft)"><rect x="28" y="642" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="654" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="668" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="673" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">11</text>
+<text x="86" y="673" font-size="15.5" font-weight="700" fill="#17324D">23.11 Agentic RAG 介绍</text>
+<g filter="url(#soft)"><rect x="492" y="642" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="654" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="668" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="673" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">12</text>
+<text x="550" y="673" font-size="15.5" font-weight="700" fill="#17324D">23.12 向量库选型</text>
+<text x="550" y="692" font-size="13" font-weight="500" fill="#5F7286">先问它三个问题</text>
+<g filter="url(#soft)"><rect x="28" y="738" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="750" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="764" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="769" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">13</text>
+<text x="86" y="769" font-size="15.5" font-weight="700" fill="#17324D">23.13 三种范式怎么选</text>
+<g filter="url(#soft)"><rect x="492" y="738" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="750" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="764" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="769" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">14</text>
+<text x="550" y="769" font-size="15.5" font-weight="700" fill="#17324D">23.14 本章小结</text>
+  <line x1="28" y1="844" x2="932" y2="844" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="865" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="865" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch23 本章导览</text>
+</svg>

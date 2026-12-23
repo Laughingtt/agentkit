@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 603" width="960" height="603" role="img" aria-labelledby="t d">
+  <title id="t">代码执行沙箱的四档：隔离越来越强</title>
+  <desc id="d">代码执行沙箱的四档：隔离越来越强（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="603" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch26 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">代码执行沙箱的四档：隔离越来越强</text>
+<path d="M 460.5 202 C 460.5 227, 460.5 227, 460.5 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 313 C 460.5 338, 460.5 338, 460.5 363" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 424 C 460.5 449, 460.5 449, 460.5 474" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="381.5" y="141" width="158" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="460.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">① 本机子进程</text>
+<text x="460.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">与外面共用同一个内核</text>
+<g filter="url(#soft)"><rect x="388" y="252" width="145" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="460.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">② 容器</text>
+<text x="460.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">换掉了它看见的世界</text>
+<g filter="url(#soft)"><rect x="394.5" y="363" width="132" height="61" rx="12" fill="#EAF4FF" stroke="#7DA4C8" stroke-width="1.4"/></g>
+<text x="460.5" y="388.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">③ 微型虚拟机</text>
+<text x="460.5" y="405.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">它自己带一个内核</text>
+<g filter="url(#soft)"><rect x="366" y="474" width="189" height="61" rx="12" fill="#E9F6EE" stroke="#7BB894" stroke-width="1.4"/></g>
+<text x="460.5" y="499.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">④ 远程沙箱服务</text>
+<text x="460.5" y="516.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">边界在你机器之外 按秒计费</text>
+<g opacity="0.97"><rect x="407.5" y="216.0" width="106" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.5" y="228.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">代价小 隔离也弱</text></g>
+<g opacity="0.97"><rect x="416.0" y="327.0" width="89" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.5" y="339.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">用运维换隔离</text></g>
+<g opacity="0.97"><rect x="422.0" y="438.0" width="77" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="460.5" y="450.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">你不用运维</text></g>
+  <line x1="28" y1="561" x2="932" y2="561" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="582" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="582" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch26 图解</text>
+</svg>

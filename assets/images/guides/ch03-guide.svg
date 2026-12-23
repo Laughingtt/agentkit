@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 694" width="960" height="694" role="img" aria-labelledby="t d">
+  <title id="t">Transformer 与注意力 本章导览</title>
+  <desc id="d">Ch3 Transformer 与注意力 本章内容要点</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="694" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="119" height="26" rx="13" fill="#4E86BD"/>
+  <text x="87.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch3 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 1 · 大模型基础</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">Transformer 与注意力</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">从 RNN 的痛点讲起，到 self-attention 的直觉，再到 Transformer block 的标准结构，为理解现代 LLM 打地基。</text>
+<g filter="url(#soft)"><rect x="28" y="162" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="174" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="188" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">1</text>
+<text x="86" y="193" font-size="15.5" font-weight="700" fill="#17324D">3.1 为什么需要新架构</text>
+<g filter="url(#soft)"><rect x="492" y="162" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="174" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="188" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">2</text>
+<text x="550" y="193" font-size="15.5" font-weight="700" fill="#17324D">3.2 自注意力机制介绍</text>
+<text x="550" y="212" font-size="13" font-weight="500" fill="#5F7286">直觉</text>
+<g filter="url(#soft)"><rect x="28" y="258" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="270" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="284" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">3</text>
+<text x="86" y="289" font-size="15.5" font-weight="700" fill="#17324D">3.3 注意力公式介绍</text>
+<text x="86" y="308" font-size="13" font-weight="500" fill="#5F7286">Q/K/V</text>
+<g filter="url(#soft)"><rect x="492" y="258" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="270" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="284" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">4</text>
+<text x="550" y="289" font-size="15.5" font-weight="700" fill="#17324D">3.4 多头注意力介绍</text>
+<g filter="url(#soft)"><rect x="28" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="366" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="380" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">5</text>
+<text x="86" y="385" font-size="15.5" font-weight="700" fill="#17324D">3.5 位置编码介绍</text>
+<g filter="url(#soft)"><rect x="492" y="354" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="366" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="380" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">6</text>
+<text x="550" y="385" font-size="15.5" font-weight="700" fill="#17324D">3.6 Transformer 结构块介绍</text>
+<g filter="url(#soft)"><rect x="28" y="450" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="462" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="476" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">7</text>
+<text x="86" y="481" font-size="15.5" font-weight="700" fill="#17324D">3.7 两种模型架构对比</text>
+<text x="86" y="500" font-size="13" font-weight="500" fill="#5F7286">只解码 vs 先编码再解码</text>
+<g filter="url(#soft)"><rect x="492" y="450" width="440" height="63" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="462" width="6" height="39" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="476" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="481" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">8</text>
+<text x="550" y="481" font-size="15.5" font-weight="700" fill="#17324D">3.8 KV cache 介绍</text>
+<text x="550" y="500" font-size="13" font-weight="500" fill="#5F7286">为什么能省计算</text>
+<g filter="url(#soft)"><rect x="28" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="28" y="558" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="62" cy="572" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="62" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">9</text>
+<text x="86" y="577" font-size="15.5" font-weight="700" fill="#17324D">3.9 注意力最小示例</text>
+<g filter="url(#soft)"><rect x="492" y="546" width="440" height="45" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.4"/></g>
+<rect x="492" y="558" width="6" height="21" rx="3" fill="#4E86BD"/>
+<circle cx="526" cy="572" r="13" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.2"/>
+<text x="526" y="577" text-anchor="middle" font-size="13" font-weight="800" fill="#4E86BD">10</text>
+<text x="550" y="577" font-size="15.5" font-weight="700" fill="#17324D">3.10 现代 Transformer 变体介绍</text>
+  <line x1="28" y1="652" x2="932" y2="652" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="673" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="673" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch3 本章导览</text>
+</svg>

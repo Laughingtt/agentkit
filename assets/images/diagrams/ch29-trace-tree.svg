@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 714" width="960" height="714" role="img" aria-labelledby="t d">
+  <title id="t">一次请求的追踪树：4.2 秒花在哪</title>
+  <desc id="d">一次请求的追踪树：4.2 秒花在哪（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="714" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch29 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">一次请求的追踪树：4.2 秒花在哪</text>
+<path d="M 460.5 202 C 460.5 227, 460.5 227, 460.5 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 313 C 460.5 338, 369 338, 369 363" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 313 C 460.5 338, 535.5 338, 535.5 363" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 535.5 424 C 535.5 449, 460.5 449, 460.5 474" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 460.5 535 C 460.5 560, 460.5 560, 460.5 585" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="413.5" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">用户请求</text>
+<text x="460.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">4.2s</text>
+<g filter="url(#soft)"><rect x="389" y="252" width="143" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型：决定动作</text>
+<text x="460.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">0.9s</text>
+<g filter="url(#soft)"><rect x="306" y="363" width="126" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="369" y="388.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具：查订单</text>
+<text x="369" y="405.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">0.2s</text>
+<g filter="url(#soft)"><rect x="456" y="363" width="159" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="535.5" y="388.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型：信息够不够</text>
+<text x="535.5" y="405.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">1.1s</text>
+<g filter="url(#soft)"><rect x="381" y="474" width="159" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="499.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">模型：写通知文案</text>
+<text x="460.5" y="516.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">0.8s</text>
+<g filter="url(#soft)"><rect x="397.5" y="585" width="126" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="460.5" y="610.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">工具：发通知</text>
+<text x="460.5" y="627.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">0.3s</text>
+  <line x1="28" y1="672" x2="932" y2="672" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="693" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="693" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch29 图解</text>
+</svg>

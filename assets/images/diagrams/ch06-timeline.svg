@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 699" width="960" height="699" role="img" aria-labelledby="t d">
+  <title id="t">LLM 家族编年史：2017–2026 关键阶段</title>
+  <desc id="d">按年份排列的 LLM 关键阶段时间线</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="699" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch6 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">LLM 家族编年史：2017–2026 关键阶段</text>
+<line x1="128" y1="155" x2="128" y2="609" stroke="#CFC3E5" stroke-width="3"/>
+<rect x="28" y="149" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="171" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2017</text>
+<circle cx="128" cy="166" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="145" width="752" height="44" rx="12" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="167" font-size="15.5" font-weight="700" fill="#17324D">Transformer</text>
+<text x="886" y="167" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">全新的架构，后面所有 LLM 的起点</text>
+<rect x="28" y="203" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="225" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2018</text>
+<circle cx="128" cy="220" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="199" width="752" height="44" rx="12" fill="#F3EEFB" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="221" font-size="15.5" font-weight="700" fill="#17324D">预训练 + 微调范式</text>
+<text x="886" y="221" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">先大量读文本，再用问答教它做事</text>
+<rect x="28" y="257" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="279" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2019</text>
+<circle cx="128" cy="274" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="253" width="752" height="44" rx="12" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="275" font-size="15.5" font-weight="700" fill="#17324D">规模与数据同步增长</text>
+<text x="886" y="275" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">模型更大、语料更多，路线开始分化</text>
+<rect x="28" y="311" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="333" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2020</text>
+<circle cx="128" cy="328" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="307" width="752" height="44" rx="12" fill="#F3EEFB" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="329" font-size="15.5" font-weight="700" fill="#17324D">规模带来新能力</text>
+<text x="886" y="329" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">参数继续放大，出现了“涌现”的能力</text>
+<rect x="28" y="365" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="387" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2022</text>
+<circle cx="128" cy="382" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="361" width="752" height="44" rx="12" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="383" font-size="15.5" font-weight="700" fill="#17324D">对话产品化</text>
+<text x="886" y="383" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">LLM 走出实验室，进入大众日常</text>
+<rect x="28" y="419" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="441" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2023</text>
+<circle cx="128" cy="436" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="415" width="752" height="44" rx="12" fill="#F3EEFB" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="437" font-size="15.5" font-weight="700" fill="#17324D">开放权重浪潮</text>
+<text x="886" y="437" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">开源模型追上并形成自己的生态</text>
+<rect x="28" y="473" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="495" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2024</text>
+<circle cx="128" cy="490" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="469" width="752" height="44" rx="12" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="491" font-size="15.5" font-weight="700" fill="#17324D">多模态与推理模型</text>
+<text x="886" y="491" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">能看图、能听声，也会“先想再答”</text>
+<rect x="28" y="527" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="549" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2025</text>
+<circle cx="128" cy="544" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="523" width="752" height="44" rx="12" fill="#F3EEFB" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="545" font-size="15.5" font-weight="700" fill="#17324D">混合架构与统一路由</text>
+<text x="886" y="545" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">不只用 Transformer，多个型号按需分派</text>
+<rect x="28" y="581" width="78" height="34" rx="10" fill="#6B5B95"/>
+<text x="67" y="603" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2026</text>
+<circle cx="128" cy="598" r="6" fill="#FFFFFF" stroke="#6B5B95" stroke-width="3"/>
+<g filter="url(#soft)"><rect x="152" y="577" width="752" height="44" rx="12" fill="#FFFFFF" stroke="#CFC3E5" stroke-width="1.3"/></g>
+<text x="170" y="599" font-size="15.5" font-weight="700" fill="#17324D">开闭边界反复摆动</text>
+<text x="886" y="599" text-anchor="end" font-size="13" font-weight="500" fill="#5F7286">开放与闭源各有所长，边界仍在变化</text>
+  <line x1="28" y1="657" x2="932" y2="657" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="678" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="678" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch6 图解</text>
+</svg>

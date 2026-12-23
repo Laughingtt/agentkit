@@ -29,23 +29,9 @@
 
 先看全貌图：
 
-```mermaid
-graph TD
-    CLI[CLI 入口] --> LOOP[主循环]
-    LOOP --> CTX[上下文装配<br/>与压缩]
-    CTX --> MODEL[模型适配层<br/>离线/真实 API]
-    LOOP --> PERM[权限与审批<br/>allow/ask/deny]
-    PERM --> TOOLS[工具层<br/>read/write/edit/bash/grep/find]
-    TOOLS --> SANDBOX[沙箱<br/>路径/超时/黑名单]
-    SANDBOX --> WS[工作区<br/>项目文件与命令]
-    LOOP --> SESSION[JSONL 会话树<br/>恢复/分叉]
-    LOOP --> HOOKS[生命周期 hooks]
-    LOOP --> TRACE[JSONL trace]
-    LOOP --> EVAL[离线测试与评测]
-    MODEL --> LOOP
-    TRACE --> EVAL
-    style LOOP fill:#ffe6cc,stroke:#c60
-```
+![Ch36 mini coding agent 综合项目：从零组装一个能改代码的 Agent 本章导览](../assets/images/guides/ch36-guide.svg)
+
+*图：Ch36 本章导览。*
 
 读法：中间那个浅橙色的 **主循环** 是心脏；左边是"决定下一步"的模型与上下文，右边是"真的去做"的工具与沙箱，下面三个是"记得住、看得见、测得了"的状态、钩子与会话，最下面是"怎么证明它没坏"的评测。一次完整的回合可以画成一条竖线：
 

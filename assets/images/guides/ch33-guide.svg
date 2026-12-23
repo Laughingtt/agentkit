@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 381" width="960" height="381" role="img" aria-labelledby="t d">
+  <title id="t">合规与标准：把监管清单翻译成工程动作</title>
+  <desc id="d">合规与标准：把监管清单翻译成工程动作（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="381" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#6B5B95"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch33 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">合规与标准：把监管清单翻译成工程动作</text>
+<path d="M 241 171.5 C 251 171.5, 255 171.5, 265 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 403 171.5 C 413 171.5, 417 171.5, 427 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 630 171.5 C 640 171.5, 644 171.5, 654 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 739.5 202 C 739.5 227, 671.5 227, 671.5 252" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 563 282.5 C 553 282.5, 549 282.5, 539 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 352 282.5 C 342 282.5, 338 282.5, 328 282.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="96" y="141" width="145" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="168.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.1 上线之后</text>
+<text x="168.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">监管找上门的那一天</text>
+<g filter="url(#soft)"><rect x="265" y="141" width="138" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="334" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.2 风险分级</text>
+<text x="334" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">给自己贴标签</text>
+<g filter="url(#soft)"><rect x="427" y="141" width="203" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="528.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.3 通用大模型那一层</text>
+<text x="528.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">GPAI 与 10 的 25 次方</text>
+<g filter="url(#soft)"><rect x="654" y="141" width="171" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="739.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.4 分阶段时间表</text>
+<text x="739.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">截至本书写作时</text>
+<g filter="url(#soft)"><rect x="563" y="252" width="217" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="671.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.5 AIUC-1</text>
+<text x="671.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">较早专门面向 Agent 的行业标准</text>
+<g filter="url(#soft)"><rect x="352" y="252" width="187" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="445.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.6 旁边那几个框架</text>
+<text x="445.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">一句话点名</text>
+<g filter="url(#soft)"><rect x="141" y="252" width="187" height="61" rx="12" fill="#FFF5E6" stroke="#E8A33D" stroke-width="1.4"/></g>
+<text x="234.5" y="277.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">33.7 翻译成工程动作</text>
+<text x="234.5" y="294.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">你要写什么</text>
+  <line x1="28" y1="339" x2="932" y2="339" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="360" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="360" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch33 本章导览</text>
+</svg>

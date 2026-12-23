@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 678" width="960" height="678" role="img" aria-labelledby="t d">
+  <title id="t">DPO：不请老师，用偏好对直接对比</title>
+  <desc id="d">PPO 要先训练奖励模型，再用强化学习调策略；DPO 拿同一批偏好对 (A 好, B 差)，直接改语言模型的参数</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="678" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="92" height="26" rx="13" fill="#D9772B"/>
+  <text x="74" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch5 · 图解</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">DPO：不请老师，用偏好对直接对比</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">PPO 要先训练奖励模型，再用强化学习调策略；DPO 拿同一批偏好对 (A 好, B 差)，直接改语言模型的参数</text>
+<rect x="28" y="164" width="904" height="120" rx="14" fill="#EAF2FA" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="48" y="194" text-anchor="start" font-size="16" font-weight="800" fill="#4E86BD">RLHF / PPO：三步走</text>
+<rect x="48" y="210" width="176" height="56" rx="12" fill="#FFFFFF" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="136" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">SFT 模型</text>
+<line x1="228" y1="238" x2="260" y2="238" stroke="#4E86BD" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="266" y="210" width="176" height="56" rx="12" fill="#FFFFFF" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="354" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">人类偏好标注</text>
+<text x="354" y="250" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">两两比较</text>
+<line x1="446" y1="238" x2="478" y2="238" stroke="#4E86BD" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="484" y="210" width="176" height="56" rx="12" fill="#FFFFFF" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="572" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">训练奖励模型</text>
+<text x="572" y="250" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">学会打分</text>
+<line x1="664" y1="238" x2="696" y2="238" stroke="#4E86BD" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="702" y="210" width="176" height="56" rx="12" fill="#FFFFFF" stroke="#B7D0E8" stroke-width="1.5"/>
+<text x="790" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">PPO 强化学习</text>
+<text x="790" y="250" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">再调策略</text>
+<rect x="28" y="300" width="904" height="120" rx="14" fill="#E6F3EC" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="48" y="330" text-anchor="start" font-size="16" font-weight="800" fill="#2E7D5B">DPO：两步走（省掉奖励模型和强化学习）</text>
+<rect x="48" y="346" width="236" height="56" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="166" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">SFT 模型</text>
+<line x1="288" y1="374" x2="330" y2="374" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="336" y="346" width="236" height="56" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="454" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">同一批偏好对</text>
+<text x="454" y="386" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">(A 更好, B 更差)</text>
+<line x1="576" y1="374" x2="618" y2="374" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="624" y="346" width="236" height="56" rx="12" fill="#FFFFFF" stroke="#B4D8C4" stroke-width="1.5"/>
+<text x="742" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17324D">直接优化语言模型</text>
+<text x="742" y="386" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">参数朝偏好对更新</text>
+<rect x="28" y="436" width="440" height="136" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+<text x="48" y="466" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">同一个问题：A 比 B 好，怎么利用？</text>
+<text x="48" y="494" text-anchor="start" font-size="13.5" font-weight="500" fill="#5F7286">PPO：让奖励模型分别给 A、B 打分，</text>
+<text x="48" y="518" text-anchor="start" font-size="13.5" font-weight="500" fill="#5F7286">再用分数去训练策略模型（要 4 个模型配合）。</text>
+<text x="48" y="548" text-anchor="start" font-size="13" font-weight="700" fill="#4E86BD">类比：请老师先学会打分，再教学生。</text>
+<rect x="492" y="436" width="440" height="136" rx="14" fill="#FFFFFF" stroke="#E1D9CA" stroke-width="1.5"/>
+<text x="512" y="466" text-anchor="start" font-size="15" font-weight="800" fill="#17324D">DPO 的巧妙之处</text>
+<text x="512" y="494" text-anchor="start" font-size="13.5" font-weight="500" fill="#5F7286">不单独训练奖励模型：偏好对直接变成损失，</text>
+<text x="512" y="518" text-anchor="start" font-size="13.5" font-weight="500" fill="#5F7286">让模型提高 A 的概率、降低 B 的概率。</text>
+<text x="512" y="548" text-anchor="start" font-size="13" font-weight="700" fill="#2E7D5B">类比：不请老师，只做考卷对照。</text>
+<text x="48" y="596" text-anchor="start" font-size="12.5" font-weight="500" fill="#5F7286">配套数据与推导见 5.5；损失：L = −log σ(β·[log π(A)/π_ref(A) − log π(B)/π_ref(B)])</text>
+  <line x1="28" y1="636" x2="932" y2="636" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="657" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="657" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch5 图解</text>
+</svg>

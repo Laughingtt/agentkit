@@ -22,19 +22,9 @@
 
 **Part 4 讲了怎么框住它，这一章讲怎么接上它。** 具体说：那边说"命令必须跑在一个受限环境里"，本章回答——这个环境具体是哪一档？接一个执行代码的工具时，输入输出该定成什么形状？沙箱的生命周期怎么管？哪些红线一碰就出事？
 
-```mermaid
-graph TD
-    A[模型想算一个数] --> B[run_python 工具]
-    B --> C[权限闸门: 这个动作准不准]
-    C -->|问人 / 拒绝| Z[回到对话]
-    C -->|放行| D[沙箱执行]
-    D --> E[stdout / stderr / artifacts]
-    E --> F[回填给模型]
-    F --> A
-    D -.出界即失败.-> G[你的机器 / 你的密钥 / 你的账单]
+![Ch26 Code Execution 本章导览](../assets/images/guides/ch26-guide.svg)
 
-    style G fill:#ffe0e0,stroke:#c00
-```
+*图：Ch26 本章导览。*
 
 这张图和 Part 4 Ch21 21.6.1 那张链路图是同一副骨架，**换的只是 D 那一格里的东西**。本章所有内容都挂在 D 这一格上。
 
@@ -119,17 +109,9 @@ resp = requests.get("https://example.com/api/docs")
 
 **白话。** 四档的差别不是"哪个功能更多"，而是**一旦被突破，损失能落到哪里**。下面的图把“房子”换回技术名字：
 
-```mermaid
-graph TD
-    L1["① 本机子进程<br/>与外面共用同一个内核"] -->|代价小 隔离也弱| L2["② 容器<br/>换掉了它看见的世界"]
-    L2 -->|用运维换隔离| L3["③ 微型虚拟机<br/>它自己带一个内核"]
-    L3 -->|你不用运维| L4["④ 远程沙箱服务<br/>边界在你机器之外 按秒计费"]
+![代码执行沙箱的四档：隔离越来越强](../assets/images/diagrams/ch26-sandbox-levels.svg)
 
-    style L1 fill:#fff4e0,stroke:#e8a33d
-    style L2 fill:#fff9e0,stroke:#c9b03a
-    style L3 fill:#e8f4ff,stroke:#4a90d9
-    style L4 fill:#e8ffe8,stroke:#4a9d4a
-```
+*图：代码执行沙箱的四档：隔离越来越强。*
 
 抓住两件事：**箭头方向上隔离变强，同时运维成本也变高**；第四档用一次付费把运维成本**换成了钱**。这就是它存在的意义——不是隔离更强（它底层常常就是第三档），而是**责任转移**。
 
@@ -263,26 +245,9 @@ for region in ["华东", "华北"]:   # 逐个地区处理
 
 上面两小节是静态契约。跑起来，一次调用是这样串起来的：
 
-```mermaid
-sequenceDiagram
-    participant M as 模型
-    participant H as 外壳
-    participant G as 权限闸门
-    participant S as 沙箱
-    participant W as 外部世界
+![run_python 一次完整调用的时序](../assets/images/diagrams/ch26-run-python-seq.svg)
 
-    M->>H: run_python(code, files)
-    H->>G: 这个动作准不准
-    G-->>H: 放行（已在规则里）
-    H->>S: 建沙箱（关网络 / 限时 / 限额）
-    S->>S: 写入 files
-    S->>S: 跑 code
-    S-->>H: stdout / stderr / artifacts
-    H->>H: 截断到上限
-    H->>S: 拆沙箱（释放计费）
-    H-->>M: 固定形状的 JSON
-    Note over S,W: 网络这条路是断的
-```
+*图：run_python 一次完整调用的时序。*
 
 这张图和 Part 4 Ch21 21.6.1 那条链路是同一个形状，**故意画成一样**——这就是承重的意思：外面几层不是每章重新发明的，它们是同一个骨架在不同层面的展开。变的是 `H -> S` 那一格：**这次要选的是哪一档墙，以及墙上开不开网。** ⚠️ 图里最不能略的两步是**"截断到上限"**和**"拆沙箱"**：前者是上下文预算问题，后者是账单问题——远程沙箱通常按秒计费，忘了拆就在一直付钱。
 
@@ -292,19 +257,9 @@ sequenceDiagram
 
 先看结构，不然读下去容易迷路。这份文件只有一条主干，其余都是给它兜底的零件：
 
-```mermaid
-graph TD
-    A["模型给一段代码"] --> B["run_python<br/>唯一对外的入口"]
-    B --> C["SafeEvaluator()<br/>离线替身：白名单语法"]
-    C --> D["evaluator.run(code, timeout)"]
-    D --> E["_collect<br/>成败只看 error 字段"]
-    E --> F["_clip<br/>stdout 与 stderr 各截一次"]
-    F --> G["ExecResult<br/>ok / stdout / stderr / artifacts"]
-    G --> H["回到模型"]
-    B -.无论成败都释放.-> K["finally: evaluator.close()"]
-    I["Session<br/>复用同一个沙箱"] --> B2["Session.run"]
-    B2 --> E
-```
+![run_python 的执行契约](../assets/images/diagrams/ch26-run-python-code.svg)
+
+*图：run_python 的执行契约。*
 
 **先说清这份 demo 的真实身份：它能在离线环境直接运行，是因为把 E2B 远程沙箱换成了一个本地 AST 白名单解释器 `SafeEvaluator`。**（**AST** = 抽象语法树：把代码拆成一棵“语句/表达式”的树；解释器只检查并执行树里允许的那几种节点，而不是把代码直接丢给 Python。**白名单** = 只允许写在名单上的东西，名单外一律拒绝。**解释器** = 一小段按规则一步步读出结果、而不是编译成机器码的程序。）`SafeEvaluator` 没有网络、没有文件系统、没有子进程，只解释算术、变量赋值、`print`、`len`、`sum` 等少数安全语法；它**不是**可以承载任意 Python 的真实沙箱。真正的隔离仍然要靠 E2B、容器或微型虚拟机（见 26.4）。这份 demo 保留的是**同一个对外契约**：`ExecResult(ok, stdout, stderr, artifacts)`、`run_python()`、`Session`，让你先看清接口和边界，再把执行器换成真的。
 

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 964" width="960" height="964" role="img" aria-labelledby="t d">
+  <title id="t">MCP 协议</title>
+  <desc id="d">MCP 协议：让互不相识的两端也能对上话的一台标准对讲机。（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="964" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="127" height="26" rx="13" fill="#D9772B"/>
+  <text x="91.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch18 · 本章导览</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 4 · Harness 工程</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">MCP 协议</text>
+  <text x="28" y="113" font-size="15" font-weight="500" fill="#5F7286">让互不相识的两端也能对上话的一台标准对讲机。</text>
+<rect x="268" y="162" width="295.5" height="734" rx="14" fill="#FCEEDF" fill-opacity="0.55" stroke="#EEC3A0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="278" y="178" font-size="12.5" font-weight="700" fill="#D9772B">协议接入</text>
+<path d="M 417 228 C 417 253, 358 253, 358 278" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 358 322 C 358 347, 466 347, 466 372" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 466 416 C 466 441, 466 441, 466 466" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 466 510 C 466 535, 466 535, 466 560" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 466 604 C 466 629, 466 629, 466 654" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 466 698 C 466 723, 466 723, 466 748" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 466 792 C 466 817, 466 817, 466 842" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 563.5 228 C 563.5 253, 556 253, 556 278" fill="none" stroke="#8C9AAE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="331.5" y="184" width="171" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="417" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.1 没有它会怎样</text>
+<g filter="url(#soft)"><rect x="280" y="278" width="156" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="358" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.2 MCP 是什么</text>
+<g filter="url(#soft)"><rect x="397" y="372" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="399" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.3 三个角色</text>
+<g filter="url(#soft)"><rect x="380.5" y="466" width="171" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="493" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.4 三种活跃原语</text>
+<g filter="url(#soft)"><rect x="405" y="560" width="122" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="587" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.5 传输层</text>
+<g filter="url(#soft)"><rect x="397" y="654" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="681" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.6 能力发现</text>
+<g filter="url(#soft)"><rect x="380.5" y="748" width="171" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="775" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.7 被弃用的原语</text>
+<g filter="url(#soft)"><rect x="397" y="842" width="138" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="466" y="869" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">18.8 最小实现</text>
+<g filter="url(#soft)"><rect x="526.5" y="184" width="74" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="563.5" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">P</text>
+<g filter="url(#soft)"><rect x="460" y="278" width="192" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="556" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">两份能读懂的最小代码</text>
+<g opacity="0.97"><rect x="540.3" y="242.0" width="39" height="22" rx="11" fill="#FFFFFF" stroke="#E5DED1" stroke-width="1.2"/>
+<text x="559.8" y="254.2" text-anchor="middle" font-size="12.5" font-weight="500" fill="#5F7286">产出</text></g>
+  <line x1="28" y1="922" x2="932" y2="922" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="943" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="943" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch18 本章导览</text>
+</svg>

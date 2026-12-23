@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 329" width="960" height="329" role="img" aria-labelledby="t d">
+  <title id="t">失败样本一键回流：观测到红队的闭环</title>
+  <desc id="d">失败样本一键回流：观测到红队的闭环（章节知识图解）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="329" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch34 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 6 · 工业落地</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">失败样本一键回流：观测到红队的闭环</text>
+<path d="M 296 171.5 C 322 171.5, 316 171.5, 342 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 436 171.5 C 462 171.5, 456 171.5, 482 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 559 171.5 C 585 171.5, 579 171.5, 605 171.5" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 699 171.5 L 904 171.5 Q 904 171.5 904 171.5 L 904 171.5 Q 904 171.5 904 171.5 L 299 171.5" fill="none" stroke="#D9772B" stroke-width="1.8" marker-end="url(#arr)"/>
+<g filter="url(#soft)"><rect x="222" y="141" width="74" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="259" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">观测</text>
+<text x="259" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch29</text>
+<g filter="url(#soft)"><rect x="342" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="389" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">失败样本</text>
+<text x="389" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">回流</text>
+<g filter="url(#soft)"><rect x="482" y="141" width="77" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="520.5" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">评测集</text>
+<text x="520.5" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch30</text>
+<g filter="url(#soft)"><rect x="605" y="141" width="94" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
+<text x="652" y="166.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">红队基线</text>
+<text x="652" y="183.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">Ch31</text>
+  <line x1="28" y1="287" x2="932" y2="287" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="308" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="308" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch34 图解</text>
+</svg>

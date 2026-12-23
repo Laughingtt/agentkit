@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 739" width="960" height="739" role="img" aria-labelledby="t d">
+  <title id="t">计划器 + 执行器 + 信号层：一次重规划</title>
+  <desc id="d">计划器 + 执行器 + 信号层：一次重规划（时序图）</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
+    </style>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#17324D" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7D8BA1"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="739" fill="#F7F3EA"/>
+  <circle cx="924" cy="24" r="150" fill="#EFE7D8" opacity="0.42"/>
+  <rect x="28" y="22" width="100" height="26" rx="13" fill="#D9772B"/>
+  <text x="78" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Ch24 · 图解</text>
+  <text x="932" y="40" text-anchor="end" font-size="13.5" font-weight="600" fill="#93A0B0">Part 5 · Agent 功能实现</text>
+  <text x="28" y="78" font-size="27" font-weight="800" fill="#17324D">计划器 + 执行器 + 信号层：一次重规划</text>
+<line x1="96" y1="179" x2="96" y2="677" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="352" y1="179" x2="352" y2="677" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="608" y1="179" x2="608" y2="677" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="864" y1="179" x2="864" y2="677" stroke="#B7D0E8" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="96" y1="235" x2="348" y2="235" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="224" y="221" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">目标 + 工具清单</text>
+<line x1="352" y1="279" x2="604" y2="279" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="265" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">三步清单</text>
+<path d="M 608 311 H 642 V 331 H 611" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="654" y="315" font-size="13.5" font-weight="500" fill="#5F7286">第 1 步 fetch_price(A)</text>
+<line x1="608" y1="363" x2="860" y2="363" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="736" y="349" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">观察：A 家 ￥120/月</text>
+<path d="M 864 395 H 898 V 415 H 867" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="850" y="399" text-anchor="end" font-size="13.5" font-weight="500" fill="#5F7286">无信号，继续</text>
+<path d="M 608 435 H 642 V 455 H 611" fill="none" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" />
+<text x="654" y="439" font-size="13.5" font-weight="500" fill="#5F7286">第 2 步 fetch_price(B)</text>
+<line x1="608" y1="487" x2="860" y2="487" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="736" y="473" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">观察：空值</text>
+<line x1="864" y1="531" x2="356" y2="531" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="608" y="517" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">结果无效信号</text>
+<line x1="352" y1="593" x2="604" y2="593" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="480" y="561" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">改写后的清单</text>
+<text x="480" y="579" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">（B 换备用源）</text>
+<line x1="608" y1="655" x2="100" y2="655" stroke="#7D8BA1" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<text x="352" y="623" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">观察：B 家 ￥98/月</text>
+<text x="352" y="641" text-anchor="middle" font-size="13.5" font-weight="500" fill="#5F7286">无信号 → 第 3 步 + 结论</text>
+<g filter="url(#soft)"><rect x="50" y="141" width="92" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="96" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">用户</text>
+<g filter="url(#soft)"><rect x="280.5" y="141" width="143" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="352" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">计划器（强模型）</text>
+<g filter="url(#soft)"><rect x="536.5" y="141" width="143" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="608" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">执行器（弱模型）</text>
+<g filter="url(#soft)"><rect x="792.5" y="141" width="143" height="38" rx="12" fill="#EAF2FA" stroke="#4E86BD" stroke-width="1.6"/></g>
+<text x="864" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D">信号层（纯代码）</text>
+  <line x1="28" y1="697" x2="932" y2="697" stroke="#DDD5C5" stroke-width="1.4"/>
+  <text x="28" y="718" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
+  <text x="932" y="718" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch24 图解</text>
+</svg>
