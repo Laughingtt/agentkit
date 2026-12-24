@@ -1,4 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
+import '@fontsource/noto-sans-sc/400.css'
+import '@fontsource/noto-sans-sc/700.css'
 import './custom.css'
 
 let overlay: HTMLDivElement | null = null

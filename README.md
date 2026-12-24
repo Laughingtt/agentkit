@@ -116,6 +116,14 @@ npm run preview # 本地预览构建产物，访问 http://localhost:4173/
 
 写作时可改用 `npm run dev` 启动热更新开发服务器（默认 5173 端口），改动 Markdown 即时生效。
 
+### 导出完整 PDF
+
+```bash
+npm run export:pdf
+```
+
+导出使用 `vitepress-export-pdf`（Node + Puppeteer/Chromium），产物为 `dist-pdf/agentkit.pdf`，带书签目录。HTML 正文使用随项目打包的 `@fontsource/noto-sans-sc`；SVG 图片作为独立文档渲染，Linux 环境还需要系统安装 `Noto Sans CJK SC`，`npm run export:pdf` 会自动检查并安装缺失字体。首次安装后如无浏览器，可执行 `npx puppeteer browsers install chrome`。
+
 ## 当前进度
 
 - ✅ Part 1–6 spec 与 plan

@@ -46,8 +46,10 @@
  * 3) 所有插图点击可全屏看原尺寸矢量图（配合 index.ts 的简易放大层）。
  */
 :root {
-  --vp-font-family-base: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
-    "Noto Sans CJK SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --vp-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --vp-font-family-mono: "Noto Sans SC", ui-monospace, "SFMono-Regular", Menlo,
+    Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
 }
 .vp-doc {
   font-size: 17px;
@@ -75,4 +77,39 @@
   max-width: 96vw; border-radius: 8px; cursor: zoom-out;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
   background: #F7F3EA;
+}
+
+
+/* PDF 导出：只保留正文，避免网页导航/侧栏占页 */
+@media print {
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDocAside,
+  .VPDocFooter {
+    display: none !important;
+  }
+
+  .VPContent {
+    padding: 0 !important;
+  }
+
+  .VPDoc .container {
+    max-width: none !important;
+  }
+
+  .vp-doc h1,
+  .vp-doc h2,
+  .vp-doc h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .vp-doc pre,
+  .vp-doc table,
+  .vp-doc img,
+  .vp-doc details {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
