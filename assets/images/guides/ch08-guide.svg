@@ -32,15 +32,20 @@
 <path d="M 551.5 300 C 551.5 325, 460 325, 460 350" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
 <path d="M 460 394 C 460 419, 460 419, 460 444" fill="none" stroke="#7D8BA1" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
 <g filter="url(#soft)"><rect x="380.5" y="162" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="460" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Symbolic 1950s</text>
+<text x="460" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">符号式</text>
+<text x="460" y="198" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">Symbolic 1950s</text>
 <g filter="url(#soft)"><rect x="284" y="256" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="363.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Reactive 1980s</text>
+<text x="363.5" y="275" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">反应式</text>
+<text x="363.5" y="292" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">Reactive 1980s</text>
 <g filter="url(#soft)"><rect x="467" y="256" width="169" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="551.5" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Cognitive 1990s</text>
+<text x="551.5" y="275" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">认知式</text>
+<text x="551.5" y="292" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">Cognitive 1990s</text>
 <g filter="url(#soft)"><rect x="390" y="350" width="140" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="460" y="377" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">Hybrid 1990s</text>
+<text x="460" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">合流</text>
+<text x="460" y="386" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">Hybrid 1990s</text>
 <g filter="url(#soft)"><rect x="380.5" y="444" width="159" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="460" y="471" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">LLM-based 2022</text>
+<text x="460" y="463" text-anchor="middle" font-size="15" font-weight="700" fill="#17324D">大模型驱动</text>
+<text x="460" y="480" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5F7286">LLM-based 2022</text>
   <line x1="28" y1="514" x2="932" y2="514" stroke="#DDD5C5" stroke-width="1.4"/>
   <text x="28" y="535" font-size="12.5" font-weight="500" fill="#8A97A8">Agent 原理及实践 · 可视化图解</text>
   <text x="932" y="535" text-anchor="end" font-size="12.5" font-weight="500" fill="#8A97A8">Ch8 本章导览</text>

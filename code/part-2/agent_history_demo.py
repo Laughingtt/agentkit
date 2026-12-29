@@ -167,7 +167,7 @@ def run_bdi() -> None:
         if "告示" in obs:                          # 观察更新信念
             beliefs["钥匙位置"] = "钥匙房"
         if obs["已送达"]:
-            print(f"  步{step}: 愿望达成 ✓（送达包裹）"); break
+            print(f"  步{step}: 愿望达成 √（送达包裹）"); break
         if not obs["有包裹"]:
             intention, act = "拿包裹", "pick_package"
         elif beliefs["需要钥匙"] and not obs["有钥匙"]:

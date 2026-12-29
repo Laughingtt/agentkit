@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 用途：用时间轴与文件柜比喻讲解短时/中时/长时三层记忆，以及工作、情节、语义、程序性四类记忆内容；工作记忆留在当前窗口，其余三类长期收进柜子。 -->
+<!-- 用途：用时间轴与文件柜比喻讲解对话便签、任务草稿、长期档案三层记忆，以及工作、情节、语义、程序性四类记忆内容；工作记忆留在当前上下文，其余三类长期收进柜子。 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t04 d04">
-  <title id="t04">记忆分三层，长期柜里分四类</title>
-  <desc id="d04">记忆按时间分为短时的工作记忆、中时的会话记忆、长时的长期记忆。记忆内容又分为工作记忆、情节记忆、语义记忆、程序性记忆四类；其中工作记忆留在当前上下文，情节、语义、程序性记忆收进长期柜子。</desc>
+  <title id="t04">记忆分三层，内容分四类</title>
+  <desc id="d04">记忆按活多久分为对话便签（本次对话）、任务草稿（本轮任务）、长期档案（跨会话）三层。记忆内容分为工作、情节、语义、程序性四类；工作记忆是模型眼前的整块桌面（对话便签加任务草稿），情节、语义、程序性记忆跨会话时收进长期柜子。</desc>
   <defs>
     <style>
       text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif; }
@@ -38,39 +38,39 @@
   <!-- 标题区 -->
   <rect x="60" y="30" width="108" height="30" rx="15" fill="#D9772B"/>
   <text x="114" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">图解 04</text>
-  <text x="60" y="98" class="h1">记忆分三层，长期柜里分四类</text>
-  <text x="60" y="132" class="sub">短时放桌面，中时放文件夹，长时存进柜子；用的时候再搬回上下文</text>
+  <text x="60" y="98" class="h1">记忆分三层，内容分四类</text>
+  <text x="60" y="132" class="sub">对话便签 → 任务草稿 → 长期档案；用的时候再搬回上下文</text>
   <text x="1220" y="52" text-anchor="end" class="brand">Agent 原理及实践</text>
 
   <!-- 三层记忆 -->
   <g filter="url(#shadow)">
-    <!-- 短时 -->
+    <!-- 对话便签 -->
     <rect x="60" y="174" width="360" height="164" rx="20" fill="#FFF9F3" stroke="#F0C9A5" stroke-width="2"/>
     <rect x="60" y="174" width="12" height="164" rx="6" fill="#D9772B"/>
     <rect x="86" y="192" width="104" height="28" rx="14" fill="#D9772B"/>
-    <text x="138" y="211" text-anchor="middle" class="pill">短时记忆</text>
-    <text x="398" y="212" text-anchor="end" class="period">现在这一轮</text>
-    <text x="86" y="262" class="layer-title">工作记忆</text>
-    <text x="86" y="292" class="layer-sub">当前任务、刚读到的内容</text>
-    <text x="86" y="320" class="layer-meta">比喻：桌上的便签</text>
-    <!-- 中时 -->
+    <text x="138" y="211" text-anchor="middle" class="pill">本次对话</text>
+    <text x="398" y="212" text-anchor="end" class="period">关掉会话就没了</text>
+    <text x="86" y="262" class="layer-title">对话便签</text>
+    <text x="86" y="292" class="layer-sub">这次对话说过的话、刚读到的内容</text>
+    <text x="86" y="320" class="layer-meta">比喻：桌上的便签，关掉会话就没了</text>
+    <!-- 任务草稿 -->
     <rect x="460" y="174" width="360" height="164" rx="20" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
     <rect x="460" y="174" width="12" height="164" rx="6" fill="#4E86BD"/>
     <rect x="486" y="192" width="104" height="28" rx="14" fill="#4E86BD"/>
-    <text x="538" y="211" text-anchor="middle" class="pill">中时记忆</text>
-    <text x="798" y="212" text-anchor="end" class="period">这次任务 / 会话</text>
-    <text x="486" y="262" class="layer-title">会话记忆</text>
-    <text x="486" y="292" class="layer-sub">阶段小结、任务状态与待办</text>
-    <text x="486" y="320" class="layer-meta">比喻：文件夹里的摘要</text>
-    <!-- 长时 -->
+    <text x="538" y="211" text-anchor="middle" class="pill">本轮任务</text>
+    <text x="798" y="212" text-anchor="end" class="period">任务做完就扔</text>
+    <text x="486" y="262" class="layer-title">任务草稿（scratchpad）</text>
+    <text x="486" y="292" class="layer-sub">任务的中间状态：刚算的数、刚查的事实</text>
+    <text x="486" y="320" class="layer-meta">比喻：手边的草稿纸，任务完就扔</text>
+    <!-- 长期档案 -->
     <rect x="860" y="174" width="360" height="164" rx="20" fill="#FAF8FD" stroke="#CFC3E5" stroke-width="2"/>
     <rect x="860" y="174" width="12" height="164" rx="6" fill="#6B5B95"/>
     <rect x="886" y="192" width="104" height="28" rx="14" fill="#6B5B95"/>
-    <text x="938" y="211" text-anchor="middle" class="pill">长时记忆</text>
-    <text x="1198" y="212" text-anchor="end" class="period">以后每次会话</text>
-    <text x="886" y="262" class="layer-title">长期记忆</text>
+    <text x="938" y="211" text-anchor="middle" class="pill">跨会话</text>
+    <text x="1198" y="212" text-anchor="end" class="period">下次打开还在</text>
+    <text x="886" y="262" class="layer-title">长期档案</text>
     <text x="886" y="292" class="layer-sub">偏好、经验、知识与做法</text>
-    <text x="886" y="320" class="layer-meta">比喻：存进长期柜子</text>
+    <text x="886" y="320" class="layer-meta">比喻：上锁的笔记本，跨会话还在</text>
   </g>
 
   <!-- 层间箭头 -->
@@ -79,7 +79,7 @@
 
   <!-- 四类内容 -->
   <text x="60" y="390" class="sec-title">记忆里装什么？四类内容</text>
-  <text x="740" y="390" text-anchor="end" class="sec-sub">时间越往后，保存得越久</text>
+  <text x="740" y="390" text-anchor="end" class="sec-sub">工作记忆留在桌面，其余三类收进柜子</text>
 
   <g filter="url(#shadow)">
     <!-- 工作记忆 -->
@@ -87,8 +87,8 @@
     <rect x="60" y="406" width="10" height="106" rx="5" fill="#D9772B"/>
     <text x="86" y="442" class="type-title">工作记忆</text>
     <text x="380" y="440" text-anchor="end" class="type-ex">留在桌面</text>
-    <text x="86" y="470" class="type-sub">此时此刻在办的事、刚看到的信息</text>
-    <text x="86" y="494" class="type-ex">例：这道题写到了第二步</text>
+    <text x="86" y="470" class="type-sub">眼前的整块桌面：对话 + 任务草稿</text>
+    <text x="86" y="494" class="type-ex">例：这次要订周五去上海的票</text>
     <!-- 情节记忆 -->
     <rect x="420" y="406" width="340" height="106" rx="16" fill="#F7FAFD" stroke="#B7D0E8" stroke-width="2"/>
     <rect x="420" y="406" width="10" height="106" rx="5" fill="#4E86BD"/>
@@ -136,7 +136,7 @@
     <text x="842" y="608" class="drawer-sub">会做什么：步骤、方法、技巧</text>
     <rect x="1150" y="585" width="32" height="8" rx="4" fill="#B9A990"/>
   </g>
-  <text x="800" y="654" class="type-ex">工作记忆不进柜子：它留在本轮上下文里，用完就换</text>
+  <text x="800" y="654" class="type-ex">工作记忆 = 对话便签 + 任务草稿，留在上下文；其余三类进柜子</text>
 
   <!-- 底部说明 -->
   <text x="60" y="662" class="bottom-note">读的时候，把相关的长期记忆取出来，放回当前上下文</text>

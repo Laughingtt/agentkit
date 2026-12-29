@@ -43,7 +43,7 @@
 <g filter="url(#soft)"><rect x="250" y="465.5" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
 <text x="313" y="492.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">划掉，下一条</text>
 <g filter="url(#soft)"><rect x="400" y="457" width="150" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
-<text x="475" y="482.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">planner 重规划</text>
+<text x="475" y="482.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">重规划器：改清单</text>
 <text x="475" y="499.5" text-anchor="middle" font-size="13" font-weight="500" fill="#5F7286">改清单里那一条</text>
 <g filter="url(#soft)"><rect x="574" y="457" width="96" height="61" rx="12" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="1.4"/></g>
 <text x="622" y="482.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D">run 收尾</text>

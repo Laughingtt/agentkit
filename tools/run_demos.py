@@ -42,6 +42,8 @@ def run_one(path: Path) -> tuple[str, float, str]:
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=TIMEOUT,
             env={**dict(__import__("os").environ), "PYTHONIOENCODING": "utf-8"},
         )

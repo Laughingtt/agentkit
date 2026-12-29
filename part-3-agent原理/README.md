@@ -4,23 +4,21 @@
 
 ## 章节
 
-| 章 | 标题 | 字数 | 阅读时长 |
-|---|---|---|---|
-| [Ch11](ch11-agent认知架构.md) | Agent 认知架构 | ~11.4k | 32 分钟 |
-| [Ch12](ch12-三大范式.md) | 三大范式：ReAct / Reflexion / Plan-and-Execute | ~14.2k | 41 分钟 |
-| [Ch13](ch13-记忆机制.md) | 记忆机制 | ~11.7k | 33 分钟 |
-| [Ch14](ch14-多agent协作.md) | 多 Agent 协作 | ~10.4k | 30 分钟 |
-| [Ch15](ch15-混合系统.md) | 混合系统：规则 + 检索 + 小模型 + 中心 LLM | ~9.7k | 28 分钟 |
-| [Ch16](ch16-小结与衔接.md) | 小结与衔接：Agent 原理回顾与常见误解 | ~4.7k | 13 分钟 |
+| 章 | 标题 |
+|---|---|
+| [Ch11](ch11-agent认知架构.md) | Agent 认知架构：四件套怎么协作 |
+| [Ch12](ch12-三大范式.md) | 三大范式：ReAct / Reflexion / Plan-and-Execute |
+| [Ch13](ch13-记忆机制.md) | 记忆机制：记住什么、怎么找回来、什么时候忘 |
+| [Ch14](ch14-多agent协作.md) | 多 Agent 协作：什么时候该拆，拆了又怎么不塌 |
+| [Ch15](ch15-混合系统.md) | 混合系统：规则 + 检索 + 小模型 + 中心 LLM |
+| [Ch16](ch16-小结与衔接.md) | 小结与衔接：Agent 原理回顾与常见误解 |
 
-> 字数为中文正文口径（`wc -m` ÷ 2），阅读时长按每分钟 350 字估算。全 Part 约 6.2 万字、2.9 小时。本 Part 篇幅约为 Part 1 的 2.2 倍、Part 2 的 2.1 倍——它是全书理论最密的一章，术语铺垫有意写得足。
-
-> **一处已知术语偏离**：Part 2 Ch10 的"工作记忆"按"活多久"分层，指的是任务中间态的草稿纸（scratchpad），比 Part 3 四件套里的"工作记忆"（模型当前盯着的那块桌面）窄。两处口径**正交、不冲突**——Ch10 按"活多久"分三层，Part 3 按"装什么"分**四类内容**（工作 / 情节 / 语义 / 程序性），再加一个跨会话的**长期记忆柜子**（存储层，不是第五类内容），同一条信息在两把尺子上各有一个位置。Ch11 11.4 与 Ch13 13.2 均有显式桥接，13.2 还给了正反查表。
+> 这里的“范式”就是“跑法”：同一套零件，三种不同的推进方式。不必赶进度——每章读完能用自己的话说出本章小结的要点就够了。
 
 ## 一句话简介
 
-Part 1 讲了 LLM 怎么训练出来，Part 2 讲了这一路怎么走过来、Agent 的积木有哪些。Part 3 回答"这些积木怎么装起来"：感知、记忆、规划、行动四件套如何在运行时协作；ReAct、Reflexion、Plan-and-Execute 三种范式各自在什么情况下好用；以及为什么真实的 Agent 系统往往不是"一个大模型"，而是几类部件各司其职。
+Part 1 讲了 LLM 怎么训练出来，Part 2 讲了这一路怎么走过来、Agent 的积木有哪些。Part 3 回答"这些积木怎么装起来"：感知、记忆、规划、行动四件套如何在运行时协作；ReAct、Reflexion、Plan-and-Execute 三种跑法各自在什么情况下好用；以及为什么真实的 Agent 系统往往不是"一个大模型"，而是几类部件各司其职。
 
 ## 配套代码
 
-见 [`code/part-3/`](../code/part-3/)——六份可直接运行的 demo（`# runnable: yes`，纯标准库、离线可跑）：`cognitive_arch_demo.py`（Ch11 认知架构闭环）、`plan_execute.py` 与 `reflexion_demo.py`（Ch12 规划/反思范式）、`memory_store.py`（Ch13 记忆写读忘）、`multi_agent_min.py`（Ch14 最小多 Agent 交接）、`cascade_router.py`（Ch15 级联路由）。在仓库根目录运行 `python3 code/part-3/文件名.py`；依赖与预期输出见该目录 README。
+见 [`code/part-3/`](../code/part-3/)——六份可直接运行的 demo（`# runnable: yes`，纯标准库、离线可跑）：`cognitive_arch_demo.py`（Ch11 认知架构闭环）、`plan_execute.py` 与 `reflexion_demo.py`（Ch12 规划/反思范式）、`memory_store.py`（Ch13 记忆写读忘）、`multi_agent_min.py`（Ch14 最小多 Agent 交接）、`cascade_router.py`（Ch15 级联路由）。在仓库根目录运行 `python3 code/part-3/文件名.py`（第一次用先看 [读前须知第 5 节](../part-0-读前须知/README.md)）；依赖与预期输出见该目录 README。
